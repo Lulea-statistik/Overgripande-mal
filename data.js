@@ -6,12 +6,12 @@ window.register = {
       "short": "Jämlik",
       "assessment": "Kan inte nås",
       "challenges": [
-        "Socioekonomiska skillnader",
-        "Hushållens ekonomi",
-        "Psykisk ohälsa",
-        "Förebyggande arbete",
-        "Ofrivillig ensamhet",
-        "Ekonomisk jämställdhet och föräldraledighet"
+        "Ojämlika socioekonomiska livs- och uppväxtvillkor",
+        "Försämrad hushållsekonomi för utsatta grupper",
+        "Psykisk ohälsa, särskilt unga kvinnor",
+        "Risk att förebyggande arbete prioriteras ned",
+        "Ofrivillig ensamhet bland äldre och personer med funktionsnedsättning",
+        "Ojämställda inkomster och uttag av föräldraledighet/VAB"
       ]
     },
     {
@@ -20,10 +20,13 @@ window.register = {
       "short": "Delaktig",
       "assessment": "Osäkert",
       "challenges": [
-        "Medborgardialog och inflytande",
-        "Polarisering och tillit",
-        "Jämställd representation",
-        "Hot mot demokratin"
+        "Bredd i medborgardialoger",
+        "Polarisering och minskad öppenhet",
+        "Extremism, nationalism och populism",
+        "Hot och hat mot politiskt engagerade",
+        "Upplevda svårigheter att påverka",
+        "Hot mot mänskliga rättigheter",
+        "Organiserad välfärdsbrottslighet"
       ]
     },
     {
@@ -32,9 +35,11 @@ window.register = {
       "short": "Aktiv",
       "assessment": "Kan inte nås",
       "challenges": [
-        "Fysisk aktivitet och stillasittande",
-        "Föreningsengagemang",
-        "Breddat kultur- och fritidsdeltagande"
+        "Minskad fysisk aktivitet bland unga på fritiden",
+        "Minskat föreningsengagemang",
+        "Ökat stillasittande och hälsorisker",
+        "Svårigheter att nå nya grupper inom kultur och fritid",
+        "Dyrare evenemang"
       ]
     },
     {
@@ -43,11 +48,13 @@ window.register = {
       "short": "Natur",
       "assessment": "Osäkert",
       "challenges": [
-        "Biologisk mångfald",
-        "Markanspråk",
-        "Vattenmiljöer",
-        "Invasiva arter",
-        "Klimatförändring"
+        "Minskande pollinatörer",
+        "Överutnyttjande inom skogsbruk, fiske och jordbruk",
+        "Ökad efterfrågan på skogsråvara",
+        "Markanspråk från tillväxt och exploatering",
+        "Minskade statliga naturvårdsmedel",
+        "Invasiva främmande arter",
+        "Klimatdrivna förändringar av växtzoner och årstider"
       ]
     },
     {
@@ -56,10 +63,13 @@ window.register = {
       "short": "Klimat",
       "assessment": "Osäkert",
       "challenges": [
-        "Utsläppstakt",
-        "Energiförsörjning",
-        "Fossilfria transporter",
-        "Klimatanpassning"
+        "Utsläppsminskningar i takt med 1,5-gradersmålet",
+        "Ökat behov av elförsörjning",
+        "Konflikter kring energietableringar",
+        "Upplevda kostnader och hinder för klimatåtgärder",
+        "Begränsad rådighet över konsumtion och stora utsläppare",
+        "Ökad energianvändning vid industrisatsningar",
+        "Klimatanpassning i tillräcklig takt"
       ]
     },
     {
@@ -68,10 +78,14 @@ window.register = {
       "short": "Grannskap",
       "assessment": "Osäkert",
       "challenges": [
-        "Trygghet",
-        "Service och mötesplatser",
-        "Bostadsförsörjning",
-        "Segregation"
+        "Brist på mötesplatser som stärker gemenskap och trygghet",
+        "Minskat lokalt engagemang",
+        "Gängkriminalitet och trygghet",
+        "Servicebrister i socioekonomiskt utsatta områden",
+        "Tröga flyttkedjor för äldre",
+        "Oro utomhus kvällstid, särskilt bland kvinnor",
+        "Boendekostnader för unga och ekonomiskt utsatta",
+        "Bostadssegregation och sociala barriärer"
       ]
     },
     {
@@ -80,9 +94,11 @@ window.register = {
       "short": "Vardag",
       "assessment": "Osäkert",
       "challenges": [
-        "Hållbara resor",
-        "Resurshushållning",
-        "Ekologiskt jordbruk"
+        "Ökad användning motverkar resurseffektivisering",
+        "Svårigheter att återvinna insamlat material",
+        "Jordbrukets lönsamhet och nedläggningar",
+        "Exploatering av produktiv jordbruksmark",
+        "E-handelns ökade transportbehov"
       ]
     },
     {
@@ -91,9 +107,13 @@ window.register = {
       "short": "Innovation",
       "assessment": "Kan nås",
       "challenges": [
-        "Innovation och kompetens",
-        "Digital tillgänglighet",
-        "Företagens villkor"
+        "Digitala tjänsters resursanvändning",
+        "Servicekrav och utvecklingsbehov",
+        "AI-risker för rättigheter och inkludering",
+        "Automatisering av arbetsuppgifter",
+        "Digitalt utanförskap",
+        "Långsam utveckling av innovationskulturen",
+        "Småföretagens innovations- och digitaliseringsvillkor"
       ]
     },
     {
@@ -102,11 +122,14 @@ window.register = {
       "short": "Arbete",
       "assessment": "Kan nås",
       "challenges": [
-        "Kompetensförsörjning",
-        "Skolresultat",
-        "Integration i arbetslivet",
-        "Könsskillnader på arbetsmarknaden",
-        "Befolkningstillväxt"
+        "Svårigheter att rekrytera rätt kompetens",
+        "Ökat personalbehov inom välfärden",
+        "Grön omställning i mansdominerade branscher",
+        "Konkurrens om mark och resurser",
+        "Skillnader i skolors och förskolors kvalitet och resultat",
+        "Vuxnas möjligheter till arbetsmarknadsrelevant utbildning",
+        "För långsam inflyttning",
+        "Risk för ekonomisk brottslighet"
       ]
     }
   ],
@@ -894,518 +917,648 @@ window.register = {
       "challenge": 0,
       "indicator": "ÖM.1.5",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel barn och unga 0–19 år i hushåll med låg ekonomisk standard."
     },
     {
       "goal": 1,
       "challenge": 0,
       "indicator": "ÖM.1.6",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel vuxna med ekonomiskt bistånd i 10–12 månader under året."
     },
     {
       "goal": 1,
       "challenge": 0,
       "indicator": "ÖM.9.4",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel unga 16–24 år som varken arbetar eller studerar; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 1,
+      "challenge": 0,
+      "indicator": "ÖM.9.9",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 25–64 år med eftergymnasial utbildning; mäter inte utmaningen i sig."
     },
     {
       "goal": 1,
       "challenge": 1,
       "indicator": "ÖM.1.4",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Barn berörda av vräkningar/avhysningar per 100 000 invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 1,
       "challenge": 1,
       "indicator": "ÖM.1.5",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel barn och unga 0–19 år i hushåll med låg ekonomisk standard."
     },
     {
       "goal": 1,
       "challenge": 1,
       "indicator": "ÖM.1.6",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel vuxna med ekonomiskt bistånd i 10–12 månader under året; mäter inte utmaningen i sig."
     },
     {
       "goal": 1,
       "challenge": 2,
       "indicator": "ÖM.1.9",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel 16–84 år med gott eller mycket gott psykiskt välbefinnande."
     },
     {
       "goal": 1,
       "challenge": 2,
       "indicator": "ÖM.1.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Självskattad god eller mycket god hälsa, 16–84 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 1,
       "challenge": 5,
       "indicator": "ÖM.9.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Kvinnors mediannettoinkomst som andel av mäns mediannettoinkomst."
     },
     {
       "goal": 1,
       "challenge": 5,
       "indicator": "ÖM.1.10",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel dagar med föräldrapenning som tas ut av män."
     },
     {
       "goal": 2,
       "challenge": 0,
       "indicator": "ÖM.2.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel i årskurs 8 och gymnasiets år 2 som tror sig ha stor möjlighet att föra fram åsikter till kommunens beslutsfattare; mäter inte utmaningen i sig."
     },
     {
       "goal": 2,
       "challenge": 0,
       "indicator": "ÖM.2.4",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel vuxna 18–84 år som bedömer möjligheten att påverka politiska beslut i kommunen som bra; mäter inte utmaningen i sig."
     },
     {
       "goal": 2,
       "challenge": 0,
       "indicator": "ÖM.2.5",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 18–84 år som bedömer möjligheten att påverka inom kommunal verksamhet som mycket eller ganska bra; mäter inte utmaningen i sig."
     },
     {
       "goal": 2,
       "challenge": 1,
       "indicator": "ÖM.2.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 16–84 år med avsaknad av tillit till andra; mäter inte utmaningen i sig."
     },
     {
       "goal": 2,
-      "challenge": 2,
+      "challenge": 3,
       "indicator": "ÖM.2.6",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel kvinnor på kommunala ordförandeposter; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 2,
+      "challenge": 4,
+      "indicator": "ÖM.2.2",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel i årskurs 8 och gymnasiets år 2 som tror sig ha stor möjlighet att föra fram åsikter till kommunens beslutsfattare."
+    },
+    {
+      "goal": 2,
+      "challenge": 4,
+      "indicator": "ÖM.2.4",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel vuxna 18–84 år som bedömer möjligheten att påverka politiska beslut i kommunen som bra."
+    },
+    {
+      "goal": 2,
+      "challenge": 4,
+      "indicator": "ÖM.2.5",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel 18–84 år som bedömer möjligheten att påverka inom kommunal verksamhet som mycket eller ganska bra."
     },
     {
       "goal": 3,
       "challenge": 0,
       "indicator": "ÖM.3.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel i årskurs 7 som rör på sig minst en timme så de blir andfådda, minst tre gånger per vecka."
     },
     {
       "goal": 3,
       "challenge": 0,
-      "indicator": "ÖM.3.4",
+      "indicator": "ÖM.3.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 3,
-      "challenge": 0,
-      "indicator": "ÖM.3.6",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Deltagartillfällen i LOK-stödsberättigade idrottsföreningar per invånare 7–20 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 3,
       "challenge": 1,
       "indicator": "ÖM.3.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Deltagartillfällen i LOK-stödsberättigade idrottsföreningar per invånare 7–20 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 3,
       "challenge": 2,
+      "indicator": "ÖM.3.2",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel i årskurs 7 som rör på sig minst en timme så de blir andfådda, minst tre gånger per vecka; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 3,
+      "challenge": 2,
+      "indicator": "ÖM.3.4",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 16–84 år fysiskt aktiva minst 150 minuter per vecka; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 3,
+      "challenge": 2,
+      "indicator": "ÖM.3.6",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 16–84 år med BMI högre än 30; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 3,
+      "challenge": 3,
       "indicator": "ÖM.3.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel unga som upplever att det finns mycket att göra på fritiden; mäter inte utmaningen i sig."
     },
     {
       "goal": 3,
-      "challenge": 2,
-      "indicator": "ÖM.3.5",
+      "challenge": 3,
+      "indicator": "ÖM.3.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Deltagartillfällen i LOK-stödsberättigade idrottsföreningar per invånare 7–20 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 3,
-      "challenge": 2,
-      "indicator": "ÖM.3.7",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 3,
-      "challenge": 2,
-      "indicator": "ÖM.3.8",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 3,
-      "challenge": 2,
+      "challenge": 3,
       "indicator": "ÖM.3.9",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 4,
-      "challenge": 0,
-      "indicator": "ÖM.4.1",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 4,
-      "challenge": 0,
-      "indicator": "ÖM.4.2",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 4,
-      "challenge": 0,
-      "indicator": "ÖM.4.3",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal deltagande elever i kulturskolans valbara kurser och projekt; mäter inte utmaningen i sig."
     },
     {
       "goal": 4,
       "challenge": 1,
-      "indicator": "ÖM.4.4",
+      "indicator": "ÖM.4.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel skyddad produktiv skogsmark; mäter inte utmaningen i sig."
     },
     {
       "goal": 4,
-      "challenge": 2,
+      "challenge": 1,
       "indicator": "ÖM.4.5",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel sjöar med god ekologisk status; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 4,
+      "challenge": 1,
+      "indicator": "ÖM.4.6",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel vattendrag med god ekologisk status; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 4,
+      "challenge": 1,
+      "indicator": "ÖM.7.9",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel jordbruksmark som brukas med ekologiska metoder; mäter inte utmaningen i sig."
     },
     {
       "goal": 4,
       "challenge": 2,
-      "indicator": "ÖM.4.6",
+      "indicator": "ÖM.4.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel skyddad produktiv skogsmark; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 4,
+      "challenge": 3,
+      "indicator": "ÖM.4.4",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel exploaterad area av 100 m strandzon längs fastlandskusten."
+    },
+    {
+      "goal": 4,
+      "challenge": 3,
+      "indicator": "ÖM.4.3",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel av kommunens areal som är skyddad natur; mäter inte utmaningen i sig."
     },
     {
       "goal": 5,
       "challenge": 0,
       "indicator": "ÖM.5.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Koldioxidekvivalenter exklusive utsläppshandlande industri per invånare."
     },
     {
       "goal": 5,
       "challenge": 0,
       "indicator": "ÖM.5.7",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 5,
-      "challenge": 1,
-      "indicator": "ÖM.5.2",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Koldioxidekvivalenter från transporter per invånare."
     },
     {
       "goal": 5,
       "challenge": 1,
       "indicator": "ÖM.5.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total energianvändning per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 5,
       "challenge": 1,
       "indicator": "ÖM.5.6",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Installerad effekt solceller; mäter inte utmaningen i sig."
     },
     {
       "goal": 5,
-      "challenge": 2,
-      "indicator": "ÖM.5.4",
+      "challenge": 4,
+      "indicator": "ÖM.5.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Koldioxidekvivalenter exklusive utsläppshandlande industri per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 5,
-      "challenge": 2,
-      "indicator": "ÖM.5.5",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 5,
-      "challenge": 2,
+      "challenge": 4,
       "indicator": "ÖM.5.7",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Koldioxidekvivalenter från transporter per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 5,
-      "challenge": 2,
-      "indicator": "ÖM.5.8",
+      "challenge": 4,
+      "indicator": "ÖM.7.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel bilresor kortare än 4 km som förare; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 5,
+      "challenge": 5,
+      "indicator": "ÖM.5.3",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Total energianvändning per invånare."
     },
     {
       "goal": 6,
       "challenge": 0,
       "indicator": "ÖM.6.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Trygghetsindex; mäter inte utmaningen i sig."
     },
     {
       "goal": 6,
-      "challenge": 0,
-      "indicator": "ÖM.6.2",
+      "challenge": 2,
+      "indicator": "ÖM.6.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Trygghetsindex; mäter inte utmaningen i sig."
     },
     {
       "goal": 6,
-      "challenge": 0,
+      "challenge": 2,
       "indicator": "ÖM.6.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 0,
-      "indicator": "ÖM.6.5",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 1,
-      "indicator": "ÖM.6.9",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 1,
-      "indicator": "ÖM.6.10",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 2,
-      "indicator": "ÖM.6.6",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 2,
-      "indicator": "ÖM.6.7",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 6,
-      "challenge": 2,
-      "indicator": "ÖM.6.8",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Anmälda våldsbrott per 100 000 invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 6,
       "challenge": 3,
-      "indicator": "ÖM.1.5",
+      "indicator": "ÖM.6.9",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel invånare med dagligvarubutik inom 2 km; mäter inte utmaningen i sig."
     },
     {
-      "goal": 7,
-      "challenge": 0,
-      "indicator": "ÖM.7.1",
+      "goal": 6,
+      "challenge": 3,
+      "indicator": "ÖM.6.10",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel hushåll med barn 1–5 år inom 500 meter från förskola; mäter inte utmaningen i sig."
     },
     {
-      "goal": 7,
-      "challenge": 0,
-      "indicator": "ÖM.7.2",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 7,
-      "challenge": 0,
-      "indicator": "ÖM.7.4",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 7,
-      "challenge": 0,
+      "goal": 6,
+      "challenge": 3,
       "indicator": "ÖM.7.6",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel invånare med hållplats inom 500 m; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 4,
+      "indicator": "ÖM.6.6",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal bostäder per 1 000 invånare; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 4,
+      "indicator": "ÖM.6.7",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal lägenheter i nybyggda hus; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 5,
+      "indicator": "ÖM.6.2",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel 16–84 år som ibland eller ofta avstår från att gå ut på grund av rädsla."
+    },
+    {
+      "goal": 6,
+      "challenge": 5,
+      "indicator": "ÖM.6.1",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Trygghetsindex; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 6,
+      "indicator": "ÖM.1.4",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Barn berörda av vräkningar/avhysningar per 100 000 invånare; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 6,
+      "indicator": "ÖM.1.5",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel barn och unga 0–19 år i hushåll med låg ekonomisk standard; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 6,
+      "challenge": 6,
+      "indicator": "ÖM.1.6",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel vuxna med ekonomiskt bistånd i 10–12 månader under året; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 7,
+      "challenge": 0,
+      "indicator": "ÖM.5.3",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total energianvändning per invånare; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 7,
+      "challenge": 0,
+      "indicator": "ÖM.7.3",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total mängd insamlat hushållsavfall inklusive producentansvar, kg per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 7,
       "challenge": 0,
       "indicator": "ÖM.7.7",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 7,
-      "challenge": 0,
-      "indicator": "ÖM.7.8",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Körd sträcka med personbil per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 7,
       "challenge": 1,
       "indicator": "ÖM.7.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total mängd insamlat hushållsavfall inklusive producentansvar, kg per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 7,
-      "challenge": 2,
-      "indicator": "ÖM.7.9",
+      "challenge": 4,
+      "indicator": "ÖM.5.7",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Koldioxidekvivalenter från transporter per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 8,
       "challenge": 0,
-      "indicator": "ÖM.8.1",
+      "indicator": "ÖM.5.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 8,
-      "challenge": 0,
-      "indicator": "ÖM.9.9",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total energianvändning per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 8,
       "challenge": 1,
-      "indicator": "ÖM.8.8",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 8,
-      "challenge": 2,
       "indicator": "ÖM.8.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Företagares bedömning av service i myndighetsutövning, skala 0–100; mäter inte utmaningen i sig."
     },
     {
       "goal": 8,
-      "challenge": 2,
+      "challenge": 4,
+      "indicator": "ÖM.8.8",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel hushåll med tillgång till bredband om minst 100 Mbit/s; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 8,
+      "challenge": 5,
+      "indicator": "ÖM.8.1",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel sysselsatta i kunskapsintensiva företag; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 8,
+      "challenge": 6,
+      "indicator": "ÖM.8.2",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Företagares bedömning av service i myndighetsutövning, skala 0–100; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 8,
+      "challenge": 6,
       "indicator": "ÖM.8.3",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 8,
-      "challenge": 2,
-      "indicator": "ÖM.8.6",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal nyregistrerade företag; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 0,
       "indicator": "ÖM.9.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel förvärvsarbetande 20–64 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 0,
       "indicator": "ÖM.9.9",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 25–64 år med eftergymnasial utbildning; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
-      "challenge": 0,
+      "challenge": 1,
       "indicator": "ÖM.8.7",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Gruppen 0–19 år och över 64 år dividerat med gruppen 20–64 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 1,
-      "indicator": "ÖM.9.5",
+      "indicator": "ÖM.9.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 9,
-      "challenge": 1,
-      "indicator": "ÖM.9.6",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel förvärvsarbetande 20–64 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 2,
-      "indicator": "ÖM.9.7",
+      "indicator": "ÖM.9.1",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel förvärvsarbetande 20–64 år; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 2,
-      "indicator": "ÖM.9.8",
-      "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
-    },
-    {
-      "goal": 9,
-      "challenge": 3,
       "indicator": "ÖM.9.2",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Kvinnors mediannettoinkomst som andel av mäns mediannettoinkomst; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 3,
-      "indicator": "ÖM.9.4",
+      "indicator": "ÖM.4.4",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel exploaterad area av 100 m strandzon längs fastlandskusten; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 9,
+      "challenge": 3,
+      "indicator": "ÖM.5.3",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Total energianvändning per invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
       "challenge": 4,
+      "indicator": "ÖM.9.5",
+      "type": "analytisk",
+      "relevance": "direkt",
+      "note": "Mäter en avgränsad del av utmaningen: Andel elever i årskurs 9 behöriga att söka yrkesprogram."
+    },
+    {
+      "goal": 9,
+      "challenge": 4,
+      "indicator": "ÖM.9.6",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel gymnasieelever med examen inom fyra år, folkbokförda i kommunen; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 9,
+      "challenge": 5,
+      "indicator": "ÖM.9.7",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel nya SFI-elever som klarat minst två kurser på två år; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 9,
+      "challenge": 5,
+      "indicator": "ÖM.9.9",
+      "type": "analytisk",
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Andel 25–64 år med eftergymnasial utbildning; mäter inte utmaningen i sig."
+    },
+    {
+      "goal": 9,
+      "challenge": 6,
       "indicator": "ÖM.8.4",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal invånare; mäter inte utmaningen i sig."
     },
     {
       "goal": 9,
-      "challenge": 4,
+      "challenge": 6,
       "indicator": "ÖM.8.5",
       "type": "analytisk",
-      "note": "Föreslagen tematisk koppling; inte en beslutad relation."
+      "relevance": "indirekt",
+      "note": "Belyser närliggande förhållanden genom Antal utflyttade och emigrerade; mäter inte utmaningen i sig."
     }
   ],
   "complete": true,
@@ -1419,5 +1572,7 @@ window.register = {
     "ÖM.7.8: texten anger både meter och kilometer per invånare.",
     "ÖM.2.4 och ÖM.2.5: individuell trend positiv trots avvikande sammanfattning.",
     "ÖM.3.9: individuell trend otydlig trots negativ bedömning i sammanfattningen."
-  ]
+  ],
+  "challengeSourceDate": "2025-11-17",
+  "challengeWording": "Bearbetade kortformuleringar, en per punkt i kommunens webblista."
 };
