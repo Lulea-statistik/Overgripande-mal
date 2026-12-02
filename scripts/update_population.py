@@ -12,10 +12,13 @@ def fetch(path, measure, first, last):
         code=v["code"]; labels=v["valueTexts"]; vals=v["values"]
         if code.lower()=="region": chosen=[x for x in REGIONS if x in vals]
         elif code.lower()=="tid": chosen=[x for x in vals if x.isdigit() and first<=int(x)<=last]
-        elif code.lower()=="contentscode": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
+        elif code.lower() in ("contentscode","forandringar","förändringar") and (code.lower()!="contentscode" or not path.startswith("BE0101G/")): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
+        elif code.lower()=="contentscode" and len(vals)==1: chosen=vals
+        elif code.lower()=="period": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("helår","hela året","januari–december","januari-december","jan-dec","jan–dec")]
+        elif code.lower() in ("kon","kön") and "1+2" in vals: chosen=["1+2"]
         else:
             chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","alla åldrar","samtliga åldrar","samtliga civilstånd","alla civilstånd","totalt båda könen","båda könen")]
-            if not chosen and code.lower() in ("kon","kön") and len(vals)==2 and first<2025: chosen=vals
+            if not chosen and code.lower() in ("kon","kön") and len(vals)==2 and last<2025: chosen=vals
         print(f"{path}: {code}: {chosen}", flush=True)
         if not chosen: raise ValueError(f"{path}: cannot select {code}: {list(zip(vals,labels))[:15]}")
         query.append({"code":code,"selection":{"filter":"item","values":chosen}})
@@ -31,19 +34,28 @@ def fetch(path, measure, first, last):
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025} for (r,y),v in sorted(rows.items())]
 def main():
     current=datetime.date.today().year-1
-    specs={"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101J/Flyttningar97","Utflyttningar",2010,2024),("BE0101J/Flyttningar97CKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
-    output={"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"regions":REGIONS,"series":{}}
+    specs={"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
+    target=pathlib.Path("population-series.json")
+    output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
+    output["status"]={}
+    output["updated"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
     for code,parts in specs.items():
-        rows=[]
-        for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
-        if code=="8.7":
-            for row in rows: row["value"]/=100
-        if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
-        expected={(r,y) for r in REGIONS for y in range(2010,current+1)}
-        actual={(r["region"],r["year"]) for r in rows}
-        if expected-actual: raise ValueError(f"{code}: missing region-years {sorted(expected-actual)}")
-        if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
-        print(f"{code}: {len(rows)} annual observations", flush=True)
-        output["series"][code]=rows
+        try:
+            rows=[]
+            for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
+            if code=="8.7":
+                for row in rows: row["value"]/=100
+            if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
+            expected={(r,y) for r in REGIONS for y in range(2010,current+1)}
+            actual={(r["region"],r["year"]) for r in rows}
+            if expected-actual: raise ValueError(f"{code}: missing region-years {sorted(expected-actual)}")
+            if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
+            print(f"{code}: {len(rows)} annual observations", flush=True)
+            output["series"][code]=rows
+            output["status"][code]={"ok":True,"updated":output["updated"]}
+        except Exception as exc:
+            output["status"][code]={"ok":False,"error":str(exc),"retained":code in output["series"]}
+            print(f"::warning::{code}: {exc}",flush=True)
+    if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
