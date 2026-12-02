@@ -1,21 +1,23 @@
 import json, urllib.request, pathlib, datetime, re
 BASE="https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/"
-REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket","2582":"Boden"}
+REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
     with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
 def fetch(path, measure, first, last):
+    regions=[r for r in REGIONS if not (measure=="Utflyttningar" and r=="00")]
     url=BASE+path
     meta=request(url)
     query=[]; axes=[]
     for v in meta["variables"]:
         code=v["code"]; labels=v["valueTexts"]; vals=v["values"]
-        if code.lower()=="region": chosen=[x for x in REGIONS if x in vals]
+        if code.lower()=="region": chosen=[x for x in regions if x in vals]
         elif code.lower()=="tid": chosen=[x for x in vals if x.isdigit() and first<=int(x)<=last]
         elif code.lower() in ("forandringar","förändringar") and measure=="Utflyttningar": chosen=[x for x,t in zip(vals,labels) if x=="150" and t.strip().casefold()=="samtliga utflyttningar"]
         elif code.lower() in ("contentscode","forandringar","förändringar") and (code.lower()!="contentscode" or not path.startswith("BE0101G/")): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
         elif code.lower()=="contentscode" and len(vals)==1: chosen=vals
         elif code.lower()=="period": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("helår","hela året","januari–december","januari-december","jan-dec","jan–dec")]
+        elif code.lower() in ("kon","kön") and "TotSa" in vals: chosen=["TotSa"]
         elif code.lower() in ("kon","kön") and "1+2" in vals: chosen=["1+2"]
         else:
             chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","alla åldrar","samtliga åldrar","samtliga civilstånd","alla civilstånd","totalt båda könen","båda könen")]
@@ -30,7 +32,7 @@ def fetch(path, measure, first, last):
     rows={}
     for row in result["data"]:
         keys=dict(zip(columns,row["key"])); region=keys.get("Region"); year=int(keys["Tid"]); value=row["values"][0]
-        if region not in REGIONS or not re.fullmatch(r"-?\d+(\.\d+)?",value): continue
+        if region not in regions or not re.fullmatch(r"-?\d+(\.\d+)?",value): continue
         key=(region,year); rows.setdefault(key,[]).append(float(value))
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025} for (r,y),v in sorted(rows.items())]
 def main():
@@ -38,6 +40,9 @@ def main():
     specs={"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
     target=pathlib.Path("population-series.json")
     output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
+    output["regions"]=REGIONS
+    for code, rows in output["series"].items():
+        output["series"][code]=[r for r in rows if r["region"] in REGIONS and not (code=="8.5" and r["region"]=="00")]
     output["status"]={}
     output["updated"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
     for code,parts in specs.items():
@@ -53,7 +58,7 @@ def main():
             if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
             print(f"{code}: {len(rows)} annual observations", flush=True)
             output["series"][code]=rows
-            missing={r:[y for y in range(2010,current+1) if (r,y) not in actual] for r in REGIONS}
+            missing={r:[y for y in range(2010,current+1) if (r,y) not in actual] for r in REGIONS if not (code=="8.5" and r=="00")}
             output["status"][code]={"ok":True,"updated":output["updated"],"missing":{r:ys for r,ys in missing.items() if ys}}
             print(f"{code}: reference gaps {output['status'][code]['missing']}",flush=True)
         except Exception as exc:
