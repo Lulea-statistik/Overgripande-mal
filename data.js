@@ -168,7 +168,8 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Kvinnor",
@@ -176,10 +177,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -198,7 +200,8 @@ window.register = {
           "year": null,
           "unit": "dagar/försäkrad",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -206,7 +209,8 @@ window.register = {
           "year": null,
           "unit": "dagar/försäkrad",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -214,10 +218,11 @@ window.register = {
           "year": null,
           "unit": "dagar/försäkrad",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -236,10 +241,11 @@ window.register = {
           "year": 2022,
           "unit": "år",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -252,8 +258,8 @@ window.register = {
       "trend": "negativ",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "2024 minskade vräkningarna med nära hälften; exakt nivå per 100 000 saknas i texten."
     },
     {
       "code": "ÖM.1.5",
@@ -271,7 +277,8 @@ window.register = {
           "year": 2023,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -279,10 +286,11 @@ window.register = {
           "year": 2023,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -301,10 +309,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "kontext"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Avser andel bland biståndsmottagare, inte indikatorns hela population."
     },
     {
@@ -317,8 +326,8 @@ window.register = {
       "trend": "negativ",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Ingen ny statistik för 2025; fotgängarolyckor ingår och jämförbarhet med andra kommuner är begränsad."
     },
     {
       "code": "ÖM.1.8",
@@ -336,7 +345,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Barn 3–5 år (nästan)",
@@ -344,10 +354,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -366,7 +377,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -374,7 +386,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket kvinnor",
@@ -382,7 +395,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         },
         {
           "group": "Riket män",
@@ -390,10 +404,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -412,10 +427,11 @@ window.register = {
           "year": 2023,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -434,7 +450,8 @@ window.register = {
           "year": 2022,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Kvinnor",
@@ -442,7 +459,8 @@ window.register = {
           "year": 2022,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -450,7 +468,8 @@ window.register = {
           "year": 2022,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -458,10 +477,11 @@ window.register = {
           "year": 2022,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -480,7 +500,8 @@ window.register = {
           "year": 2025,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Gymnasiets år 2",
@@ -488,10 +509,11 @@ window.register = {
           "year": 2025,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -510,7 +532,8 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -518,10 +541,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -534,8 +558,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Medborgarundersökningen ändrades 2021; positiva svar, exklusive vet inte/ingen åsikt."
     },
     {
       "code": "ÖM.2.5",
@@ -547,8 +571,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Positiv utveckling 2023, bibehållen nivå till 2025; exakt andel saknas i texten."
     },
     {
       "code": "ÖM.2.6",
@@ -566,10 +590,11 @@ window.register = {
           "year": 2022,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -588,10 +613,11 @@ window.register = {
           "year": 2025,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -604,8 +630,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Läsår 2025/26: hälsosamtal pågår; insamlingsmetod ändrad, data saknas 2022–2024."
     },
     {
       "code": "ÖM.3.3",
@@ -617,8 +643,8 @@ window.register = {
       "trend": "negativ",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Närvarande vid godkända LOK-sammankomster per invånare 7–20 år. Uppgifter om andel deltagare är kontext, inte deltagartillfällen."
     },
     {
       "code": "ÖM.3.4",
@@ -630,8 +656,8 @@ window.register = {
       "trend": "oförändrad",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Minst 150 minuter per vecka; frågan infördes 2018."
     },
     {
       "code": "ÖM.3.5",
@@ -643,8 +669,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Positiva svar exklusive vet inte/ingen åsikt. 2025 anges könsskillnad på 6 procentenheter, men inte nivåerna."
     },
     {
       "code": "ÖM.3.6",
@@ -662,7 +688,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -670,10 +697,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -692,10 +720,11 @@ window.register = {
           "year": 2024,
           "unit": "lån/invånare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -707,9 +736,19 @@ window.register = {
       "printedPage": 18,
       "trend": "positiv",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Riket",
+          "value": 65,
+          "year": null,
+          "unit": "%",
+          "role": "jämförelse",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Endast kontext/jämförelsevärde",
+      "observationNote": "Positiva svar exklusive vet inte/ingen åsikt. Riket 65 %; Luleås nivå saknas i texten."
     },
     {
       "code": "ÖM.3.9",
@@ -727,10 +766,11 @@ window.register = {
           "year": 2024,
           "unit": "deltagare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -743,8 +783,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Naturreservat och biotopskydd på öar; oförändrat fram till 2025."
     },
     {
       "code": "ÖM.4.2",
@@ -756,8 +796,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Naturreservat, naturminne och biotopskydd; genomsnittlig ökning anges men aktuell nivå saknas."
     },
     {
       "code": "ÖM.4.3",
@@ -775,7 +815,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "kontext"
         },
         {
           "group": "Riket skyddad havsyta",
@@ -783,10 +824,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Avser havsyta, inte total kommunareal."
     },
     {
@@ -799,8 +841,8 @@ window.register = {
       "trend": "negativ",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "2023 finns ny statistik; förändring högst 0,4 procentenheter, exakt nivå saknas."
     },
     {
       "code": "ÖM.4.5",
@@ -812,8 +854,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Klassning i olika cykler enligt ramdirektivet för vatten; inga nya värden januari 2026."
     },
     {
       "code": "ÖM.4.6",
@@ -824,9 +866,19 @@ window.register = {
       "printedPage": 22,
       "trend": "otydlig",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Riket",
+          "value": 34.3,
+          "year": null,
+          "unit": "%",
+          "role": "jämförelse",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Endast kontext/jämförelsevärde",
+      "observationNote": "Klassning i olika cykler; inga nya värden januari 2026. Riket 34,3 %, år ej angivet."
     },
     {
       "code": "ÖM.4.7",
@@ -838,8 +890,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Avstånd till skyddad natur enligt SCB; jämförelsekommuner ca 1 km, Luleås nivå saknas."
     },
     {
       "code": "ÖM.5.1",
@@ -851,8 +903,8 @@ window.register = {
       "trend": "oförändrad",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Exkluderar utsläppshandlande industri och utsläpp från tillverkning i andra länder; 2023 ungefär oförändrat mot 2022."
     },
     {
       "code": "ÖM.5.2",
@@ -864,8 +916,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Avser småhus i stadsbygdens stadsdelar, väderberoende."
     },
     {
       "code": "ÖM.5.3",
@@ -877,8 +929,8 @@ window.register = {
       "trend": "oförändrad",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "All energi inom kommunens geografiska yta dividerad med invånare."
     },
     {
       "code": "ÖM.5.4",
@@ -896,10 +948,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -918,10 +971,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "kontext"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Avser kommunorganisationen, inte hela geografiska området."
     },
     {
@@ -940,10 +994,11 @@ window.register = {
           "year": 2024,
           "unit": "MW",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -956,8 +1011,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Transporter inklusive slitage och avdunstning; 2023 ökade utsläppen, exakt Luleåvärde saknas."
     },
     {
       "code": "ÖM.5.8",
@@ -975,10 +1030,11 @@ window.register = {
           "year": 2024,
           "unit": "antal",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -991,8 +1047,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Sammanvägt trygghetsindex; lägre är bättre."
     },
     {
       "code": "ÖM.6.2",
@@ -1010,7 +1066,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män (cirka)",
@@ -1018,7 +1075,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Kvinnor",
@@ -1026,7 +1084,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -1034,10 +1093,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1050,8 +1110,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "2024 ungefär samma nivå som riket, exakt nivå saknas i texten."
     },
     {
       "code": "ÖM.6.4",
@@ -1069,7 +1129,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -1077,10 +1138,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1099,7 +1161,8 @@ window.register = {
           "year": 2022,
           "unit": "brott/100 000 invånare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -1107,10 +1170,11 @@ window.register = {
           "year": 2022,
           "unit": "brott/100 000 invånare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1123,8 +1187,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Alla permanenta boendeformer oavsett upplåtelseform."
     },
     {
       "code": "ÖM.6.7",
@@ -1135,9 +1199,19 @@ window.register = {
       "printedPage": 31,
       "trend": "otydlig",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Färdigställda lägenheter i flerbostadshus",
+          "value": 165,
+          "year": 2024,
+          "unit": "antal",
+          "role": "kontext",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Endast kontext/jämförelsevärde",
+      "observationNote": "Färdigställda bostäder i flerfamiljs- och småhus per 1000 invånare; text anger absolut antal i flerbostadshus."
     },
     {
       "code": "ÖM.6.8",
@@ -1149,8 +1223,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Kvalitetsavvikelse",
+      "observationNote": "2023 års värde uppges felaktigt; inga nya publicerade värden för 2024–2025."
     },
     {
       "code": "ÖM.6.9",
@@ -1168,10 +1242,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1183,9 +1258,37 @@ window.register = {
       "printedPage": 33,
       "trend": "oförändrad",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Barn inom 500 m",
+          "value": 2264,
+          "year": 2024,
+          "unit": "antal",
+          "role": "kontext",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Barn totalt",
+          "value": 3577,
+          "year": 2024,
+          "unit": "antal",
+          "role": "kontext",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Rapportens angivna andel (motstridig)",
+          "value": 59,
+          "year": 2024,
+          "unit": "%",
+          "role": "avvikelse",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Kvalitetsavvikelse",
+      "observationNote": "Rubrik avser hushåll, text avser barn. 2264/3577 ≈ 63,3 %, rapporten anger 59 %. Måste verifieras."
     },
     {
       "code": "ÖM.7.1",
@@ -1197,8 +1300,8 @@ window.register = {
       "trend": "negativ",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Påstigande på bussar i kommunen. Texten beskriver normalt årsresande, inte aktuellt värde per invånare."
     },
     {
       "code": "ÖM.7.2",
@@ -1210,8 +1313,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Bilförare, inte passagerare. RVU vart femte år; rapporten inväntar 2025 års resultat."
     },
     {
       "code": "ÖM.7.3",
@@ -1229,10 +1332,11 @@ window.register = {
           "year": 2024,
           "unit": "kg/invånare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1245,8 +1349,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "RVU vart femte år; rapporten inväntar 2025 års resultat."
     },
     {
       "code": "ÖM.7.6",
@@ -1258,8 +1362,8 @@ window.register = {
       "trend": "oförändrad",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Fågelavstånd, minst en avgång per timme vardagar kl 6–20."
     },
     {
       "code": "ÖM.7.7",
@@ -1271,8 +1375,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Registrerade personbilar på fysiska och juridiska personer i kommunen."
     },
     {
       "code": "ÖM.7.8",
@@ -1290,10 +1394,11 @@ window.register = {
           "year": 2024,
           "unit": "m/invånare",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Kvalitetsavvikelse",
       "observationNote": null
     },
     {
@@ -1312,10 +1417,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1334,10 +1440,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1356,10 +1463,11 @@ window.register = {
           "year": 2024,
           "unit": "index 0–100",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1378,10 +1486,11 @@ window.register = {
           "year": 2022,
           "unit": "antal",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "kontext"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Absolut antal, inte per tusen invånare enligt definitionen."
     },
     {
@@ -1394,8 +1503,8 @@ window.register = {
       "trend": "positiv",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "2025 års uppgift är preliminär och beskriver förväntad nivå över 80 000; inte slutligt mätvärde."
     },
     {
       "code": "ÖM.8.5",
@@ -1406,9 +1515,19 @@ window.register = {
       "printedPage": 41,
       "trend": "otydlig",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Utflyttade per år (drygt)",
+          "value": 3500,
+          "year": null,
+          "unit": "antal",
+          "role": "kontext",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Endast kontext/jämförelsevärde",
+      "observationNote": "Drygt 3500 utflyttade per år; inget specifikt statistikår anges."
     },
     {
       "code": "ÖM.8.6",
@@ -1426,10 +1545,11 @@ window.register = {
           "year": 2023,
           "unit": "miljoner kr",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1441,9 +1561,19 @@ window.register = {
       "printedPage": 42,
       "trend": "positiv",
       "report": "2026-02",
-      "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observations": [
+        {
+          "group": "Riket",
+          "value": 0.77,
+          "year": null,
+          "unit": "kvot",
+          "role": "jämförelse",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Endast kontext/jämförelsevärde",
+      "observationNote": "Kvot (0–19 + 65+) / 20–64 år; riket 0,77, Luleå lägre, år ej angivet."
     },
     {
       "code": "ÖM.8.8",
@@ -1461,7 +1591,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "kontext"
         },
         {
           "group": "Riket fast bredband",
@@ -1469,10 +1600,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Fast bredband; hastighetsgräns för detta textvärde behöver verifieras."
     },
     {
@@ -1491,7 +1623,8 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Kvinnor",
@@ -1499,7 +1632,8 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -1507,7 +1641,8 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -1515,10 +1650,11 @@ window.register = {
           "year": 2024,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1537,10 +1673,11 @@ window.register = {
           "year": 2023,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1553,8 +1690,8 @@ window.register = {
       "trend": "otydlig",
       "report": "2026-02",
       "observations": [],
-      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
-      "observationNote": null
+      "observationStatus": "Inget exakt huvudvärde registrerat",
+      "observationNote": "Värden under 5 visas inte; trend otydlig."
     },
     {
       "code": "ÖM.9.4",
@@ -1572,10 +1709,11 @@ window.register = {
           "year": 2022,
           "unit": "antal personer",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "kontext"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Endast kontext/jämförelsevärde",
       "observationNote": "Antal, inte indikatorns andel."
     },
     {
@@ -1594,7 +1732,8 @@ window.register = {
           "year": 2025,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Riket totalt",
@@ -1602,10 +1741,11 @@ window.register = {
           "year": 2025,
           "unit": "%",
           "source": "rapporttext",
-          "status": "redovisat"
+          "status": "redovisat",
+          "role": "jämförelse"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde med år – behöver källkontroll",
       "observationNote": null
     },
     {
@@ -1624,7 +1764,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Pojkar",
@@ -1632,10 +1773,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1654,7 +1796,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -1662,10 +1805,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1684,10 +1828,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     },
     {
@@ -1706,7 +1851,8 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         },
         {
           "group": "Män",
@@ -1714,10 +1860,11 @@ window.register = {
           "year": null,
           "unit": "%",
           "source": "rapporttext",
-          "status": "statistikår ej uttryckligt angivet"
+          "status": "statistikår ej uttryckligt angivet",
+          "role": "huvudmått (preliminär klassning)"
         }
       ],
-      "observationStatus": "Textvärde registrerat",
+      "observationStatus": "Textvärde utan uttryckligt år",
       "observationNote": null
     }
   ],
