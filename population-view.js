@@ -1,1 +1,53 @@
-(async()=>{const $=id=>document.getElementById(id);let data;try{const r=await fetch('population-series.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json()}catch(e){$('status').textContent='Statistikfilen är ännu inte tillgänglig. Kör SCB-pilotens GitHub Action efter merge.';return}const labels={'8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'},fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:c==='8.7'?3:0});function render(){const c=$('measure').value,from=Math.max(2010,Number($('start').value)||2010),regions=['2580',...($('ref-county').checked?['25']:[]),...(c!=='8.5'&&$('ref-country').checked?['00']:[])],rows=(data.series[c]||[]).filter(r=>r.year>=from&&regions.includes(r.region));$('country-label').hidden=c==='8.5';$('ref-country').disabled=c==='8.5';const state=data.status?.[c];$('status').textContent=state?.ok===false?(state.retained?'Tidigare data behålls – senaste hämtning misslyckades.':'Statistik saknas – hämtningen misslyckades.'):'Senast hämtat: '+(state?.updated||data.updated).slice(0,10);$('note').textContent=c==='8.7'?'Kvot: (0–19 år + 65 år och äldre) / 20–64 år. SCB:s officiella kvot dividerad med 100 för Luleå och riket. Norrbotten beräknas från SCB:s åldersstatistik och kontrolljämförs.':c==='8.5'?'SCB:s samtliga utflyttningar inklusive utvandringar enligt regionens avgränsning. Riket utelämnas eftersom inrikes flyttningar inte är jämförbara på riksnivå. Rapportdefinitionen återstår att kontrollera.':'Folkmängd 31 december.';const missing=regions.filter(r=>!rows.some(x=>x.region===r));if(missing.length)$('status').textContent+=' | Saknar data för valt intervall: '+missing.map(r=>data.regions[r]).join(', ');const traces=regions.filter(r=>!missing.includes(r)).map((r,i)=>{const a=rows.filter(x=>x.region===r).sort((a,b)=>a.year-b.year);return {x:a.map(x=>x.year),y:a.map(x=>c==='8.7'?x.value:(a[0]?.value>0?100*x.value/a[0].value:null)),name:data.regions[r],type:'scatter',mode:'lines+markers',line:{color:({'2580':'#005aa7','25':'#d97706','00':'#666666'})[r]},yaxis:'y',customdata:a.map(x=>fmt(x.value,c)),hovertemplate:c==='8.7'?'%{x}: %{customdata}<extra>%{fullData.name}</extra>':'%{x}: %{customdata} (index %{y:.1f})<extra>%{fullData.name}</extra>'}});Plotly.react('chart',traces,{title:labels[c],xaxis:{dtick:1},yaxis:{title:c==='8.7'?labels[c]:'Index (första tillgängliga året = 100)'},shapes:[{type:'line',x0:2025,x1:2025,y0:0,y1:1,yref:'paper',line:{dash:'dot',color:'#777'}}],margin:{t:50,b:50,l:75,r:75}},{responsive:true,displaylogo:false});$('values').innerHTML=rows.sort((a,b)=>b.year-a.year).map(r=>'<tr><td>'+r.year+'</td><td>'+data.regions[r.region]+'</td><td>'+fmt(r.value,c)+'</td><td>'+((r.method==='calculated_age_groups'?'Beräknad från åldersdata · ':'')+(r.ckm?'CKM':'Före CKM'))+'</td></tr>').join('')}for(const id of ['measure','ref-county','ref-country','start'])$(id).onchange=render;$('focus').onclick=()=>{const chart=$('chart');if(document.fullscreenElement)document.exitFullscreen();else chart.requestFullscreen?.()};render()})();
+(async()=>{
+  const $=id=>document.getElementById(id);
+  let data;
+  try {
+    const response=await fetch('population-series.json',{cache:'no-cache'});
+    if(!response.ok) throw Error('HTTP '+response.status);
+    data=await response.json();
+  } catch(e) {
+    $('status').textContent='Statistikfilen är ännu inte tillgänglig. Kör SCB-pilotens GitHub Action efter merge.';
+    return;
+  }
+  const labels={'8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'};
+  const colors={'2580':'#005aa7','25':'#d97706','00':'#666666'};
+  const fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:c==='8.7'?3:0});
+  const fmtIndex=v=>v.toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const preferences={'8.4':'index','8.5':'index','8.7':'original'};
+  function render(){
+    const c=$('measure').value;
+    const from=Math.max(2010,Math.trunc(Number($('start').value)||2010));
+    const indexed=$('display-mode').value==='index';
+    const regions=['2580',...($('ref-county').checked?['25']:[]),...(c!=='8.5'&&$('ref-country').checked?['00']:[])];
+    const rows=(data.series[c]||[]).filter(r=>r.year>=from&&regions.includes(r.region)&&Number.isFinite(r.value));
+    const years=[...new Set(rows.map(r=>r.year))].sort((a,b)=>a-b);
+    const lookup=new Map(rows.map(r=>[r.region+':'+r.year,r]));
+    const active=regions.filter(r=>rows.some(x=>x.region===r));
+    const missing=regions.filter(r=>!active.includes(r));
+    const base= indexed&&active.length ? years.find(y=>active.every(r=>lookup.get(r+':'+y)?.value>0)) : undefined;
+    const indexOf=r=>base===undefined||r.year<base?null:100*r.value/lookup.get(r.region+':'+base).value;
+    $('country-label').hidden=c==='8.5';
+    $('ref-country').disabled=c==='8.5';
+    const state=data.status?.[c];
+    $('status').textContent=state?.ok===false?(state.retained?'Tidigare data behålls – senaste hämtning misslyckades.':'Statistik saknas – hämtningen misslyckades.'):'Senast hämtat: '+(state?.updated||data.updated).slice(0,10);
+    if(missing.length) $('status').textContent+=' | Saknar data för valt intervall: '+missing.map(r=>data.regions[r]).join(', ');
+    $('note').textContent=c==='8.7'?'Kvot: (0–19 år + 65 år och äldre) / 20–64 år. SCB:s officiella kvot dividerad med 100 för Luleå och riket. Norrbotten beräknas från SCB:s åldersstatistik och kontrolljämförs.':c==='8.5'?'SCB:s samtliga utflyttningar inklusive utvandringar enligt regionens avgränsning. Riket utelämnas eftersom inrikes flyttningar inte är jämförbara på riksnivå. Rapportdefinitionen återstår att kontrollera.':'Folkmängd 31 december.';
+    $('index-note').textContent=indexed?(base===undefined?'Index kan inte beräknas: gemensamt år med positiva basvärden saknas.':'Gemensamt basår för visade serier: '+base+' = 100. Basåret kan ändras med års- och områdesval. Värden före basåret visas endast som originalvärden i tabellen.'):'Originalvärden, utan indexering.';
+    const plotYears=years.length?Array.from({length:years[years.length-1]-years[0]+1},(_,i)=>years[0]+i):[];
+    const traces=active.map(r=>{
+      const a=plotYears.map(y=>lookup.get(r+':'+y));
+      return {x:plotYears,y:a.map(x=>!x?null:indexed?indexOf(x):x.value),name:data.regions[r],type:'scatter',mode:'lines+markers',connectgaps:false,line:{color:colors[r]},customdata:a.map(x=>x?fmt(x.value,c):''),hovertemplate:indexed?'%{x}: %{customdata} (index %{y:.1f})<extra>%{fullData.name}</extra>':'%{x}: %{customdata}<extra>%{fullData.name}</extra>'};
+    });
+    const shapes=[];
+    if(plotYears.length&&plotYears[0]<=2025&&plotYears[plotYears.length-1]>=2025)shapes.push({type:'line',x0:2025,x1:2025,y0:0,y1:1,yref:'paper',line:{dash:'dot',color:'#777'}});
+    if(indexed&&base!==undefined)shapes.push({type:'line',xref:'paper',x0:0,x1:1,y0:100,y1:100,line:{dash:'dot',color:'#999'}});
+    Plotly.react('chart',traces,{title:labels[c],xaxis:{dtick:1},yaxis:{title:indexed?(base===undefined?'Index':'Index ('+base+' = 100)'):c==='8.7'?'Försörjningskvot':'Antal personer'},shapes,margin:{t:50,b:50,l:75,r:75}},{responsive:true,displaylogo:false});
+    $('index-heading').hidden=!indexed;
+    $('values').innerHTML=rows.sort((a,b)=>b.year-a.year).map(r=>'<tr><td>'+r.year+'</td><td>'+data.regions[r.region]+'</td><td>'+fmt(r.value,c)+'</td><td'+(indexed?'':' hidden')+'>'+(indexed&&indexOf(r)!==null?fmtIndex(indexOf(r)):'–')+'</td><td>'+((r.method==='calculated_age_groups'?'Beräknad från åldersdata · ':'')+(r.ckm?'CKM':'Före CKM'))+'</td></tr>').join('');
+  }
+  $('measure').onchange=()=>{$('display-mode').value=preferences[$('measure').value];render()};
+  $('display-mode').onchange=()=>{preferences[$('measure').value]=$('display-mode').value;render()};
+  for(const id of ['ref-county','ref-country','start'])$(id).onchange=render;
+  $('focus').onclick=()=>{const chart=$('chart');if(document.fullscreenElement)document.exitFullscreen();else chart.requestFullscreen?.()};
+  render();
+})();
