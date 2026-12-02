@@ -1,0 +1,477 @@
+{
+  "regions": {
+    "2580": "Luleå",
+    "25": "Norrbotten",
+    "00": "Riket",
+    "2582": "Boden"
+  },
+  "series": {
+    "8.4": [
+      {
+        "region": "00",
+        "year": 2010,
+        "value": 9415570.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2011,
+        "value": 9482855.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "value": 9555893.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 9644864.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 9747355.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 9851017.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 9995153.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 10120242.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 10230185.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 10327589.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 10379295.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 10452326.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 10521556.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 10551707.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 10587710.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 10605529.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": true
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "value": 248609.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 248545.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 248637.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 249436.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 249987.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 249733.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 250570.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 251295.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 250497.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 250093.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 249614.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 249693.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 249177.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 248480.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 248620.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 248927.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": true
+      },
+      {
+        "region": "2580",
+        "year": 2010,
+        "value": 74178.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 74426.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 74905.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 75383.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 75966.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 76088.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 76770.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 77470.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 77832.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 78105.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 78549.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 78867.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 79244.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 79352.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 79645.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 80304.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": true
+      },
+      {
+        "region": "2582",
+        "year": 2010,
+        "value": 27471.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2011,
+        "value": 27643.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2012,
+        "value": 27598.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2013,
+        "value": 27838.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2014,
+        "value": 27887.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2015,
+        "value": 27913.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2016,
+        "value": 28042.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2017,
+        "value": 28181.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2018,
+        "value": 28064.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2019,
+        "value": 28080.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2020,
+        "value": 28060.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2021,
+        "value": 28160.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2022,
+        "value": 28048.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2023,
+        "value": 27943.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2024,
+        "value": 28049.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": false
+      },
+      {
+        "region": "2582",
+        "year": 2025,
+        "value": 28624.0,
+        "source": "BE0101C/BefArealTathetKon",
+        "ckm": true
+      }
+    ]
+  },
+  "status": {
+    "8.4": {
+      "ok": true,
+      "updated": "2026-12-02T13:24:47.757167+00:00"
+    },
+    "8.5": {
+      "ok": false,
+      "error": "BE0101G/BefforandrKvRLK: cannot select Forandringar: [('100', 'folkmängd'), ('110', 'folkökning'), ('115', 'födda'), ('130', 'döda'), ('135', 'födelseöverskott'), ('140', 'samtliga inflyttningar'), ('150', 'samtliga utflyttningar'), ('160', 'inflyttningar från kommuner inom länet'), ('170', 'inflyttningar från övriga län'), ('175', 'invandringar'), ('180', 'utflyttningar till kommuner inom länet'), ('190', 'utflyttningar till övriga län'), ('220', 'utvandringar'), ('230', 'flyttningsöverskott totalt'), ('240', 'flyttningsöverskott eget län')]",
+      "retained": false
+    },
+    "8.7": {
+      "ok": false,
+      "error": "8.7: missing region-years [('25', 2010), ('25', 2011), ('25', 2012), ('25', 2013), ('25', 2014), ('25', 2015), ('25', 2016), ('25', 2017), ('25', 2018), ('25', 2019), ('25', 2020), ('25', 2021), ('25', 2022), ('25', 2023), ('25', 2024), ('25', 2025)]",
+      "retained": false
+    }
+  },
+  "updated": "2026-12-02T13:24:47.757167+00:00"
+}
