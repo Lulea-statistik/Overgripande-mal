@@ -14,13 +14,15 @@ def fetch(path, measure, first, last):
         elif code.lower()=="tid": chosen=[x for x in vals if x.isdigit() and first<=int(x)<=last]
         elif code.lower()=="contentscode": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
         else:
-            chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","alla åldrar","samtliga åldrar","samtliga civilstånd","alla civilstånd")]
+            chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","alla åldrar","samtliga åldrar","samtliga civilstånd","alla civilstånd","totalt båda könen","båda könen")]
             if not chosen and code.lower() in ("kon","kön") and len(vals)==2 and first<2025: chosen=vals
+        print(f"{path}: {code}: {chosen}", flush=True)
         if not chosen: raise ValueError(f"{path}: cannot select {code}: {list(zip(vals,labels))[:15]}")
         query.append({"code":code,"selection":{"filter":"item","values":chosen}})
         if code.lower()!="contentscode": axes.append(code)
     result=request(url,{"query":query,"response":{"format":"json"}})
-    columns=[x["code"] for x in result["columns"] if x["type"]!="c"]
+    columns=axes
+    if not result.get("data"): raise ValueError(f"{path}: empty response")
     rows={}
     for row in result["data"]:
         keys=dict(zip(columns,row["key"])); region=keys.get("Region"); year=int(keys["Tid"]); value=row["values"][0]
@@ -29,7 +31,7 @@ def fetch(path, measure, first, last):
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025} for (r,y),v in sorted(rows.items())]
 def main():
     current=datetime.date.today().year-1
-    specs={"8.4":[("BE0101A/BefolkningNy","Folkmängd",2010,2024),("BE0101A/BefolkningCKM","Folkmängd",2025,current)],"8.5":[("BE0101J/Flyttningar97","Utflyttningar",2010,2024),("BE0101J/Flyttningar97CKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
+    specs={"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101J/Flyttningar97","Utflyttningar",2010,2024),("BE0101J/Flyttningar97CKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
     output={"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"regions":REGIONS,"series":{}}
     for code,parts in specs.items():
         rows=[]
@@ -37,7 +39,11 @@ def main():
         if code=="8.7":
             for row in rows: row["value"]/=100
         if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
-        if not any(r["region"]=="2580" and r["year"]==2010 for r in rows): raise ValueError("Missing Luleå 2010 "+code)
+        expected={(r,y) for r in REGIONS for y in range(2010,current+1)}
+        actual={(r["region"],r["year"]) for r in rows}
+        if expected-actual: raise ValueError(f"{code}: missing region-years {sorted(expected-actual)}")
+        if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
+        print(f"{code}: {len(rows)} annual observations", flush=True)
         output["series"][code]=rows
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
