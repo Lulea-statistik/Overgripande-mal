@@ -2,8 +2,7 @@
   "regions": {
     "2580": "Luleå",
     "25": "Norrbotten",
-    "00": "Riket",
-    "2582": "Boden"
+    "00": "Riket"
   },
   "series": {
     "8.4": [
@@ -342,118 +341,6 @@
         "value": 80304.0,
         "source": "BE0101C/BefArealTathetKon",
         "ckm": true
-      },
-      {
-        "region": "2582",
-        "year": 2010,
-        "value": 27471.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2011,
-        "value": 27643.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2012,
-        "value": 27598.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2013,
-        "value": 27838.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2014,
-        "value": 27887.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2015,
-        "value": 27913.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2016,
-        "value": 28042.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2017,
-        "value": 28181.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2018,
-        "value": 28064.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2019,
-        "value": 28080.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2020,
-        "value": 28060.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2021,
-        "value": 28160.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2022,
-        "value": 28048.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2023,
-        "value": 27943.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2024,
-        "value": 28049.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": false
-      },
-      {
-        "region": "2582",
-        "year": 2025,
-        "value": 28624.0,
-        "source": "BE0101C/BefArealTathetKon",
-        "ckm": true
       }
     ],
     "8.7": [
@@ -680,117 +567,231 @@
         "value": 0.722,
         "source": "BE0101A/FkvotHVD",
         "ckm": true
-      },
+      }
+    ],
+    "8.5": [
       {
-        "region": "2582",
+        "region": "25",
         "year": 2010,
-        "value": 0.753,
-        "source": "BE0101A/FkvotHVD",
+        "value": 7124.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2011,
-        "value": 0.763,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6841.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2012,
-        "value": 0.767,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6944.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2013,
-        "value": 0.773,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6766.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2014,
-        "value": 0.7709999999999999,
-        "source": "BE0101A/FkvotHVD",
+        "value": 7004.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2015,
-        "value": 0.7809999999999999,
-        "source": "BE0101A/FkvotHVD",
+        "value": 7448.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2016,
-        "value": 0.802,
-        "source": "BE0101A/FkvotHVD",
+        "value": 7380.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2017,
-        "value": 0.812,
-        "source": "BE0101A/FkvotHVD",
+        "value": 8041.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2018,
-        "value": 0.833,
-        "source": "BE0101A/FkvotHVD",
+        "value": 8082.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2019,
-        "value": 0.8370000000000001,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6807.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2020,
-        "value": 0.841,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6573.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2021,
-        "value": 0.845,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6869.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2022,
-        "value": 0.858,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6763.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2023,
-        "value": 0.866,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6815.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "25",
         "year": 2024,
-        "value": 0.866,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6788.0,
+        "source": "BE0101G/BefforandrKvRLK",
         "ckm": false
       },
       {
-        "region": "2582",
+        "region": "2580",
+        "year": 2010,
+        "value": 3488.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 3511.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 3359.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 3476.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 3390.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 3665.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 3497.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 3527.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 3794.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 3661.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 3579.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 3846.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 3596.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 3554.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 3666.0,
+        "source": "BE0101G/BefforandrKvRLK",
+        "ckm": false
+      },
+      {
+        "region": "25",
         "year": 2025,
-        "value": 0.841,
-        "source": "BE0101A/FkvotHVD",
+        "value": 6717.0,
+        "source": "BE0101G/BefforandrKvRLKCKM",
+        "ckm": true
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 3583.0,
+        "source": "BE0101G/BefforandrKvRLKCKM",
         "ckm": true
       }
     ]
@@ -798,17 +799,17 @@
   "status": {
     "8.4": {
       "ok": true,
-      "updated": "2026-12-02T14:06:17.880347+00:00",
+      "updated": "2026-12-02T14:13:18.223523+00:00",
       "missing": {}
     },
     "8.5": {
-      "ok": false,
-      "error": "BE0101G/BefforandrKvRLKCKM: cannot select Kon: [('TotSa', 'totalt, samtliga män och kvinnor'), ('1', 'män'), ('2', 'kvinnor')]",
-      "retained": false
+      "ok": true,
+      "updated": "2026-12-02T14:13:18.223523+00:00",
+      "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-02T14:06:17.880347+00:00",
+      "updated": "2026-12-02T14:13:18.223523+00:00",
       "missing": {
         "25": [
           2010,
@@ -831,5 +832,5 @@
       }
     }
   },
-  "updated": "2026-12-02T14:06:17.880347+00:00"
+  "updated": "2026-12-02T14:13:18.223523+00:00"
 }
