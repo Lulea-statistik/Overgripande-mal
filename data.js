@@ -161,8 +161,26 @@ window.register = {
       "printedPage": 4,
       "trend": "negativ",
       "report": "2026-02",
-      "value": "Män 73 %, kvinnor 67 %",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Män",
+          "value": 73,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Kvinnor",
+          "value": 67,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.2",
@@ -172,7 +190,35 @@ window.register = {
       "page": 6,
       "printedPage": 5,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 12.1,
+          "year": null,
+          "unit": "dagar/försäkrad",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män",
+          "value": 5.8,
+          "year": null,
+          "unit": "dagar/försäkrad",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 9.7,
+          "year": null,
+          "unit": "dagar/försäkrad",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.3",
@@ -182,7 +228,19 @@ window.register = {
       "page": 6,
       "printedPage": 5,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Män",
+          "value": 81.2,
+          "year": 2022,
+          "unit": "år",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.4",
@@ -192,7 +250,10 @@ window.register = {
       "page": 7,
       "printedPage": 6,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.5",
@@ -203,8 +264,26 @@ window.register = {
       "printedPage": 6,
       "trend": "oförändrad",
       "report": "2026-02",
-      "value": "12 %",
-      "year": 2023
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 12,
+          "year": 2023,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 17,
+          "year": 2023,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.6",
@@ -214,7 +293,19 @@ window.register = {
       "page": 8,
       "printedPage": 7,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Långvarigt bistånd bland biståndsmottagare (intervall)",
+          "value": "26–28",
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Avser andel bland biståndsmottagare, inte indikatorns hela population."
     },
     {
       "code": "ÖM.1.7",
@@ -224,7 +315,10 @@ window.register = {
       "page": 8,
       "printedPage": 7,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.8",
@@ -234,7 +328,27 @@ window.register = {
       "page": 9,
       "printedPage": 8,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Barn 1–5 år (drygt)",
+          "value": 88,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Barn 3–5 år (nästan)",
+          "value": 98,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.9",
@@ -244,7 +358,43 @@ window.register = {
       "page": 9,
       "printedPage": 8,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 88,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män",
+          "value": 87,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket kvinnor",
+          "value": 85,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket män",
+          "value": 87,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.1.10",
@@ -254,7 +404,19 @@ window.register = {
       "page": 10,
       "printedPage": 9,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Mäns uttag",
+          "value": 32.6,
+          "year": 2023,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.1",
@@ -265,8 +427,42 @@ window.register = {
       "printedPage": 10,
       "trend": "oförändrad",
       "report": "2026-02",
-      "value": "83,42 %",
-      "year": 2022
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 83.42,
+          "year": 2022,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Kvinnor",
+          "value": 85,
+          "year": 2022,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Män",
+          "value": 82,
+          "year": 2022,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 80.4,
+          "year": 2022,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.2",
@@ -276,7 +472,27 @@ window.register = {
       "page": 12,
       "printedPage": 11,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Åk 8",
+          "value": 17,
+          "year": 2025,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Gymnasiets år 2",
+          "value": 17,
+          "year": 2025,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.3",
@@ -286,7 +502,27 @@ window.register = {
       "page": 12,
       "printedPage": 11,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 24,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Män",
+          "value": 26,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.4",
@@ -296,7 +532,10 @@ window.register = {
       "page": 13,
       "printedPage": 12,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.5",
@@ -306,7 +545,10 @@ window.register = {
       "page": 13,
       "printedPage": 12,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.2.6",
@@ -316,7 +558,19 @@ window.register = {
       "page": 14,
       "printedPage": 13,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor på ordförandeposter",
+          "value": 58,
+          "year": 2022,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.1",
@@ -326,7 +580,19 @@ window.register = {
       "page": 15,
       "printedPage": 14,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Killar gymnasiets år 2",
+          "value": 73,
+          "year": 2025,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.2",
@@ -336,7 +602,10 @@ window.register = {
       "page": 16,
       "printedPage": 15,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.3",
@@ -346,7 +615,10 @@ window.register = {
       "page": 16,
       "printedPage": 15,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.4",
@@ -356,7 +628,10 @@ window.register = {
       "page": 17,
       "printedPage": 16,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.5",
@@ -366,7 +641,10 @@ window.register = {
       "page": 17,
       "printedPage": 16,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.6",
@@ -376,7 +654,27 @@ window.register = {
       "page": 18,
       "printedPage": 17,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 17.8,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män",
+          "value": 16.1,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.7",
@@ -386,7 +684,19 @@ window.register = {
       "page": 18,
       "printedPage": 17,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 5,
+          "year": 2024,
+          "unit": "lån/invånare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.8",
@@ -396,7 +706,10 @@ window.register = {
       "page": 19,
       "printedPage": 18,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.3.9",
@@ -406,7 +719,19 @@ window.register = {
       "page": 19,
       "printedPage": 18,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 5627,
+          "year": 2024,
+          "unit": "deltagare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.1",
@@ -416,7 +741,10 @@ window.register = {
       "page": 20,
       "printedPage": 19,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.2",
@@ -426,7 +754,10 @@ window.register = {
       "page": 21,
       "printedPage": 20,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.3",
@@ -436,7 +767,27 @@ window.register = {
       "page": 21,
       "printedPage": 20,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Skyddad havsyta",
+          "value": 7.4,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket skyddad havsyta",
+          "value": 9,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Avser havsyta, inte total kommunareal."
     },
     {
       "code": "ÖM.4.4",
@@ -446,7 +797,10 @@ window.register = {
       "page": 22,
       "printedPage": 21,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.5",
@@ -456,7 +810,10 @@ window.register = {
       "page": 22,
       "printedPage": 21,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.6",
@@ -466,7 +823,10 @@ window.register = {
       "page": 23,
       "printedPage": 22,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.4.7",
@@ -476,7 +836,10 @@ window.register = {
       "page": 23,
       "printedPage": 22,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.1",
@@ -486,7 +849,10 @@ window.register = {
       "page": 24,
       "printedPage": 23,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.2",
@@ -496,7 +862,10 @@ window.register = {
       "page": 25,
       "printedPage": 24,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.3",
@@ -506,7 +875,10 @@ window.register = {
       "page": 25,
       "printedPage": 24,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.4",
@@ -517,8 +889,18 @@ window.register = {
       "printedPage": 25,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "39 %",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Förnybara drivmedel",
+          "value": 39,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.5",
@@ -528,7 +910,19 @@ window.register = {
       "page": 26,
       "printedPage": 25,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kommunorganisationens personbilar",
+          "value": 70,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Avser kommunorganisationen, inte hela geografiska området."
     },
     {
       "code": "ÖM.5.6",
@@ -539,8 +933,18 @@ window.register = {
       "printedPage": 26,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "9,8 MW",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Installerad effekt",
+          "value": 9.8,
+          "year": 2024,
+          "unit": "MW",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.7",
@@ -550,7 +954,10 @@ window.register = {
       "page": 27,
       "printedPage": 26,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.5.8",
@@ -561,8 +968,18 @@ window.register = {
       "printedPage": 27,
       "trend": "otydlig",
       "report": "2026-02",
-      "value": "95 laddpunkter",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Offentliga laddpunkter",
+          "value": 95,
+          "year": 2024,
+          "unit": "antal",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.1",
@@ -572,7 +989,10 @@ window.register = {
       "page": 29,
       "printedPage": 28,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.2",
@@ -582,7 +1002,43 @@ window.register = {
       "page": 30,
       "printedPage": 29,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 22,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män (cirka)",
+          "value": 7,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Kvinnor",
+          "value": 38,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 28,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.3",
@@ -592,7 +1048,10 @@ window.register = {
       "page": 30,
       "printedPage": 29,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.4",
@@ -602,7 +1061,27 @@ window.register = {
       "page": 31,
       "printedPage": 30,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt (cirka)",
+          "value": 75,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 64,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.5",
@@ -612,7 +1091,27 @@ window.register = {
       "page": 31,
       "printedPage": 30,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 107,
+          "year": 2022,
+          "unit": "brott/100 000 invånare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 107,
+          "year": 2022,
+          "unit": "brott/100 000 invånare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.6",
@@ -622,7 +1121,10 @@ window.register = {
       "page": 32,
       "printedPage": 31,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.7",
@@ -632,7 +1134,10 @@ window.register = {
       "page": 32,
       "printedPage": 31,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.8",
@@ -642,7 +1147,10 @@ window.register = {
       "page": 33,
       "printedPage": 32,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.9",
@@ -653,8 +1161,18 @@ window.register = {
       "printedPage": 32,
       "trend": "oförändrad",
       "report": "2026-02",
-      "value": "74 %",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 74,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.6.10",
@@ -664,7 +1182,10 @@ window.register = {
       "page": 34,
       "printedPage": 33,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.1",
@@ -674,7 +1195,10 @@ window.register = {
       "page": 35,
       "printedPage": 34,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.2",
@@ -684,7 +1208,10 @@ window.register = {
       "page": 36,
       "printedPage": 35,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.3",
@@ -695,8 +1222,18 @@ window.register = {
       "printedPage": 35,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "462 kg/invånare",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 462,
+          "year": 2024,
+          "unit": "kg/invånare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.4",
@@ -706,7 +1243,10 @@ window.register = {
       "page": 37,
       "printedPage": 36,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.6",
@@ -716,7 +1256,10 @@ window.register = {
       "page": 37,
       "printedPage": 36,
       "trend": "oförändrad",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.7",
@@ -726,7 +1269,10 @@ window.register = {
       "page": 38,
       "printedPage": 37,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.8",
@@ -737,8 +1283,18 @@ window.register = {
       "printedPage": 37,
       "trend": "oförändrad",
       "report": "2026-02",
-      "value": "3 m/invånare",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 3,
+          "year": 2024,
+          "unit": "m/invånare",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.7.9",
@@ -748,7 +1304,19 @@ window.register = {
       "page": 39,
       "printedPage": 38,
       "trend": "negativ",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 10,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.1",
@@ -758,7 +1326,19 @@ window.register = {
       "page": 40,
       "printedPage": 39,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 18,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.2",
@@ -768,7 +1348,19 @@ window.register = {
       "page": 41,
       "printedPage": 40,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 70,
+          "year": 2024,
+          "unit": "index 0–100",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.3",
@@ -778,7 +1370,19 @@ window.register = {
       "page": 41,
       "printedPage": 40,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Nya företag",
+          "value": 492,
+          "year": 2022,
+          "unit": "antal",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Absolut antal, inte per tusen invånare enligt definitionen."
     },
     {
       "code": "ÖM.8.4",
@@ -788,7 +1392,10 @@ window.register = {
       "page": 42,
       "printedPage": 41,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.5",
@@ -798,7 +1405,10 @@ window.register = {
       "page": 42,
       "printedPage": 41,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.6",
@@ -809,8 +1419,18 @@ window.register = {
       "printedPage": 42,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "85 334 miljoner kr",
-      "year": 2023
+      "observations": [
+        {
+          "group": "Omsättning",
+          "value": 85334,
+          "year": 2023,
+          "unit": "miljoner kr",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.7",
@@ -820,7 +1440,10 @@ window.register = {
       "page": 43,
       "printedPage": 42,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.8.8",
@@ -830,7 +1453,27 @@ window.register = {
       "page": 44,
       "printedPage": 43,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Fast bredband",
+          "value": 98,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Riket fast bredband",
+          "value": 98,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Fast bredband; hastighetsgräns för detta textvärde behöver verifieras."
     },
     {
       "code": "ÖM.9.1",
@@ -841,8 +1484,42 @@ window.register = {
       "printedPage": 44,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "83 %",
-      "year": 2024
+      "observations": [
+        {
+          "group": "Totalt (avrundat)",
+          "value": 83,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Kvinnor",
+          "value": 83.6,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Män",
+          "value": 81.9,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 81,
+          "year": 2024,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.2",
@@ -853,8 +1530,18 @@ window.register = {
       "printedPage": 45,
       "trend": "positiv",
       "report": "2026-02",
-      "value": "83,7 %",
-      "year": 2023
+      "observations": [
+        {
+          "group": "Kvinnors mediannettoinkomst relativt mäns",
+          "value": 83.7,
+          "year": 2023,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.3",
@@ -864,7 +1551,10 @@ window.register = {
       "page": 46,
       "printedPage": 45,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [],
+      "observationStatus": "Inget säkert textvärde registrerat i denna etapp",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.4",
@@ -874,7 +1564,19 @@ window.register = {
       "page": 47,
       "printedPage": 46,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Unga utanför arbete/studier",
+          "value": 325,
+          "year": 2022,
+          "unit": "antal personer",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": "Antal, inte indikatorns andel."
     },
     {
       "code": "ÖM.9.5",
@@ -885,8 +1587,26 @@ window.register = {
       "printedPage": 46,
       "trend": "otydlig",
       "report": "2026-02",
-      "value": "87,5 %",
-      "year": 2025
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 87.5,
+          "year": 2025,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        },
+        {
+          "group": "Riket totalt",
+          "value": 84.2,
+          "year": 2025,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "redovisat"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.6",
@@ -896,7 +1616,27 @@ window.register = {
       "page": 48,
       "printedPage": 47,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Flickor",
+          "value": 80,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Pojkar",
+          "value": 76,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.7",
@@ -906,7 +1646,27 @@ window.register = {
       "page": 48,
       "printedPage": 47,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 50,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män",
+          "value": 40,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.8",
@@ -916,7 +1676,19 @@ window.register = {
       "page": 49,
       "printedPage": 48,
       "trend": "otydlig",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Totalt",
+          "value": 34,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     },
     {
       "code": "ÖM.9.9",
@@ -926,7 +1698,27 @@ window.register = {
       "page": 49,
       "printedPage": 48,
       "trend": "positiv",
-      "report": "2026-02"
+      "report": "2026-02",
+      "observations": [
+        {
+          "group": "Kvinnor",
+          "value": 59,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        },
+        {
+          "group": "Män",
+          "value": 44,
+          "year": null,
+          "unit": "%",
+          "source": "rapporttext",
+          "status": "statistikår ej uttryckligt angivet"
+        }
+      ],
+      "observationStatus": "Textvärde registrerat",
+      "observationNote": null
     }
   ],
   "links": [
@@ -1704,5 +2496,6 @@ window.register = {
         ]
       }
     ]
-  }
+  },
+  "observationMethod": "Urval av explicit redovisade värden i rapportens löptext. Saknat år lämnas tomt. Värden avser olika populationer och är inte automatiskt jämförbara. Inte en fullständig tidsserie."
 };
