@@ -567,6 +567,201 @@
         "value": 0.722,
         "source": "BE0101A/FkvotHVD",
         "ckm": true
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "value": 0.744086,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          53670,
+          142544,
+          52395
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 0.748864,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          52731,
+          142118,
+          53696
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 0.753224,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51978,
+          141817,
+          54842
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 0.759206,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51573,
+          141789,
+          56074
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 0.76456,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51252,
+          141671,
+          57064
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 0.774844,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51127,
+          140707,
+          57899
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 0.78592,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51616,
+          140303,
+          58651
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 0.798716,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          52326,
+          139708,
+          59261
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 0.812044,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          52234,
+          138240,
+          60023
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 0.818951,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51967,
+          137493,
+          60633
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 0.82216,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51626,
+          136988,
+          61000
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 0.829306,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51631,
+          136496,
+          61566
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 0.834166,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          51285,
+          135853,
+          62039
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 0.837326,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          50844,
+          135240,
+          62396
+        ]
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 0.838579,
+        "source": "BE0101A/BefolkManad",
+        "ckm": false,
+        "method": "calculated_age_groups",
+        "age_counts": [
+          50477,
+          135224,
+          62919
+        ]
       }
     ],
     "8.5": [
@@ -799,38 +994,23 @@
   "status": {
     "8.4": {
       "ok": true,
-      "updated": "2026-12-02T14:13:18.223523+00:00",
+      "updated": "2026-12-02T14:52:50.572341+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-02T14:13:18.223523+00:00",
+      "updated": "2026-12-02T14:52:50.572341+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-02T14:13:18.223523+00:00",
+      "updated": "2026-12-02T14:52:50.572341+00:00",
       "missing": {
         "25": [
-          2010,
-          2011,
-          2012,
-          2013,
-          2014,
-          2015,
-          2016,
-          2017,
-          2018,
-          2019,
-          2020,
-          2021,
-          2022,
-          2023,
-          2024,
           2025
         ]
       }
     }
   },
-  "updated": "2026-12-02T14:13:18.223523+00:00"
+  "updated": "2026-12-02T14:52:50.572341+00:00"
 }
