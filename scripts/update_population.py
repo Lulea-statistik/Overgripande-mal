@@ -43,15 +43,20 @@ def age_ratios(path, first, last):
     for v in meta["variables"]:
         code=v["code"]; vals=v["values"]; labels=v["valueTexts"]; k=code.lower()
         if k=="region": chosen=[r for r in REGIONS if r in vals]
-        elif k=="tid": chosen=[y for y in vals if re.fullmatch(r"\d{4}M12",y) and first<=int(y[:4])<=last]
+        elif k=="tid": chosen=[y for y in vals if re.fullmatch(r"\d{4}(?:M12)?",y) and first<=int(y[:4])<=last]
         elif k=="alder":
             # Prefer the exact three official age aggregates, otherwise disjoint single ages.
             for x,t in zip(vals,labels):
                 t=t.replace("–","-").replace("−","-").strip().lower()
+                t=re.sub(r"\s+"," ",t)
+                t=t.replace(" år och uppåt"," år och äldre").replace(" år och över"," år och äldre")
                 if re.fullmatch(r"0\s*-\s*19 år",t): groups[x]=0
                 elif re.fullmatch(r"20\s*-\s*64 år",t): groups[x]=1
-                elif re.fullmatch(r"65\s*(\+|år och äldre|år eller äldre|år och däröver|-\s* år)",t): groups[x]=2
+                elif re.fullmatch(r"65\s*(\+\s*(?:år)?|år och äldre|år eller äldre|år och däröver|-\s*(?:år)?| -  högsta ålder)",t): groups[x]=2
             if len(groups)!=3 or set(groups.values())!={0,1,2}:
+                if last>=2025:
+                    print(f"{path}: age metadata {list(zip(vals,labels))}",flush=True)
+                    raise ValueError("CKM: exact broad age aggregates unavailable")
                 groups={}
                 for x,t in zip(vals,labels):
                     m=re.fullmatch(r"(\d+)\s*(?:\+\s*)?år(?:\s*(?:och äldre|eller äldre|och däröver))?",t.strip().lower())
@@ -99,7 +104,7 @@ def main():
             if code=="8.7":
                 for row in rows: row["value"]/=100
                 official={(r["region"],r["year"]):r["value"] for r in rows}
-                for path,first,last in [("BE0101A/BefolkManad",2010,2024),("BE0101A/BefolkManadCKM",2025,current)]:
+                for path,first,last in [("BE0101A/BefolkManad",2010,2024),("BE0101A/FolkmangdDecCKM",2025,current)]:
                     try:
                         derived=age_ratios(path,first,last)
                         diffs=[abs(r["value"]-official[(r["region"],r["year"])]) for r in derived if (r["region"],r["year"]) in official]
