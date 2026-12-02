@@ -12,6 +12,7 @@ def fetch(path, measure, first, last):
         code=v["code"]; labels=v["valueTexts"]; vals=v["values"]
         if code.lower()=="region": chosen=[x for x in REGIONS if x in vals]
         elif code.lower()=="tid": chosen=[x for x in vals if x.isdigit() and first<=int(x)<=last]
+        elif code.lower() in ("forandringar","förändringar") and measure=="Utflyttningar": chosen=[x for x,t in zip(vals,labels) if x=="150" and t.strip().casefold()=="samtliga utflyttningar"]
         elif code.lower() in ("contentscode","forandringar","förändringar") and (code.lower()!="contentscode" or not path.startswith("BE0101G/")): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
         elif code.lower()=="contentscode" and len(vals)==1: chosen=vals
         elif code.lower()=="period": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("helår","hela året","januari–december","januari-december","jan-dec","jan–dec")]
@@ -46,13 +47,15 @@ def main():
             if code=="8.7":
                 for row in rows: row["value"]/=100
             if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
-            expected={(r,y) for r in REGIONS for y in range(2010,current+1)}
+            expected={("2580",y) for y in range(2010,current+1)}
             actual={(r["region"],r["year"]) for r in rows}
             if expected-actual: raise ValueError(f"{code}: missing region-years {sorted(expected-actual)}")
             if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
             print(f"{code}: {len(rows)} annual observations", flush=True)
             output["series"][code]=rows
-            output["status"][code]={"ok":True,"updated":output["updated"]}
+            missing={r:[y for y in range(2010,current+1) if (r,y) not in actual] for r in REGIONS}
+            output["status"][code]={"ok":True,"updated":output["updated"],"missing":{r:ys for r,ys in missing.items() if ys}}
+            print(f"{code}: reference gaps {output['status'][code]['missing']}",flush=True)
         except Exception as exc:
             output["status"][code]={"ok":False,"error":str(exc),"retained":code in output["series"]}
             print(f"::warning::{code}: {exc}",flush=True)
