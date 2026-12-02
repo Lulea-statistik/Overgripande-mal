@@ -1,2 +1,44 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#222;font:16px/1.55 system-ui,sans-serif}header{background:#242424;color:white;padding:28px max(5%,calc((100% - 1100px)/2))}header h1{margin:0;font-size:clamp(24px,4vw,36px)}nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}nav a{color:white;border:1px solid #aaa;border-radius:5px;padding:8px 14px;text-decoration:none}nav a[aria-current],nav a:hover{background:#a51d35;border-color:#a51d35}main{max-width:1100px;margin:auto;padding:24px}article,.panel{background:white;border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin-top:0}a{color:#a51d35}label{display:block;font-weight:600}select,input{font:inherit;padding:9px;max-width:100%;width:100%;border:1px solid #aaa;border-radius:4px} .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}small{color:#555}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd;vertical-align:top}.scroll{overflow-x:auto}summary{cursor:pointer;font-weight:600}footer{max-width:1100px;margin:auto;padding:24px}a:focus-visible,summary:focus-visible{outline:3px solid #d88b00}
-.vision-flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.vision-flow a{display:block;flex:1 1 150px;border:1px solid #a51d35;padding:12px;border-radius:6px;text-align:center;font-weight:600}.vision-flow a:hover{background:#a51d35;color:white}section+section{border-top:1px solid #ddd;margin-top:16px;padding-top:12px}
+:root{--bg:#f5f7f9;--card:#fff;--text:#17212b;--muted:#5c6b78;--line:#d9e0e6;--accent:#005aa7;--direct:#257a4d;--reservation:#b66b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.hero{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 28px}.eyebrow{margin:0 0 6px;color:var(--accent);font-weight:700}.hero h1{margin:0;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em}.lead{margin:10px 0 0;color:var(--muted);font-size:1.1rem}
+main{padding:24px 0 40px}.controls{display:grid;grid-template-columns:2fr 1.4fr 1.5fr auto;gap:12px;align-items:end;margin-bottom:16px}.controls label{font-weight:650;font-size:.9rem}.controls select,.controls button{width:100%;margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);padding:9px 11px;font:inherit}.controls button{cursor:pointer;font-weight:700}.controls button:hover{border-color:#9facb7}
+.notice{margin:0 0 16px;padding:11px 14px;border-left:4px solid var(--reservation);background:#fff7e8;border-radius:6px;color:#5c3b00}.notice:empty{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}.panel-head{display:flex;gap:18px;justify-content:space-between;align-items:flex-start}.panel h2,.method h2{margin:0 0 8px;font-size:1.22rem}.panel p{margin:0;color:var(--muted)}.chart{min-height:430px}.legend-note{white-space:nowrap;color:var(--muted);font-size:.86rem}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 12px}.dot.direct{background:var(--direct)}.dot.reservation{background:var(--reservation)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:#fff}.status-pill{display:inline-block;border-radius:999px;padding:3px 8px;font-size:.8rem;font-weight:700}.status-pill.direct{background:#e9f6ef;color:#155c37}.status-pill.reservation{background:#fff1d6;color:#794700}
+.method{background:#eef4f8;border-radius:12px;padding:18px 20px}.method p{margin:.55rem 0}.footer{padding:0 0 32px;color:var(--muted);font-size:.88rem}
+@media(max-width:800px){.controls{grid-template-columns:1fr}.panel-head{display:block}.legend-note{white-space:normal;margin-top:8px}.chart{min-height:360px}.wrap{width:min(100% - 20px,1180px)}}
+.registry-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}.registry-controls label{font-weight:650;font-size:.9rem}.registry-controls select{width:100%;margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);padding:9px 11px;font:inherit}
+.class-pill{display:inline-block;min-width:28px;text-align:center;border-radius:999px;padding:3px 8px;font-size:.8rem;font-weight:800;margin-right:5px}.class-a{background:#e9f6ef;color:#155c37}.class-b{background:#e8f1fb;color:#1f5f91}.class-c{background:#fff1d6;color:#794700}.class-d{background:#fdeaea;color:#8a2f2f}
+@media(max-width:800px){.registry-controls{grid-template-columns:1fr}}
+
+#coverageSummary{margin-bottom:12px}.coverage-note{color:var(--muted);font-size:.9rem}
+
+.page-links{margin:14px 0 0}.page-links a{color:var(--accent);font-weight:700;text-decoration:none}.page-links a:hover{text-decoration:underline}.result-note{font-size:.86rem;color:var(--muted)}.result-tag{display:inline-block;border-radius:999px;padding:3px 8px;background:#eef4f8;color:#31556f;font-size:.8rem;font-weight:700}.back-link{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700;text-decoration:none}.back-link:hover{text-decoration:underline}
+
+/* Shared Luleå kommun branding (same logo and favicon as other dashboards). */
+.hero-content{display:flex;align-items:center;gap:24px}
+.hero-copy{min-width:0;flex:1}
+.lulea-brand-logo{display:block;flex:0 0 auto;width:94px;max-height:120px;object-fit:contain}
+.controls .select-search{display:block;width:100%;min-height:40px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);padding:8px 11px;font:inherit;font-weight:400}
+.controls .select-search:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls .select-search-hint{display:block;font-size:.78rem;font-weight:400;color:var(--muted);min-height:0}
+@media(max-width:600px){.hero-content{gap:12px;align-items:flex-start}.lulea-brand-logo{width:60px;max-height:90px}}
+
+/* Identical RVU headers on both pages; preserve the original start-page header height. */
+.hero{padding:34px 0 28px}
+.hero-content{min-height:176px;align-items:center}
+.lulea-brand-logo{display:block;width:100px;max-width:100px;max-height:115px;flex:0 0 100px;object-fit:contain;object-position:center}
+.rvu-page-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rvu-page-nav a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:7px;color:var(--accent);background:#fff;font-weight:700;text-decoration:none}
+.rvu-page-nav a:hover,.rvu-page-nav a:focus-visible{border-color:var(--accent);background:#eef4f8}
+.rvu-page-nav a[aria-current="page"]{background:#005aa7;border-color:#005aa7;color:#fff}
+@media(max-width:600px){
+  .hero{padding:24px 0 20px}
+  .hero-content{min-height:0;align-items:center}
+  .lulea-brand-logo{width:64px;max-width:64px;max-height:85px;flex-basis:64px}
+  .rvu-page-nav{gap:6px}
+  .rvu-page-nav a{padding:7px 9px;font-size:.86rem}
+}
+
+
+main,footer{width:min(1180px,calc(100% - 32px));margin:auto}article,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}a{color:var(--accent)}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}label{display:block;font-weight:650}select,input{font:inherit;width:100%;min-height:44px;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--text)}.scroll{overflow-x:auto}summary{cursor:pointer;font-weight:600}small{color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.vision-flow{display:flex;flex-wrap:wrap;gap:12px}.vision-flow a{flex:1 1 150px;border:1px solid var(--line);padding:12px;border-radius:7px;text-align:center;font-weight:700}.vision-flow a:hover{background:#eef4f8}.vision-intro{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:center}.vision-document{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:#eef4f8;text-decoration:none}.vision-document strong{display:block;font-size:1.5rem}.vision-document:hover{background:#e2eef7}.vision-document span{display:block;margin-top:8px}section+section{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}footer{padding:24px 0;color:var(--muted)}@media(max-width:700px){.vision-intro{grid-template-columns:1fr}.hero h1{font-size:clamp(1.4rem,5vw,2rem)}}
