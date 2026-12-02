@@ -35,6 +35,53 @@ def fetch(path, measure, first, last):
         if region not in regions or not re.fullmatch(r"-?\d+(\.\d+)?",value): continue
         key=(region,year); rows.setdefault(key,[]).append(float(value))
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025} for (r,y),v in sorted(rows.items())]
+def age_ratios(path, first, last):
+    if first>last: return []
+    url=BASE+path
+    meta=request(url)
+    query=[]; axes=[]; groups={}
+    for v in meta["variables"]:
+        code=v["code"]; vals=v["values"]; labels=v["valueTexts"]; k=code.lower()
+        if k=="region": chosen=[r for r in REGIONS if r in vals]
+        elif k=="tid": chosen=[y for y in vals if re.fullmatch(r"\d{4}M12",y) and first<=int(y[:4])<=last]
+        elif k=="alder":
+            # Prefer the exact three official age aggregates, otherwise disjoint single ages.
+            for x,t in zip(vals,labels):
+                t=t.replace("–","-").replace("−","-").strip().lower()
+                if re.fullmatch(r"0\s*-\s*19 år",t): groups[x]=0
+                elif re.fullmatch(r"20\s*-\s*64 år",t): groups[x]=1
+                elif re.fullmatch(r"65\s*(\+|år och äldre|år eller äldre|år och däröver|-\s* år)",t): groups[x]=2
+            if len(groups)!=3 or set(groups.values())!={0,1,2}:
+                groups={}
+                for x,t in zip(vals,labels):
+                    m=re.fullmatch(r"(\d+)\s*(?:\+\s*)?år(?:\s*(?:och äldre|eller äldre|och däröver))?",t.strip().lower())
+                    if m:
+                        a=int(m[1]); groups[x]=0 if a<20 else 1 if a<65 else 2
+                ages=[int(re.match(r"\d+",t.strip())[0]) for x,t in zip(vals,labels) if x in groups]
+                if not ages or sorted(ages)!=list(range(max(ages)+1)) or max(ages)<100: raise ValueError(f"{path}: incomplete age partition {ages}")
+                if last>=2025: raise ValueError("CKM: exact broad age aggregates unavailable; do not sum single-age cells")
+            chosen=list(groups)
+        elif k in ("kon","kön"):
+            chosen=[x for x,t in zip(vals,labels) if x in ("TotSa","1+2") or t.strip().casefold() in ("totalt","totalt, samtliga män och kvinnor","båda könen")]
+            if not chosen and last<2025 and set(vals)=={"1","2"}: chosen=vals
+        elif k=="contentscode" and len(vals)==1: chosen=vals
+        else: raise ValueError(f"{path}: unexpected dimension {code}")
+        if not chosen: raise ValueError(f"{path}: no selection for {code}")
+        query.append({"code":code,"selection":{"filter":"item","values":chosen}})
+        if k!="contentscode": axes.append(code)
+    result=request(url,{"query":query,"response":{"format":"json"}})
+    totals={}; seen=set()
+    for row in result["data"]:
+        keys=dict(zip(axes,row["key"])); r=keys["Region"]; y=int(keys["Tid"][:4]); a=keys["Alder"]; value=row["values"][0]
+        if tuple(row["key"]) in seen or not re.fullmatch(r"\d+",value): raise ValueError("Invalid age observation")
+        seen.add(tuple(row["key"]))
+        totals.setdefault((r,y),[0,0,0])[groups[a]]+=int(value)
+    expected=1
+    for q in query:
+        if q["code"].lower()!="contentscode": expected*=len(q["selection"]["values"])
+    if len(seen)!=expected: raise ValueError("Incomplete age data")
+    return [{"region":r,"year":y,"value":round((v[0]+v[2])/v[1],6),"source":path,"ckm":y>=2025,"method":"calculated_age_groups","age_counts":v} for (r,y),v in sorted(totals.items()) if v[1]>0]
+
 def main():
     current=datetime.date.today().year-1
     specs={"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -51,6 +98,18 @@ def main():
             for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
             if code=="8.7":
                 for row in rows: row["value"]/=100
+                official={(r["region"],r["year"]):r["value"] for r in rows}
+                for path,first,last in [("BE0101A/BefolkManad",2010,2024),("BE0101A/BefolkManadCKM",2025,current)]:
+                    try:
+                        derived=age_ratios(path,first,last)
+                        diffs=[abs(r["value"]-official[(r["region"],r["year"])]) for r in derived if (r["region"],r["year"]) in official]
+                        print(f"{path}: ratio comparison max difference {max(diffs) if diffs else None}",flush=True)
+                        if not diffs or max(diffs)>0.002: raise ValueError("Ratio check failed")
+                        rows.extend(r for r in derived if r["region"]=="25")
+                    except Exception as exc:
+                        print(f"::warning::County ratio {path}: {exc}",flush=True)
+                existing={(r["region"],r["year"]) for r in rows}
+                rows.extend(r for r in output["series"].get(code,[]) if r["region"]=="25" and (r["region"],r["year"]) not in existing)
             if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
             expected={("2580",y) for y in range(2010,current+1)}
             actual={(r["region"],r["year"]) for r in rows}
