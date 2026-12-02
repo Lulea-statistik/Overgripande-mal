@@ -48,3 +48,5 @@ main,footer{width:min(1180px,calc(100% - 32px));margin:auto}article,.panel{backg
 
 /* Crosshair highlighting limited to the direction matrix. */
 #direction-matrix .matrix-axis{background:#e8f1fb;color:#17212b}#direction-matrix .matrix-heading{background:#c9dff2;color:#173b5b}#direction-matrix .matrix-active{background:#005aa7;color:white;box-shadow:inset 0 0 0 2px #004781}#direction-matrix .matrix-active a{color:white}#direction-matrix td:focus-visible{outline:2px solid #004781;outline-offset:-2px}
+
+#agenda-cross-matrix{min-width:920px}#agenda-cross-matrix td,#agenda-cross-matrix thead th:not(:first-child){text-align:center;min-width:40px;padding:10px 6px}#agenda-cross-matrix tbody th{white-space:nowrap}#agenda-cross-matrix .agenda-linked{color:#155c37;font-weight:800;background:#e9f6ef}#agenda-cross-matrix .matrix-axis{background:#e8f1fb;color:#17212b}#agenda-cross-matrix .matrix-heading{background:#c9dff2;color:#173b5b}#agenda-cross-matrix .matrix-active{background:#005aa7;color:white;box-shadow:inset 0 0 0 2px #004781}#agenda-cross-matrix .matrix-active a{color:white}#agenda-cross-matrix :focus-visible{outline:2px solid #004781;outline-offset:-2px}
