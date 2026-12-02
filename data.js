@@ -12,7 +12,9 @@ window.register = {
         "Risk att förebyggande arbete prioriteras ned",
         "Ofrivillig ensamhet bland äldre och personer med funktionsnedsättning",
         "Ojämställda inkomster och uttag av föräldraledighet/VAB"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge förutsättningar för jämlika livsvillkor, god hälsa och livskvalitet för alla genom att uppmärksamma olika villkor avseende kön, ålder, grupper och geografiska områden.",
+      "purposePage": 4
     },
     {
       "id": 2,
@@ -27,7 +29,9 @@ window.register = {
         "Upplevda svårigheter att påverka",
         "Hot mot mänskliga rättigheter",
         "Organiserad välfärdsbrottslighet"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge förutsättningar för delaktighet, jämställd representation och att försvara demokratin.",
+      "purposePage": 10
     },
     {
       "id": 3,
@@ -40,7 +44,9 @@ window.register = {
         "Ökat stillasittande och hälsorisker",
         "Svårigheter att nå nya grupper inom kultur och fritid",
         "Dyrare evenemang"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge jämlika förutsättningar för ett aktivt föreningsliv och öka möjligheterna att utöva och delta.",
+      "purposePage": 14
     },
     {
       "id": 4,
@@ -55,7 +61,9 @@ window.register = {
         "Minskade statliga naturvårdsmedel",
         "Invasiva främmande arter",
         "Klimatdrivna förändringar av växtzoner och årstider"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge förutsättningar för bevarad och återetablerad biologisk mångfald, utvecklade ekosystemtjänster samt förstärka möjligheterna att vara i naturen.",
+      "purposePage": 19
     },
     {
       "id": 5,
@@ -70,7 +78,9 @@ window.register = {
         "Begränsad rådighet över konsumtion och stora utsläppare",
         "Ökad energianvändning vid industrisatsningar",
         "Klimatanpassning i tillräcklig takt"
-      ]
+      ],
+      "purpose": "Målet syftar till att nå klimatneutralitet genom effektivare användning av energi, ökad andel av förnybara bränslen och egen produktion av förnybar energi.",
+      "purposePage": 23
     },
     {
       "id": 6,
@@ -86,7 +96,9 @@ window.register = {
         "Oro utomhus kvällstid, särskilt bland kvinnor",
         "Boendekostnader för unga och ekonomiskt utsatta",
         "Bostadssegregation och sociala barriärer"
-      ]
+      ],
+      "purpose": "Målet syftar till att nå goda bostadsområden, med trygghet, närhet till service och skola samt med en tillgänglighet för alla.",
+      "purposePage": 28
     },
     {
       "id": 7,
@@ -99,7 +111,9 @@ window.register = {
         "Jordbrukets lönsamhet och nedläggningar",
         "Exploatering av produktiv jordbruksmark",
         "E-handelns ökade transportbehov"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge förutsättningar för hållbarare konsumtionsmönster som leder till en effektivare användning av resurser och en minskad miljöpåverkan.",
+      "purposePage": 34
     },
     {
       "id": 8,
@@ -114,7 +128,9 @@ window.register = {
         "Digitalt utanförskap",
         "Långsam utveckling av innovationskulturen",
         "Småföretagens innovations- och digitaliseringsvillkor"
-      ]
+      ],
+      "purpose": "Målet syftar till att ge förutsättningar för innovation vilket förutsätter kompetens att ställa om och utveckla nya branscher, verksamhetsområden och arbetssätt.",
+      "purposePage": 39
     },
     {
       "id": 9,
@@ -130,7 +146,9 @@ window.register = {
         "Vuxnas möjligheter till arbetsmarknadsrelevant utbildning",
         "För långsam inflyttning",
         "Risk för ekonomisk brottslighet"
-      ]
+      ],
+      "purpose": "Målet syftar till att nå en hög kunskapsnivå och att ge möjligheter till praktik och validering av kompetens. Luleås befolkning ska öka till 100 000 invånare.",
+      "purposePage": 44
     }
   ],
   "indicators": [
@@ -1574,5 +1592,117 @@ window.register = {
     "ÖM.3.9: individuell trend otydlig trots negativ bedömning i sammanfattningen."
   ],
   "challengeSourceDate": "2025-11-17",
-  "challengeWording": "Bearbetade kortformuleringar, en per punkt i kommunens webblista."
+  "challengeWording": "Bearbetade kortformuleringar, en per punkt i kommunens webblista.",
+  "vision": {
+    "revision": "September 2021",
+    "images": [
+      [
+        "Levande och växande",
+        "Varierade boendemiljöer, näringsliv och resurshushållning",
+        9
+      ],
+      [
+        "Utrymme med närhet",
+        "Tillgänglighet, trygghet och möten",
+        11
+      ],
+      [
+        "Se möjligheterna",
+        "Lärande, förnyelse och demokratiskt engagemang",
+        13
+      ],
+      [
+        "Naturligt färgstark",
+        "Kust, årstider, friluftsliv och naturvärden",
+        15
+      ],
+      [
+        "Lokalsinne och världsvana",
+        "Regional samverkan och kommunikationer",
+        17
+      ]
+    ],
+    "directions": [
+      {
+        "name": "Stå för öppenhet och mångfald",
+        "page": 21,
+        "links": [
+          [
+            1,
+            "Jämlika hälsovillkor"
+          ],
+          [
+            2,
+            "Inflytande och inkludering"
+          ],
+          [
+            3,
+            "Tillgängliga mötesplatser och aktiviteter"
+          ],
+          [
+            9,
+            "Barns lärande och möjligheter till försörjning"
+          ]
+        ]
+      },
+      {
+        "name": "Lyft identiteten som kuststad året runt",
+        "page": 21,
+        "links": [
+          [
+            3,
+            "Aktiviteter året runt"
+          ],
+          [
+            4,
+            "Skärgårdens naturvärden"
+          ],
+          [
+            6,
+            "Varierat boende nära vatten och natur"
+          ]
+        ]
+      },
+      {
+        "name": "Ta sats för en ledande nordlig region",
+        "page": 22,
+        "links": [
+          [
+            8,
+            "Innovation, teknik och företagande"
+          ],
+          [
+            9,
+            "Lärande och arbetsmarknad"
+          ]
+        ]
+      },
+      {
+        "name": "Bygg för framtiden",
+        "page": 22,
+        "links": [
+          [
+            3,
+            "Miljöer för aktivitet och möten"
+          ],
+          [
+            4,
+            "Naturmiljöer och markresurser"
+          ],
+          [
+            5,
+            "Klimatneutralt samhällsbyggande"
+          ],
+          [
+            6,
+            "Bostäder och levande stadsdelar"
+          ],
+          [
+            7,
+            "Resurseffektivitet och hållbara resor"
+          ]
+        ]
+      }
+    ]
+  }
 };
