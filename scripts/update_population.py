@@ -1,4 +1,4 @@
-import json, urllib.request, urllib.error, pathlib, datetime, re
+import json, urllib.request, urllib.error, urllib.parse, pathlib, datetime, re, itertools, math
 BASE="https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/"
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
@@ -58,6 +58,40 @@ def fetch(path, measure, first, last):
         if set(rows)!=expected or any(len(v)!=len(housing_types) or any(x<0 or not x.is_integer() for x in v) for v in rows.values()):
             raise ValueError("Incomplete housing observations or invalid counts")
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025 if not path.startswith("BO/") else None} for (r,y),v in sorted(rows.items())]
+def stock_v2(first,last):
+    url="https://statistikdatabasen.scb.se/api/v2/tables/TAB824"
+    meta=request(url+"/metadata?lang=sv")
+    selections={"Region":list(REGIONS),"Hustyp":["SMÅHUS","FLERBOST","ÖVRHUS","SPEC"],"Upplatelseform":["1","2","3","ÖVRIGT"],"ContentsCode":["BO0104AH"],"Tid":[str(y) for y in range(first,last+1)]}
+    if set(meta["id"])!=set(selections): raise ValueError("Unexpected TAB824 dimensions")
+    for k,codes in selections.items():
+        labels=meta["dimension"][k]["category"]["label"]
+        if not set(codes)<=set(labels): raise ValueError(f"TAB824 missing codes in {k}")
+    params={"lang":"sv","outputFormat":"json-stat2"}
+    params.update({f"valueCodes[{k}]":",".join(v) for k,v in selections.items()})
+    result=request(url+"/data?"+urllib.parse.urlencode(params))
+    dims=result["id"]
+    if set(dims)!=set(selections): raise ValueError("Unexpected data dimensions")
+    axes=[]
+    for k in dims:
+        idx=result["dimension"][k]["category"]["index"]
+        codes=sorted(idx,key=idx.get) if isinstance(idx,dict) else idx
+        if set(codes)!=set(selections[k]) or len(codes)!=len(selections[k]): raise ValueError(f"Unexpected data codes: {k}")
+        axes.append(codes)
+    if result["size"]!=[len(a) for a in axes]: raise ValueError("Unexpected dimension sizes")
+    values=result["value"]
+    expected=math.prod(map(len,axes))
+    if not isinstance(values,(list,dict)) or (isinstance(values,list) and len(values)!=expected): raise ValueError("Unexpected value array")
+    totals={}
+    for i,coords in enumerate(itertools.product(*axes)):
+        v=values.get(str(i)) if isinstance(values,dict) else values[i]
+        if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<0 or int(v)!=v:
+            raise ValueError(f"Missing or invalid TAB824 cell {coords}: {v}")
+        key=dict(zip(dims,coords))
+        pair=(key["Region"],int(key["Tid"]))
+        totals[pair]=totals.get(pair,0)+int(v)
+    print(f"TAB824: {expected} cells, {len(totals)} region-years",flush=True)
+    return [{"region":r,"year":y,"value":v,"source":"TAB824 (PxWeb API v2)","ckm":None} for (r,y),v in sorted(totals.items())]
+
 def age_ratios(path, first, last):
     if first>last: return []
     url=BASE+path
@@ -113,7 +147,7 @@ def age_ratios(path, first, last):
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
-    specs["6.6"]=[("BO/BO0104/BO0104T01","Antal",2013,current)]
+    specs["6.6"]=[("TAB824","Antal",2013,current)]
     target=pathlib.Path("population-series.json")
     output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
     output["regions"]=REGIONS
@@ -124,7 +158,8 @@ def main():
     for code,parts in specs.items():
         try:
             rows=[]
-            for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
+            for path,measure,first,last in parts:
+                rows+=stock_v2(first,last) if path=="TAB824" else fetch(path,measure,first,last)
             if code=="6.6":
                 national_2025=next((r["value"] for r in rows if r["region"]=="00" and r["year"]==2025),None)
                 if national_2025 is None: raise ValueError("Missing national 2025 stock control")
