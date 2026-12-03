@@ -283,11 +283,19 @@ def election_turnout():
     TABLES[path]="TAB2707"
     meta=metadata_v2(path)
     selections={}
+    region_map={}
+    for v in meta["variables"]:
+        print("TAB2707 METADATA",v["code"],list(zip(v["values"],v["valueTexts"])),flush=True)
     current=datetime.date.today().year
     for v in meta["variables"]:
         k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
         if k=="Region":
-            chosen=list(REGIONS)
+            for region,name in REGIONS.items():
+                allowed={"luleå"} if region=="2580" else {"norrbottens län","norrbotten"} if region=="25" else {"riket","hela riket"}
+                matches=[x for x,t in zip(vals,labels) if t.strip().casefold() in allowed]
+                if len(matches)!=1: raise ValueError(f"Region {name}: expected unique exact label, found {matches}")
+                region_map[matches[0]]=region
+            chosen=list(region_map)
         elif k=="Tid":
             chosen=[x for x in vals if x.isdigit() and 2010<=int(x)<=current and (int(x)-2010)%4==0]
             if not chosen or set(map(int,chosen))!=set(range(2010,max(map(int,chosen))+1,4)) or max(map(int,chosen))<2026:
@@ -307,7 +315,7 @@ def election_turnout():
         keys=dict(zip(axes,row["key"]))
         value=float(row["values"][0])
         if not math.isfinite(value) or not 0<=value<=100: raise ValueError("Invalid turnout percentage")
-        rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":value,"source":"TAB2707 (PxWeb API v2)","ckm":None})
+        rows.append({"region":region_map[keys["Region"]],"year":int(keys["Tid"]),"value":value,"source":"TAB2707 (PxWeb API v2)","ckm":None})
     expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
     if len(rows)!=len(expected) or {(r["region"],r["year"]) for r in rows}!=expected: raise ValueError("Incomplete election results")
     lookup={(r["region"],r["year"]):r["value"] for r in rows}
