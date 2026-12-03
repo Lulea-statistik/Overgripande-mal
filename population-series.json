@@ -1340,34 +1340,426 @@
         "source": "BO/BO0101/BO0101A/LghReHustypAr",
         "ckm": null
       }
+    ],
+    "6.6": [
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 480.42958407707977,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4633678,
+        "population": 9644864.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 479.0100493928866,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4669081,
+        "population": 9747355.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 478.7899564075465,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4716568,
+        "population": 9851017.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 479.8042611253675,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4795717,
+        "population": 9995153.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 480.15175921682504,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4859252,
+        "population": 10120242.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 481.39813698383756,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4924792,
+        "population": 10230185.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 482.03302823146817,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 4978239,
+        "population": 10327589.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 485.3358537357306,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 5037444,
+        "population": 10379295.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 487.54765207284964,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 5096007,
+        "population": 10452326.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 490.29810799847473,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 5158699,
+        "population": 10521556.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 493.95116828016546,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 5212028,
+        "population": 10551707.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 496.8851621360993,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 5260876,
+        "population": 10587710.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 498.9372053011217,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": true,
+        "housing_count": 5291493,
+        "population": 10605529.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 511.0569444667169,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 127476,
+        "population": 249436.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 513.554704844652,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 128382,
+        "population": 249987.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 516.4275446176516,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 128969,
+        "population": 249733.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 522.9716246956938,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 131041,
+        "population": 250570.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 525.5337352513977,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 132064,
+        "population": 251295.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 532.3736412012918,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 133358,
+        "population": 250497.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 536.3684709288145,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 134142,
+        "population": 250093.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 541.504082303076,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 135167,
+        "population": 249614.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 542.882659906365,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 135554,
+        "population": 249693.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 545.756630828688,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 135990,
+        "population": 249177.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 549.0099806825499,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 136418,
+        "population": 248480.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 558.1369157750785,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 138764,
+        "population": 248620.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 561.0962249976901,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": true,
+        "housing_count": 139672,
+        "population": 248927.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 512.264038311025,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 38616,
+        "population": 75383.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 513.5323697443594,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 39011,
+        "population": 75966.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 513.9443801913574,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 39105,
+        "population": 76088.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 518.7052233945552,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 39821,
+        "population": 76770.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 519.8399380405318,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 40272,
+        "population": 77470.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 523.6663583102066,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 40758,
+        "population": 77832.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 528.1736124447858,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 41253,
+        "population": 78105.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 528.6763676176654,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 41527,
+        "population": 78549.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 534.4187049082633,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 42148,
+        "population": 78867.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 536.1415375296552,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 42486,
+        "population": 79244.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 540.8685351345902,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 42919,
+        "population": 79352.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 539.5191160775943,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": false,
+        "housing_count": 42970,
+        "population": 79645.0,
+        "method": "housing_per_1000"
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 537.8935046822077,
+        "source": "TAB824 (PxWeb API v2)",
+        "ckm": true,
+        "housing_count": 43195,
+        "population": 80304.0,
+        "method": "housing_per_1000"
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-03T08:58:25.596262+00:00",
+      "updated": "2026-12-03T10:09:28.587053+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-03T08:58:25.596262+00:00",
+      "updated": "2026-12-03T10:09:28.587053+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-03T08:58:25.596262+00:00",
+      "updated": "2026-12-03T10:09:28.587053+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-03T08:58:25.596262+00:00",
+      "updated": "2026-12-03T10:09:28.587053+00:00",
       "missing": {}
     },
     "6.6": {
-      "ok": false,
-      "error": "GET https://api.scb.se/OV0104/v1/doris/sv/ssd/BO/BO0104/BO0104T01: HTTP 400: Bad Request",
-      "retained": false
+      "ok": true,
+      "updated": "2026-12-03T10:09:28.587053+00:00",
+      "missing": {}
     }
   },
-  "updated": "2026-12-03T08:58:25.596262+00:00"
+  "updated": "2026-12-03T10:09:28.587053+00:00"
 }
