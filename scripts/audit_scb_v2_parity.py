@@ -24,6 +24,27 @@ def stem(s):
 def get(url):
     time.sleep(.4)
     return original(url)
+CATALOGUE=None
+def catalogue():
+    global CATALOGUE
+    if CATALOGUE is not None: return CATALOGUE
+    seen={}
+    for page in range(1,201):
+        result=get(ROOT+"?"+urlencode({"lang":"sv","includeDiscontinued":"true","pageSize":100,"pageNumber":page}))
+        tables=result.get("tables") if isinstance(result,dict) else result
+        if not isinstance(tables,list): raise ValueError(f"Unexpected catalogue response: {str(result)[:1000]}")
+        print("CATALOGUE PAGE",page,len(tables),flush=True)
+        if not tables: break
+        new={t["id"]:t for t in tables}
+        if not set(new)-set(seen): raise ValueError("Repeated catalogue page")
+        seen.update(new)
+        if len(tables)<100: break
+    else: raise ValueError("Catalogue pagination limit exceeded")
+    if not seen: raise ValueError("Empty catalogue")
+    CATALOGUE=list(seen.values())
+    print("CATALOGUE TOTAL",len(CATALOGUE),flush=True)
+    return CATALOGUE
+
 def compare(url,body,v1):
     meta=metadata[url]
     title=meta["title"]
@@ -33,23 +54,28 @@ def compare(url,body,v1):
     query=stem(title)
     print("SOURCE",url,title,"SELECTION",json.dumps(selections,ensure_ascii=False),flush=True)
     found={}
-    for term in (query, " ".join(query.split()[:5])):
-        for page in range(1,11):
-            result=get(ROOT+"?"+urlencode({"lang":"sv","query":term,"includeDiscontinued":"true","pageSize":100,"pageNumber":page}))
-            tables=result.get("tables",[]) if isinstance(result,dict) else result
-            if not isinstance(tables,list): raise ValueError("Unexpected search response")
-            for t in tables:
-                if stem(t.get("label",""))==query:
-                    found[t["id"]]=t
-            if len(tables)<100: break
-        if found: break
+    # Read the complete catalogue once; avoid relying on search tokenization.
+    for t in catalogue():
+        paths=t.get("paths",[])
+        ids={p.get("id") for group in paths for p in group if isinstance(p,dict)}
+        parent=url.rsplit("/",2)[-2]
+        if parent in ids or stem(t.get("label",""))==query:
+            found[t["id"]]=t
+    print("CANDIDATES",parent,len(found),[(k,t.get("label")) for k,t in found.items()],flush=True)
     matches=[]
     v1vars={v["code"]:dict(zip(v["values"],v["valueTexts"])) for v in meta["variables"]}
     for tid,t in found.items():
-        m=get(ROOT+"/"+tid+"/metadata?lang=sv")
+        if stem(t.get("label",""))!=query and not set(t.get("variableNames",[])): continue
+        try:
+            m=get(ROOT+"/"+tid+"/metadata?lang=sv")
+        except Exception as exc:
+            print("CANDIDATE METADATA ERROR",tid,str(exc),flush=True)
+            continue
         if set(m["id"])!=set(selections): continue
         if all(all(code in m["dimension"][k]["category"]["label"] and normalize(v1vars[k][code])==normalize(m["dimension"][k]["category"]["label"][code]) for code in codes) for k,codes in selections.items()):
-            matches.append(tid)
+            print("METADATA MATCH",tid,t.get("label"),flush=True)
+            if stem(t.get("label",""))==query: matches.append(tid)
+            else: print("TITLE DIFFERENCE",title,t.get("label"),flush=True)
     print("MATCHES",url,matches,flush=True)
     if len(matches)!=1: raise ValueError(f"Expected unique table, got {matches}; candidates {list(found)}")
     tid=matches[0]
