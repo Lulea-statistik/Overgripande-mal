@@ -1,12 +1,16 @@
-import json, urllib.request, pathlib, datetime, re
+import json, urllib.request, urllib.error, pathlib, datetime, re
 BASE="https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/"
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
-    with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
+    try:
+        with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
+    except urllib.error.HTTPError as exc:
+        raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {exc.read().decode(\"utf-8\", errors=\"replace\")[:1000]}") from exc
 def fetch(path, measure, first, last):
     regions=[r for r in REGIONS if not (measure=="Utflyttningar" and r=="00")]
     url=(BASE.split("BE/BE0101/")[0]+path if path.startswith("BO/") else BASE+path)
+    print(f"Metadata GET {url}",flush=True)
     meta=request(url)
     query=[]; axes=[]
     for v in meta["variables"]:
@@ -16,7 +20,14 @@ def fetch(path, measure, first, last):
         elif code.lower() in ("forandringar","förändringar") and measure=="Utflyttningar": chosen=[x for x,t in zip(vals,labels) if x=="150" and t.strip().casefold()=="samtliga utflyttningar"]
         elif code.lower() in ("contentscode","forandringar","förändringar") and (code.lower()!="contentscode" or not path.startswith("BE0101G/")): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
         elif code.lower()=="contentscode" and len(vals)==1: chosen=vals
-        elif code.lower()=="hustyp" and path.startswith("BO/"): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","samtliga hustyper","alla hustyper","småhus och flerbostadshus","totalt småhus och flerbostadshus")]
+        elif code.lower()=="hustyp" and path.startswith("BO/"):
+            print(f"Housing types: {list(zip(vals,labels))}",flush=True)
+            chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","samtliga hustyper","alla hustyper","småhus och flerbostadshus","totalt småhus och flerbostadshus")]
+            if len(chosen)>1: raise ValueError("Ambiguous housing total")
+            if not chosen:
+                types={t.strip().casefold():x for x,t in zip(vals,labels)}
+                if {"småhus","flerbostadshus"}<=types.keys(): chosen=[types["småhus"],types["flerbostadshus"]]
+            housing_types=chosen
         elif code.lower()=="period": chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("helår","hela året","januari–december","januari-december","jan-dec","jan–dec")]
         elif code.lower() in ("kon","kön") and "TotSa" in vals: chosen=["TotSa"]
         elif code.lower() in ("kon","kön") and "1+2" in vals: chosen=["1+2"]
@@ -35,6 +46,10 @@ def fetch(path, measure, first, last):
         keys=dict(zip(columns,row["key"])); region=keys.get("Region"); year=int(keys["Tid"]); value=row["values"][0]
         if region not in regions or not re.fullmatch(r"-?\d+(\.\d+)?",value): continue
         key=(region,year); rows.setdefault(key,[]).append(float(value))
+    if path.startswith("BO/"):
+        expected={(r,y) for r in regions for y in range(first,last+1)}
+        if set(rows)!=expected or any(len(v)!=len(housing_types) or any(x<0 or not x.is_integer() for x in v) for v in rows.values()):
+            raise ValueError("Incomplete housing observations or invalid counts")
     return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025 if not path.startswith("BO/") else None} for (r,y),v in sorted(rows.items())]
 def age_ratios(path, first, last):
     if first>last: return []
@@ -90,7 +105,7 @@ def age_ratios(path, first, last):
 
 def main():
     current=datetime.date.today().year-1
-    specs={"6.7":[("BO/BO0101/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
+    specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
     target=pathlib.Path("population-series.json")
     output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
     output["regions"]=REGIONS
