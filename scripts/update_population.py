@@ -358,7 +358,9 @@ def election_turnout():
     years=selections["Tid"]
     expected={(r,int(y)) for r in selections["Region"] for y in years}
     if set(lookup)!=expected: raise ValueError("Incomplete direct turnout")
-    for r,v in (("2580",83.42),("00",80.4)):
+    # SCB statistical news 2022-11-21 (corrected 2022-11-23): national municipal turnout 80.5%.
+    # Keep historical municipal report values unchanged; SKR reports 80.4%.
+    for r,v in (("2580",83.42),("00",80.5)):
         if abs(lookup[(r,2022)]-v)>0.051: raise ValueError(f"2022 report control differs: {r} {lookup[(r,2022)]}")
     rows=[{"region":r,"year":int(y),"value":lookup[(r,int(y))],"source":"TAB2707 (PxWeb API v2)","ckm":None} for r in ("2580","00") for y in years]
     try:
