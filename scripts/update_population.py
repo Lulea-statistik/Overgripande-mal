@@ -6,7 +6,8 @@ def request(url, body=None):
     try:
         with urllib.request.urlopen(req,timeout=90) as r: return json.load(r)
     except urllib.error.HTTPError as exc:
-        raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {exc.read().decode(\"utf-8\", errors=\"replace\")[:1000]}") from exc
+        detail = exc.read().decode("utf-8", errors="replace")[:1000]
+        raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {detail}") from exc
 def fetch(path, measure, first, last):
     regions=[r for r in REGIONS if not (measure=="Utflyttningar" and r=="00")]
     url=(BASE.split("BE/BE0101/")[0]+path if path.startswith("BO/") else BASE+path)
