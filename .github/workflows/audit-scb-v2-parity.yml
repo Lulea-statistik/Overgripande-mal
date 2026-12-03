@@ -1,0 +1,17 @@
+name: Audit SCB v1 v2 parity
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/audit_scb_v2_parity.py
+      - run: python scripts/audit_scb_v2_parity.py
+      - if: always()
+        run: git diff --exit-code -- population-series.json
