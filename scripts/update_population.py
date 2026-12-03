@@ -226,6 +226,58 @@ def life_expectancy(current):
             if r["year"]==2025 and k in checks and abs(r["value"]-checks[k])>0.005: raise ValueError(f"Published control differs: {k}")
     return rows
 
+def low_economic_standard():
+    # SCB published income series starts 2011. Select the exact age and
+    # national-median threshold, never combine rounded subgroup percentages.
+    failures=[]
+    for tid in ("TAB1123","TAB6685"):
+        try:
+            path="low_economic_standard"
+            TABLES[path]=tid
+            meta=metadata_v2(path)
+            selections={}
+            for v in meta["variables"]:
+                k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
+                norm=lambda t: re.sub(r"\s+"," ",t.strip().casefold().replace("–","-").replace("−","-"))
+                if k=="Region": chosen=list(REGIONS)
+                elif k=="Tid":
+                    chosen=[x for x in vals if x.isdigit() and 2011<=int(x)<=datetime.date.today().year-1]
+                    if not chosen or set(map(int,chosen))!=set(range(2011,max(map(int,chosen))+1)) or max(map(int,chosen))<2024: raise ValueError("Incomplete income years")
+                elif k=="Alder": chosen=[x for x,t in zip(vals,labels) if norm(t) in ("0-19 år","0-19")]
+                elif k=="ContentsCode":
+                    chosen=[x for x,t in zip(vals,labels) if norm(t) in ("inkomst < 60 procent","låg ekonomisk standard, procent","låg ekonomisk standard, andel","låg ekonomisk standard (%)")]
+                elif k.lower() in ("inkomstslag","inkomsttyp","inkomst","inkomstbegrepp"):
+                    chosen=[x for x,t in zip(vals,labels) if norm(t)=="disponibel inkomst per k.e. inkl. kapitalvinst"]
+                elif k.lower() in ("hushallstyp","hushållstyp","hushall","hushåll"):
+                    chosen=[x for x,t in zip(vals,labels) if norm(t) in ("samtliga personer","samtliga hushåll","samtliga","totalt")]
+                else: raise ValueError(f"Unverified dimension {k}: {list(zip(vals,labels))[:15]}")
+                if not chosen or not set(chosen)<=set(vals) or (k not in ("Region","Tid") and len(chosen)!=1):
+                    raise ValueError(f"Cannot select {k}: {list(zip(vals,labels))[:20]}")
+                selections[k]=chosen
+                print(tid,k,chosen,flush=True)
+            query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
+            axes=[k for k in selections if k!="ContentsCode"]
+            rows=[]
+            for row in data_v2(path,query)["data"]:
+                keys=dict(zip(axes,row["key"]))
+                value=float(row["values"][0])
+                if not math.isfinite(value) or not 0<=value<=100: raise ValueError("Invalid percentage")
+                rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":value,"source":tid+" (PxWeb API v2)","ckm":None})
+            expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
+            if len(rows)!=len(expected) or {(r["region"],r["year"]) for r in rows}!=expected: raise ValueError("Incomplete income observations")
+            # Independent published SCB national series, 2011–2024.
+            controls=[16.6,16.7,17.0,17.4,17.4,17.1,17.7,17.8,18.3,18.2,17.9,17.1,17.0,17.1]
+            lookup={(r["region"],r["year"]):r["value"] for r in rows}
+            if any(abs(lookup[("00",y)]-v)>0.051 for y,v in enumerate(controls,2011)):
+                raise ValueError("National control series differs; inspect definition/revisions")
+            if not 11.5<=lookup[("2580",2023)]<12.5: raise ValueError("Luleå 2023 differs from rounded report value; investigate")
+            print(tid,"national controls and Luleå 2023 passed",flush=True)
+            return sorted(rows,key=lambda r:(r["region"],r["year"]))
+        except Exception as exc:
+            failures.append(f"{tid}: {exc}")
+            print(f"Candidate {tid} rejected: {exc}",flush=True)
+    raise ValueError("; ".join(failures))
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -293,6 +345,14 @@ def main():
     except Exception as exc:
         output["status"]["1.3"]={"ok":False,"error":str(exc),"retained":"1.3" in output["series"]}
         print(f"::warning::1.3: {exc}",flush=True)
+    try:
+        rows=low_economic_standard()
+        output["series"]["1.5"]=rows
+        output["status"]["1.5"]={"ok":True,"updated":output["updated"],"missing":{}}
+        print(f"1.5: {len(rows)} annual observations",flush=True)
+    except Exception as exc:
+        output["status"]["1.5"]={"ok":False,"error":str(exc),"retained":"1.5" in output["series"]}
+        print(f"::warning::1.5: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
