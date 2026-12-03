@@ -9,11 +9,11 @@
     $('status').textContent='Statistikfilen är ännu inte tillgänglig. Kör SCB-pilotens GitHub Action efter merge.';
     return;
   }
-  const labels={'6.7':'Färdigställda lägenheter i nybyggda hus','8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'};
+  const labels={'6.6':'Bostäder per 1 000 invånare','6.7':'Färdigställda lägenheter i nybyggda hus','8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'};
   const colors={'2580':'#005aa7','25':'#d97706','00':'#666666'};
-  const fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:c==='8.7'?3:0});
+  const fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:c==='8.7'?3:c==='6.6'?1:0});
   const fmtIndex=v=>v.toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1});
-  const preferences={'6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
+  const preferences={'6.6':'original','6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
   function render(){
     const c=$('measure').value;
     const from=Math.max(2010,Math.trunc(Number($('start').value)||2010));
@@ -35,7 +35,7 @@
     const state=data.status?.[c];
     $('status').textContent=state?.ok===false?(state.retained?'Tidigare data behålls – senaste hämtning misslyckades.':'Statistik saknas – hämtningen misslyckades.'):'Senast hämtat: '+(state?.updated||data.updated).slice(0,10);
     if(missing.length) $('status').textContent+=' | Saknar data för valt intervall: '+missing.map(r=>data.regions[r]).join(', ');
-    $('note').textContent=c==='8.7'?'Kvot: (0–19 år + 65 år och äldre) / 20–64 år. SCB:s officiella kvot dividerad med 100 för Luleå och riket. Norrbotten beräknas från SCB:s åldersstatistik och kontrolljämförs.':c==='8.5'?'SCB:s samtliga utflyttningar inklusive utvandringar enligt regionens avgränsning. Riket utelämnas eftersom inrikes flyttningar inte är jämförbara på riksnivå. Rapportdefinitionen återstår att kontrollera.':c==='6.7'?'Färdigställda lägenheter i nybyggda hus (SCB). Kompletterande mått per 1 000 invånare använder folkmängden 31 december.':'Folkmängd 31 december.';
+    $('note').textContent=c==='8.7'?'Kvot: (0–19 år + 65 år och äldre) / 20–64 år. SCB:s officiella kvot dividerad med 100 för Luleå och riket. Norrbotten beräknas från SCB:s åldersstatistik och kontrolljämförs.':c==='8.5'?'SCB:s samtliga utflyttningar inklusive utvandringar enligt regionens avgränsning. Riket utelämnas eftersom inrikes flyttningar inte är jämförbara på riksnivå. Rapportdefinitionen återstår att kontrollera.':c==='6.6'?'Bostadsbestånd inklusive specialbostäder och övriga hus dividerat med folkmängden den 31 december, multiplicerat med 1 000. Serien börjar 2013. CKM gäller befolkningsnämnaren från 2025.':c==='6.7'?'Färdigställda lägenheter i nybyggda hus (SCB). Kompletterande mått per 1 000 invånare använder folkmängden 31 december.':'Folkmängd 31 december.';
     $('index-note').textContent=indexed?(base===undefined?'Index kan inte beräknas: gemensamt år med positiva basvärden saknas.':'Gemensamt basår för visade serier: '+base+' = 100. Basåret kan ändras med års- och områdesval. Värden före basåret visas endast som originalvärden i tabellen.'):per1000?'Antal färdigställda lägenheter per 1 000 invånare.':'Originalvärden, utan indexering.';
     const plotYears=years.length?Array.from({length:years[years.length-1]-years[0]+1},(_,i)=>years[0]+i):[];
     const traces=active.map(r=>{
@@ -45,9 +45,9 @@
     const shapes=[];
     if(c!=='6.7'&&plotYears.length&&plotYears[0]<=2025&&plotYears[plotYears.length-1]>=2025)shapes.push({type:'line',x0:2025,x1:2025,y0:0,y1:1,yref:'paper',line:{dash:'dot',color:'#777'}});
     if(indexed&&base!==undefined)shapes.push({type:'line',xref:'paper',x0:0,x1:1,y0:100,y1:100,line:{dash:'dot',color:'#999'}});
-    Plotly.react('chart',traces,{title:labels[c],xaxis:{dtick:1},yaxis:{title:indexed?(base===undefined?'Index':'Index ('+base+' = 100)'):per1000?'Lägenheter per 1 000 invånare':c==='6.7'?'Antal lägenheter':c==='8.7'?'Försörjningskvot':'Antal personer'},shapes,margin:{t:50,b:50,l:75,r:75}},{responsive:true,displaylogo:false});
+    Plotly.react('chart',traces,{title:labels[c],xaxis:{dtick:1},yaxis:{title:indexed?(base===undefined?'Index':'Index ('+base+' = 100)'):per1000?'Lägenheter per 1 000 invånare':c==='6.6'?'Bostäder per 1 000 invånare':c==='6.7'?'Antal lägenheter':c==='8.7'?'Försörjningskvot':'Antal personer'},shapes,margin:{t:50,b:50,l:75,r:75}},{responsive:true,displaylogo:false});
     $('index-heading').hidden=!indexed;
-    $('values').innerHTML=rows.sort((a,b)=>b.year-a.year).map(r=>'<tr><td>'+r.year+'</td><td>'+data.regions[r.region]+'</td><td>'+fmt(r.value,c)+'</td><td'+(indexed?'':' hidden')+'>'+(indexed&&indexOf(r)!==null?fmtIndex(indexOf(r)):'–')+'</td><td>'+((r.method==='calculated_age_groups'?'Beräknad från åldersdata · ':'')+(r.ckm===null?'SCB årsstatistik':r.ckm?'CKM':'Före CKM'))+'</td></tr>').join('');
+    $('values').innerHTML=rows.sort((a,b)=>b.year-a.year).map(r=>'<tr><td>'+r.year+'</td><td>'+data.regions[r.region]+'</td><td>'+fmt(r.value,c)+'</td><td'+(indexed?'':' hidden')+'>'+(indexed&&indexOf(r)!==null?fmtIndex(indexOf(r)):'–')+'</td><td>'+((r.method==='housing_per_1000'?'Bostäder: '+fmt(r.housing_count,'6.7')+' / invånare: '+fmt(r.population,'8.4')+' · ':r.method==='calculated_age_groups'?'Beräknad från åldersdata · ':'')+(r.ckm===null?'SCB årsstatistik':r.ckm?'CKM':'Före CKM'))+'</td></tr>').join('');
   }
   $('measure').onchange=()=>{$('display-mode').value=preferences[$('measure').value];render()};
   $('display-mode').onchange=()=>{preferences[$('measure').value]=$('display-mode').value;render()};

@@ -21,6 +21,12 @@ def fetch(path, measure, first, last):
         elif code.lower() in ("forandringar","förändringar") and measure=="Utflyttningar": chosen=[x for x,t in zip(vals,labels) if x=="150" and t.strip().casefold()=="samtliga utflyttningar"]
         elif code.lower() in ("contentscode","forandringar","förändringar") and (code.lower()!="contentscode" or not path.startswith("BE0101G/")): chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()==measure.casefold()]
         elif code.lower()=="contentscode" and len(vals)==1: chosen=vals
+        elif code.lower()=="hustyp" and path.startswith("BO/BO0104/"):
+            types={t.strip().casefold():x for x,t in zip(vals,labels)}
+            required={"småhus","flerbostadshus","specialbostäder","övriga hus"}
+            if not required<=types.keys(): raise ValueError(f"Missing stock categories: {list(zip(vals,labels))}")
+            chosen=[types[t] for t in sorted(required)]
+            housing_types=chosen
         elif code.lower()=="hustyp" and path.startswith("BO/"):
             print(f"Housing types: {list(zip(vals,labels))}",flush=True)
             chosen=[x for x,t in zip(vals,labels) if t.strip().casefold() in ("totalt","samtliga","samtliga hustyper","alla hustyper","småhus och flerbostadshus","totalt småhus och flerbostadshus")]
@@ -107,6 +113,7 @@ def age_ratios(path, first, last):
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
+    specs["6.6"]=[("BO/BO0104/BO0104D/BO0104T01","Antal",2013,current)]
     target=pathlib.Path("population-series.json")
     output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
     output["regions"]=REGIONS
@@ -118,6 +125,17 @@ def main():
         try:
             rows=[]
             for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
+            if code=="6.6":
+                if not output["status"].get("8.4",{}).get("ok"): raise ValueError("Current population data unavailable")
+                population={(r["region"],r["year"]):r["value"] for r in output["series"]["8.4"]}
+                for row in rows:
+                    p=population.get((row["region"],row["year"]))
+                    if not p or p<=0: raise ValueError("Missing population denominator")
+                    row["housing_count"]=row["value"]
+                    row["population"]=p
+                    row["value"]=1000*row["housing_count"]/p
+                    row["method"]="housing_per_1000"
+                    row["ckm"]=row["year"]>=2025
             if code=="8.7":
                 for row in rows: row["value"]/=100
                 official={(r["region"],r["year"]):r["value"] for r in rows}
@@ -133,13 +151,14 @@ def main():
                 existing={(r["region"],r["year"]) for r in rows}
                 rows.extend(r for r in output["series"].get(code,[]) if r["region"]=="25" and (r["region"],r["year"]) not in existing)
             if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
-            expected={("2580",y) for y in range(2010,current+1)}
+            start=min(part[2] for part in parts)
+            expected={("2580",y) for y in range(start,current+1)}
             actual={(r["region"],r["year"]) for r in rows}
             if expected-actual: raise ValueError(f"{code}: missing region-years {sorted(expected-actual)}")
             if len(actual)!=len(rows): raise ValueError(f"{code}: duplicate region-years")
             print(f"{code}: {len(rows)} annual observations", flush=True)
             output["series"][code]=rows
-            missing={r:[y for y in range(2010,current+1) if (r,y) not in actual] for r in REGIONS if not (code=="8.5" and r=="00")}
+            missing={r:[y for y in range(start,current+1) if (r,y) not in actual] for r in REGIONS if not (code=="8.5" and r=="00")}
             output["status"][code]={"ok":True,"updated":output["updated"],"missing":{r:ys for r,ys in missing.items() if ys}}
             print(f"{code}: reference gaps {output['status'][code]['missing']}",flush=True)
         except Exception as exc:
