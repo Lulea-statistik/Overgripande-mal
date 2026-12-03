@@ -113,7 +113,7 @@ def age_ratios(path, first, last):
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
-    specs["6.6"]=[("BO/BO0104/BO0104D/BO0104T01","Antal",2013,current)]
+    specs["6.6"]=[("BO/BO0104/BO0104T01","Antal",2013,current)]
     target=pathlib.Path("population-series.json")
     output=json.loads(target.read_text(encoding="utf-8")) if target.exists() else {"regions":REGIONS,"series":{}}
     output["regions"]=REGIONS
@@ -126,6 +126,10 @@ def main():
             rows=[]
             for path,measure,first,last in parts: rows+=fetch(path,measure,first,last)
             if code=="6.6":
+                national_2025=next((r["value"] for r in rows if r["region"]=="00" and r["year"]==2025),None)
+                if national_2025 is None: raise ValueError("Missing national 2025 stock control")
+                if national_2025!=5291493: raise ValueError(f"National 2025 stock differs from SCB publication: {national_2025} (published 5291493; check possible revisions)")
+                print(f"Housing stock national 2025 control: {national_2025:.0f}",flush=True)
                 if not output["status"].get("8.4",{}).get("ok"): raise ValueError("Current population data unavailable")
                 population={(r["region"],r["year"]):r["value"] for r in output["series"]["8.4"]}
                 for row in rows:
