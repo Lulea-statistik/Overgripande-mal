@@ -1,5 +1,4 @@
 import json, urllib.request, urllib.error, urllib.parse, pathlib, datetime, re, itertools, math
-BASE="https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/"
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
@@ -8,11 +7,50 @@ def request(url, body=None):
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1000]
         raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {detail}") from exc
+TABLES={"BO/BO0101/BO0101A/LghReHustypAr":"TAB2538","BE0101C/BefArealTathetKon":"TAB628","BE0101G/BefforandrKvRLK":"TAB5169","BE0101G/BefforandrKvRLKCKM":"TAB6481","BE0101A/FkvotHVD":"TAB4642","BE0101A/BefolkManad":"TAB5444","BE0101A/FolkmangdDecCKM":"TAB6776"}
+ROOT="https://statistikdatabasen.scb.se/api/v2/tables"
+def category_codes(d):
+    idx=d["category"]["index"]
+    return sorted(idx,key=idx.get) if isinstance(idx,dict) else idx
+def metadata_v2(path):
+    tid=TABLES[path]
+    m=request(f"{ROOT}/{tid}/metadata?lang=sv")
+    variables=[]
+    for k in m["id"]:
+        d=m["dimension"][k]
+        codes=category_codes(d)
+        variables.append({"code":k,"values":codes,"valueTexts":[d["category"]["label"][x] for x in codes]})
+    return {"variables":variables}
+def data_v2(path,query):
+    tid=TABLES[path]
+    selections={q["code"]:q["selection"]["values"] for q in query}
+    if len(selections.get("ContentsCode",[]))!=1: raise ValueError("Expected one content code")
+    params={"lang":"sv","outputFormat":"json-stat2"}
+    params.update({f"valueCodes[{k}]":",".join(v) for k,v in selections.items()})
+    d=request(f"{ROOT}/{tid}/data?"+urllib.parse.urlencode(params))
+    dims=d["id"]
+    if set(dims)!=set(selections): raise ValueError(f"{tid}: unexpected dimensions")
+    axes=[category_codes(d["dimension"][k]) for k in dims]
+    for k,codes in zip(dims,axes):
+        if len(codes)!=len(selections[k]) or set(codes)!=set(selections[k]): raise ValueError(f"{tid}: unexpected codes {k}")
+    if d["size"]!=[len(a) for a in axes]: raise ValueError("Unexpected dimension sizes")
+    n=math.prod(map(len,axes))
+    values=d["value"]
+    if not isinstance(values,(list,dict)) or (isinstance(values,list) and len(values)!=n): raise ValueError("Unexpected value count")
+    keys=[k for k in selections if k!="ContentsCode"]
+    rows=[]
+    for i,coords in enumerate(itertools.product(*axes)):
+        record=dict(zip(dims,coords))
+        v=values.get(str(i)) if isinstance(values,dict) else values[i]
+        if v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v)): raise ValueError(f"{tid}: invalid numeric cell")
+        value=".." if v is None else str(int(v)) if int(v)==v else str(v)
+        rows.append({"key":[record[k] for k in keys],"values":[value]})
+    print(f"{tid}: {n} cells via API v2",flush=True)
+    return {"data":rows}
+
 def fetch(path, measure, first, last):
     regions=[r for r in REGIONS if not (measure=="Utflyttningar" and r=="00")]
-    url=(BASE.split("BE/BE0101/")[0]+path if path.startswith("BO/") else BASE+path)
-    print(f"Metadata GET {url}",flush=True)
-    meta=request(url)
+    meta=metadata_v2(path)
     query=[]; axes=[]
     for v in meta["variables"]:
         code=v["code"]; labels=v["valueTexts"]; vals=v["values"]
@@ -45,7 +83,7 @@ def fetch(path, measure, first, last):
         if not chosen: raise ValueError(f"{path}: cannot select {code}: {list(zip(vals,labels))[:15]}")
         query.append({"code":code,"selection":{"filter":"item","values":chosen}})
         if code.lower()!="contentscode": axes.append(code)
-    result=request(url,{"query":query,"response":{"format":"json"}})
+    result=data_v2(path,query)
     columns=axes
     if not result.get("data"): raise ValueError(f"{path}: empty response")
     rows={}
@@ -57,7 +95,7 @@ def fetch(path, measure, first, last):
         expected={(r,y) for r in regions for y in range(first,last+1)}
         if set(rows)!=expected or any(len(v)!=len(housing_types) or any(x<0 or not x.is_integer() for x in v) for v in rows.values()):
             raise ValueError("Incomplete housing observations or invalid counts")
-    return [{"region":r,"year":y,"value":sum(v),"source":path,"ckm":y>=2025 if not path.startswith("BO/") else None} for (r,y),v in sorted(rows.items())]
+    return [{"region":r,"year":y,"value":sum(v),"source":TABLES[path]+" (PxWeb API v2)","ckm":y>=2025 if not path.startswith("BO/") else None} for (r,y),v in sorted(rows.items())]
 def stock_v2(first,last):
     url="https://statistikdatabasen.scb.se/api/v2/tables/TAB824"
     meta=request(url+"/metadata?lang=sv")
@@ -94,8 +132,7 @@ def stock_v2(first,last):
 
 def age_ratios(path, first, last):
     if first>last: return []
-    url=BASE+path
-    meta=request(url)
+    meta=metadata_v2(path)
     query=[]; axes=[]; groups={}
     for v in meta["variables"]:
         code=v["code"]; vals=v["values"]; labels=v["valueTexts"]; k=code.lower()
@@ -131,7 +168,7 @@ def age_ratios(path, first, last):
         if not chosen: raise ValueError(f"{path}: no selection for {code}")
         query.append({"code":code,"selection":{"filter":"item","values":chosen}})
         if k!="contentscode": axes.append(code)
-    result=request(url,{"query":query,"response":{"format":"json"}})
+    result=data_v2(path,query)
     totals={}; seen=set()
     for row in result["data"]:
         keys=dict(zip(axes,row["key"])); r=keys["Region"]; y=int(keys["Tid"][:4]); a=keys["Alder"]; value=row["values"][0]
@@ -142,7 +179,7 @@ def age_ratios(path, first, last):
     for q in query:
         if q["code"].lower()!="contentscode": expected*=len(q["selection"]["values"])
     if len(seen)!=expected: raise ValueError("Incomplete age data")
-    return [{"region":r,"year":y,"value":round((v[0]+v[2])/v[1],6),"source":path,"ckm":y>=2025,"method":"calculated_age_groups","age_counts":v} for (r,y),v in sorted(totals.items()) if v[1]>0]
+    return [{"region":r,"year":y,"value":round((v[0]+v[2])/v[1],6),"source":TABLES[path]+" (PxWeb API v2)","ckm":y>=2025,"method":"calculated_age_groups","age_counts":v} for (r,y),v in sorted(totals.items()) if v[1]>0]
 
 def main():
     current=datetime.date.today().year-1
@@ -186,9 +223,9 @@ def main():
                         if not diffs or max(diffs)>0.002: raise ValueError("Ratio check failed")
                         rows.extend(r for r in derived if r["region"]=="25")
                     except Exception as exc:
-                        print(f"::warning::County ratio {path}: {exc}",flush=True)
+                        raise ValueError(f"County ratio {path}: {exc}") from exc
                 existing={(r["region"],r["year"]) for r in rows}
-                rows.extend(r for r in output["series"].get(code,[]) if r["region"]=="25" and (r["region"],r["year"]) not in existing)
+                if any(("25",y) not in existing for y in range(2010,current+1)): raise ValueError("Incomplete county ratio")
             if not rows or any(r["year"]<2010 for r in rows): raise ValueError(code)
             start=min(part[2] for part in parts)
             expected={("2580",y) for y in range(start,current+1)}
