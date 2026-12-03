@@ -7,7 +7,7 @@ def request(url, body=None):
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1000]
         raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {detail}") from exc
-TABLES={"BO/BO0101/BO0101A/LghReHustypAr":"TAB2538","BE0101C/BefArealTathetKon":"TAB628","BE0101G/BefforandrKvRLK":"TAB5169","BE0101G/BefforandrKvRLKCKM":"TAB6481","BE0101A/FkvotHVD":"TAB4642","BE0101A/BefolkManad":"TAB5444","BE0101A/FolkmangdDecCKM":"TAB6776"}
+TABLES={"life_expectancy":"TAB4394","BO/BO0101/BO0101A/LghReHustypAr":"TAB2538","BE0101C/BefArealTathetKon":"TAB628","BE0101G/BefforandrKvRLK":"TAB5169","BE0101G/BefforandrKvRLKCKM":"TAB6481","BE0101A/FkvotHVD":"TAB4642","BE0101A/BefolkManad":"TAB5444","BE0101A/FolkmangdDecCKM":"TAB6776"}
 ROOT="https://statistikdatabasen.scb.se/api/v2/tables"
 def category_codes(d):
     idx=d["category"]["index"]
@@ -181,6 +181,51 @@ def age_ratios(path, first, last):
     if len(seen)!=expected: raise ValueError("Incomplete age data")
     return [{"region":r,"year":y,"value":round((v[0]+v[2])/v[1],6),"source":TABLES[path]+" (PxWeb API v2)","ckm":y>=2025,"method":"calculated_age_groups","age_counts":v} for (r,y),v in sorted(totals.items()) if v[1]>0]
 
+def life_expectancy(current):
+    path="life_expectancy"
+    meta=metadata_v2(path)
+    selections={}
+    periods={}
+    sexes={}
+    for v in meta["variables"]:
+        k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
+        if k=="Region": chosen=list(REGIONS)
+        elif k=="Kon":
+            sexes={x:t.strip().casefold() for x,t in zip(vals,labels) if t.strip().casefold() in ("män","kvinnor")}
+            if set(sexes.values())!={"män","kvinnor"} or len(sexes)!=2: raise ValueError("Unexpected sex categories")
+            chosen=list(sexes)
+        elif k=="Tid":
+            for x,t in zip(vals,labels):
+                years=re.findall(r"\d{4}",t)
+                if len(years)==2:
+                    a,b=map(int,years)
+                    if a>=2010 and b<=current and b-a==4: periods[x]=(a,b)
+            chosen=list(periods)
+            if set(periods.values())!={(y-4,y) for y in range(2014,current+1)} or len(periods)!=current-2013: raise ValueError("Incomplete five-year periods")
+        elif k=="ContentsCode":
+            chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()=="medellivslängd"]
+            if len(chosen)!=1: raise ValueError("Unexpected life expectancy measure")
+        else: raise ValueError(f"Unexpected dimension {k}")
+        if not chosen or not set(chosen)<=set(vals): raise ValueError(f"Invalid selection {k}")
+        selections[k]=chosen
+    query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
+    axes=[k for k in selections if k!="ContentsCode"]
+    rows=[]
+    for row in data_v2(path,query)["data"]:
+        keys=dict(zip(axes,row["key"]))
+        a,b=periods[keys["Tid"]]
+        value=float(row["values"][0])
+        if not math.isfinite(value) or not 0<value<120: raise ValueError("Invalid life expectancy")
+        rows.append({"region":keys["Region"],"year":b,"period":f"{a}–{b}","period_start":a,"sex":sexes[keys["Kon"]],"value":value,"source":"TAB4394 (PxWeb API v2)","ckm":None})
+    expected={(r,b,s) for r in REGIONS for a,b in periods.values() for s in sexes.values()}
+    if len(rows)!=len(expected) or {(r["region"],r["year"],r["sex"]) for r in rows}!=expected: raise ValueError("Incomplete life expectancy cells")
+    if current==2025:
+        checks={("25","män"):80.22,("25","kvinnor"):83.73,("00","män"):81.79,("00","kvinnor"):85.07}
+        for r in rows:
+            k=(r["region"],r["sex"])
+            if r["year"]==2025 and k in checks and abs(r["value"]-checks[k])>0.005: raise ValueError(f"Published control differs: {k}")
+    return rows
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -240,6 +285,14 @@ def main():
         except Exception as exc:
             output["status"][code]={"ok":False,"error":str(exc),"retained":code in output["series"]}
             print(f"::warning::{code}: {exc}",flush=True)
+    try:
+        rows=life_expectancy(current)
+        output["series"]["1.3"]=rows
+        output["status"]["1.3"]={"ok":True,"updated":output["updated"],"missing":{}}
+        print(f"1.3: {len(rows)} five-year observations",flush=True)
+    except Exception as exc:
+        output["status"]["1.3"]={"ok":False,"error":str(exc),"retained":"1.3" in output["series"]}
+        print(f"::warning::1.3: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
