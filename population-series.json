@@ -2454,39 +2454,340 @@
         "source": "TAB4394 (PxWeb API v2)",
         "ckm": null
       }
+    ],
+    "1.5": [
+      {
+        "region": "00",
+        "year": 2011,
+        "value": 16.6,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "value": 16.7,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 17.0,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 17.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 17.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 17.1,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 17.7,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 17.8,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 18.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 18.2,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 17.9,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 17.1,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 17.0,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 17.1,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 13.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 13.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 13.1,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 13.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 13.5,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 13.6,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 14.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 14.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 14.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 13.8,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 13.9,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 13.0,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 13.2,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 13.0,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 12.9,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 12.6,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 11.7,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 12.1,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 11.6,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 11.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 12.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 12.4,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 12.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 12.6,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 12.8,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 12.0,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 12.3,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 11.5,
+        "source": "TAB1123 (PxWeb API v2)",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-03T13:13:53.286671+00:00",
+      "updated": "2026-12-03T13:24:26.862865+00:00",
+      "missing": {}
+    },
+    "1.5": {
+      "ok": true,
+      "updated": "2026-12-03T13:24:26.862865+00:00",
       "missing": {}
     }
   },
-  "updated": "2026-12-03T13:13:53.286671+00:00"
+  "updated": "2026-12-03T13:24:26.862865+00:00"
 }
