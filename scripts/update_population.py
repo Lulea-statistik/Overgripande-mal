@@ -278,6 +278,45 @@ def low_economic_standard():
             print(f"Candidate {tid} rejected: {exc}",flush=True)
     raise ValueError("; ".join(failures))
 
+def election_turnout():
+    path="election_turnout"
+    TABLES[path]="TAB2707"
+    meta=metadata_v2(path)
+    selections={}
+    current=datetime.date.today().year
+    for v in meta["variables"]:
+        k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
+        if k=="Region":
+            chosen=list(REGIONS)
+        elif k=="Tid":
+            chosen=[x for x in vals if x.isdigit() and 2010<=int(x)<=current and (int(x)-2010)%4==0]
+            if not chosen or set(map(int,chosen))!=set(range(2010,max(map(int,chosen))+1,4)) or max(map(int,chosen))<2026:
+                raise ValueError("Incomplete election-year series")
+        elif k=="ContentsCode":
+            chosen=[x for x,t in zip(vals,labels) if t.strip().casefold()=="valdeltagande i kommunfullmäktigval, procent"]
+            if len(chosen)!=1: raise ValueError(f"Unexpected election measures: {list(zip(vals,labels))}")
+        else:
+            raise ValueError(f"Unexpected election dimension {k}")
+        if not chosen or not set(chosen)<=set(vals): raise ValueError(f"Missing selection {k}")
+        selections[k]=chosen
+        print("TAB2707",k,chosen,flush=True)
+    query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
+    axes=[k for k in selections if k!="ContentsCode"]
+    rows=[]
+    for row in data_v2(path,query)["data"]:
+        keys=dict(zip(axes,row["key"]))
+        value=float(row["values"][0])
+        if not math.isfinite(value) or not 0<=value<=100: raise ValueError("Invalid turnout percentage")
+        rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":value,"source":"TAB2707 (PxWeb API v2)","ckm":None})
+    expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
+    if len(rows)!=len(expected) or {(r["region"],r["year"]) for r in rows}!=expected: raise ValueError("Incomplete election results")
+    lookup={(r["region"],r["year"]):r["value"] for r in rows}
+    # SCB may publish rounded values; report controls are 83.42 and 80.4.
+    for r,v in (("2580",83.42),("00",80.4)):
+        if abs(lookup[(r,2022)]-v)>0.051: raise ValueError(f"2022 report control differs: {r} {lookup[(r,2022)]}")
+    print("TAB2707 2022 municipal election report controls passed",flush=True)
+    return sorted(rows,key=lambda r:(r["region"],r["year"]))
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -353,6 +392,14 @@ def main():
     except Exception as exc:
         output["status"]["1.5"]={"ok":False,"error":str(exc),"retained":"1.5" in output["series"]}
         print(f"::warning::1.5: {exc}",flush=True)
+    try:
+        rows=election_turnout()
+        output["series"]["2.1"]=rows
+        output["status"]["2.1"]={"ok":True,"updated":output["updated"],"missing":{}}
+        print(f"2.1: {len(rows)} election-year observations",flush=True)
+    except Exception as exc:
+        output["status"]["2.1"]={"ok":False,"error":str(exc),"retained":"2.1" in output["series"]}
+        print(f"::warning::2.1: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
