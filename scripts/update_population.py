@@ -280,7 +280,8 @@ def low_economic_standard():
 
 COUNTY_MUNICIPALITIES=["2505","2506","2510","2513","2514","2518","2521","2523","2560","2580","2581","2582","2583","2584"]
 
-def election_counts(tid,years):
+def election_counts(years):
+    tid="TAB2685"
     TABLES[tid]=tid
     meta=metadata_v2(tid)
     selections={}
@@ -292,25 +293,17 @@ def election_counts(tid,years):
         if k=="Region": chosen=COUNTY_MUNICIPALITIES
         elif k=="Tid": chosen=years
         elif k=="ContentsCode":
-            allowed={"antal röster"} if tid=="TAB2685" else {"antal röstberättigade","röstberättigade, antal","röstberättigade"}
+            allowed={"antal röster"}
             chosen=[x for x,t in zip(vals,labels) if norm(t) in allowed]
             if len(chosen)!=1: raise ValueError(f"{tid}: ambiguous count measure")
-        elif tid=="TAB2685" and k.lower() in ("parti","partier","partimm"):
+        elif k.lower() in ("parti","partier","partimm"):
             category=k
             # All ballots and nonvoters must form disjoint categories.
             allowed={"moderaterna","centerpartiet","folkpartiet","folkpartiet liberalerna","liberalerna","kristdemokraterna","miljöpartiet","socialdemokraterna","vänsterpartiet","sverigedemokraterna","övriga partier","ogiltiga valsedlar","ej röstande"}
             selected={x:norm(t) for x,t in zip(vals,labels) if norm(t) in allowed}
             required={"moderaterna","centerpartiet","kristdemokraterna","miljöpartiet","socialdemokraterna","vänsterpartiet","sverigedemokraterna","övriga partier","ogiltiga valsedlar","ej röstande"}
-            if not required<=set(selected.values()) or len(selected)!=11 or len(set(selected.values())&{"folkpartiet","folkpartiet liberalerna","liberalerna"})!=1: raise ValueError("Unexpected party partition")
+            if not required<=set(selected.values()) or len(selected)!=11 or len(vals)!=11 or len(set(selected.values())&{"folkpartiet","folkpartiet liberalerna","liberalerna"})!=1: raise ValueError("Unexpected party partition")
             chosen=list(selected)
-        elif tid=="TAB1971" and k.lower() in ("medborgarskap","medb"):
-            category=k
-            selected={x:norm(t) for x,t in zip(vals,labels)}
-            total=[x for x,t in selected.items() if t in ("totalt","samtliga","samtliga medborgarskap")]
-            if len(total)==1: chosen=total
-            else:
-                chosen=[x for x,t in selected.items() if t in ("svenska medborgare","utländska medborgare","svenskt medborgarskap","utländskt medborgarskap")]
-                if len(chosen)!=2: raise ValueError("Unexpected citizenship partition")
         else: raise ValueError(f"{tid}: unexpected dimension {k}")
         if not chosen or not set(chosen)<=set(vals): raise ValueError(f"{tid}: missing selection {k}")
         selections[k]=chosen
@@ -319,15 +312,19 @@ def election_counts(tid,years):
     axes=[k for k in selections if k!="ContentsCode"]
     totals={}
     nonvoters={}
+    seen=set()
     for row in data_v2(tid,query)["data"]:
         keys=dict(zip(axes,row["key"]))
         v=float(row["values"][0])
         if not math.isfinite(v) or v<0 or int(v)!=v: raise ValueError("Invalid election count")
         key=(keys["Region"],int(keys["Tid"]))
+        cell=(*key,keys[category])
+        if cell in seen: raise ValueError(f"Duplicate election count {cell}")
+        seen.add(cell)
         totals[key]=totals.get(key,0)+int(v)
-        if tid=="TAB2685" and selected[keys[category]]=="ej röstande": nonvoters[key]=int(v)
+        if selected[keys[category]]=="ej röstande": nonvoters[key]=int(v)
     expected={(r,int(y)) for r in COUNTY_MUNICIPALITIES for y in years}
-    if set(totals)!=expected or (tid=="TAB2685" and set(nonvoters)!=expected): raise ValueError("Incomplete election counts")
+    if set(totals)!=expected or set(nonvoters)!=expected or seen!={(r,y,k) for r,y in expected for k in selections[category]}: raise ValueError("Incomplete election counts")
     return totals,nonvoters
 
 def election_turnout():
@@ -364,18 +361,20 @@ def election_turnout():
         if abs(lookup[(r,2022)]-v)>0.051: raise ValueError(f"2022 report control differs: {r} {lookup[(r,2022)]}")
     rows=[{"region":r,"year":int(y),"value":lookup[(r,int(y))],"source":"TAB2707 (PxWeb API v2)","ckm":None} for r in ("2580","00") for y in years]
     try:
-        totals,nonvoters=election_counts("TAB2685",years)
-        eligible,_=election_counts("TAB1971",years)
+        eligible,nonvoters=election_counts(years)
+        deviations=[]
         for key,n in eligible.items():
-            if n<=0 or totals[key]!=n or nonvoters[key]>n: raise ValueError(f"Ballot reconciliation failed {key}")
-            if abs(100*(n-nonvoters[key])/n-lookup[key])>0.051: raise ValueError(f"Municipal turnout control failed {key}")
+            if n<=0 or nonvoters[key]>n: raise ValueError(f"Ballot reconciliation failed {key}")
+            delta=abs(100*(n-nonvoters[key])/n-lookup[key])
+            deviations.append(delta)
+            if delta>0.051: raise ValueError(f"Municipal turnout control failed {key}: calculated {100*(n-nonvoters[key])/n}, published {lookup[key]}")
         county=[]
         for y in map(int,years):
             n=sum(eligible[(r,y)] for r in COUNTY_MUNICIPALITIES)
             votes=sum(eligible[(r,y)]-nonvoters[(r,y)] for r in COUNTY_MUNICIPALITIES)
-            county.append({"region":"25","year":y,"value":100*votes/n,"source":"TAB2685 + TAB1971 (PxWeb API v2)","ckm":None,"method":"weighted_election_turnout","votes":votes,"eligible":n})
+            county.append({"region":"25","year":y,"value":100*votes/n,"source":"TAB2685 (PxWeb API v2), validated against TAB2707","ckm":None,"method":"weighted_election_turnout","votes":votes,"eligible":n})
         rows.extend(county)
-        print("County turnout: 70 municipal controls passed for 2010–2026 (all selected years checked)",flush=True)
+        print(f"County turnout: {len(deviations)} municipal controls passed; max deviation {max(deviations):.6f} percentage points",flush=True)
     except Exception as exc:
         print(f"::warning::2.1 county unavailable: {exc}",flush=True)
     return sorted(rows,key=lambda r:(r["region"],r["year"]))
