@@ -545,6 +545,65 @@ def nature_distance():
     print("TAB4422 mean observations",[(r["region"],r["year"],r["value"]) for r in rows if r["measure"]=="mean"],flush=True)
     return rows,missing
 
+def energy_per_capita(population):
+    path="energy_per_capita"
+    TABLES[path]="TAB3654"
+    variables={v["code"]:v for v in metadata_v2(path)["variables"]}
+    for k,v in variables.items():
+        print("TAB3654 metadata",k,[(x,t) for x,t in zip(v["values"],v["valueTexts"]) if k!="Region" or x in REGIONS],flush=True)
+    if not {"Region","Tid","ContentsCode"}<=variables.keys() or len(variables)!=5: raise ValueError("Unexpected energy dimensions")
+    other=[k for k in variables if k not in ("Region","Tid","ContentsCode")]
+    def axis(fragment):
+        matches=[k for k in other if fragment in k.casefold()]
+        if len(matches)!=1: raise ValueError(f"Unrecognized energy axis {fragment}")
+        return matches[0]
+    sector=axis("forbruk"); fuel=axis("bransle")
+    def select(k,predicate):
+        v=variables[k]
+        matches=[x for x,t in zip(v["values"],v["valueTexts"]) if predicate(t.strip().casefold())]
+        if len(matches)!=1: raise ValueError(f"Ambiguous selection {k}: {matches}")
+        return matches[0]
+    total=lambda t: t in ("totalt","total","summa","samtliga","slutanvändning totalt","slutanv. totalt","totalt alla bränslen","totalt samtliga bränslen","totalt alla förbrukarkategorier") or t.startswith("totalt ")
+    allsector=select(sector,total)
+    industry=select(sector,lambda t:"industri" in t and "bygg" in t)
+    allfuel=select(fuel,total)
+    content=select("ContentsCode",lambda t:"slutanvändning" in t)
+    years=sorted(x for x in variables["Tid"]["values"] if x.isdigit() and int(x)>=2010 and int(x)<datetime.date.today().year)
+    if not years: raise ValueError("No energy years")
+    lookup={}
+    for s in (allsector,industry):
+        selections={"Region":list(REGIONS),sector:[s],fuel:[allfuel],"Tid":years,"ContentsCode":[content]}
+        query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
+        seen=set()
+        for cell in data_v2(path,query)["data"]:
+            r,ss,ff,y=cell["key"]; y=int(y)
+            if (r,y) in seen: raise ValueError("Duplicate energy cell")
+            seen.add((r,y))
+            raw=cell["values"][0]
+            if raw=="..": continue
+            value=float(raw)
+            if not math.isfinite(value) or value<0: raise ValueError("Invalid energy value")
+            lookup[r,y,s]=value
+        if seen!={(r,int(y)) for r in REGIONS for y in years}: raise ValueError("Incomplete energy grid")
+    pops={(r["region"],r["year"]):r["value"] for r in population}
+    rows=[]; missing={}
+    for r in REGIONS:
+        for y in map(int,years):
+            p=pops.get((r,y)); t=lookup.get((r,y,allsector)); i=lookup.get((r,y,industry))
+            if t is not None and i is not None and i>t: raise ValueError(f"Industry exceeds total {r} {y}")
+            for m,v in (("total",t),("excluding_industry",t-i if t is not None and i is not None else None)):
+                if v is None or not p or p<=0:
+                    missing.setdefault(m,{}).setdefault(r,[]).append(y)
+                    continue
+                rows.append({"region":r,"year":y,"measure":m,"value":v/p,"energy_mwh":v,"population":p,"source":"TAB3654 and SCB population (PxWeb API v2)","ckm":y>=2025,"method":"energy_per_capita"})
+    actual={(r["region"],r["year"]):r["value"] for r in rows if r["measure"]=="total"}
+    controls={"2580":{2014:171,2015:110,2017:170,2018:158,2019:161,2020:160,2021:164,2022:161,2023:163,2024:152},"00":dict(zip(range(2014,2025),[40,39,40,39,38,38,35,38,37,36,34]))}
+    for r,ys in controls.items():
+        print("TAB3654 municipal controls",r,[(y,actual.get((r,y)),v) for y,v in ys.items()],flush=True)
+        if abs(actual.get((r,2024),-999)-ys[2024])>1: raise ValueError(f"2024 energy control differs {r}")
+    print("TAB3654 missing",missing,flush=True)
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -659,6 +718,15 @@ def main():
     output["series"]["5.2"]=[{"region":"2580","year":y,"value":v,"source":"Luleå kommuns målwebb","source_url":"https://mal2040.lulea.se/klimat/energianvandning-i-bostader/table/","method":"reported_urban_small_houses","ckm":None} for y,v in [(2019,273),(2020,251),(2021,281),(2022,234)]]
     output["status"]["5.2"]={"ok":True,"updated":"2026-12-04","mode":"manual_snapshot","missing":{}}
     print("5.2: 4 published municipal snapshot observations; no automatic source refresh",flush=True)
+    try:
+        if not output["status"].get("8.4",{}).get("ok"): raise ValueError("Current population retrieval failed")
+        rows,missing=energy_per_capita(output["series"]["8.4"])
+        output["series"]["5.3"]=rows
+        output["status"]["5.3"]={"ok":True,"updated":output["updated"],"missing":missing.get("total",{}),"missing_by_measure":missing}
+        print(f"5.3: {len(rows)} observations across two measures",flush=True)
+    except Exception as exc:
+        output["status"]["5.3"]={"ok":False,"error":str(exc),"retained":"5.3" in output["series"]}
+        print(f"::warning::5.3: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
