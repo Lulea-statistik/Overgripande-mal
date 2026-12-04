@@ -379,6 +379,64 @@ def election_turnout():
         print(f"::warning::2.1 county unavailable: {exc}",flush=True)
     return sorted(rows,key=lambda r:(r["region"],r["year"]))
 
+def chairwomen():
+    root="https://api.kolada.se/v3"
+    kpi="N05816"
+    def read(path):
+        url=root+path
+        result=[]
+        for _ in range(20):
+            d=request(url)
+            result.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return result
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    meta=read("/kpi/"+kpi)
+    if len(meta)!=1 or meta[0].get("id")!=kpi: raise ValueError("Unexpected KPI metadata")
+    m=meta[0]
+    print("Kolada metadata",m,flush=True)
+    title=m.get("title","").casefold()
+    desc=m.get("description","").casefold()
+    if not all(x in title for x in ("kvinnor","ordförandeposter")) or not all(x in desc for x in ("kommunfullmäktige","scb")): raise ValueError("Unexpected indicator definition")
+    years=list(range(2010,datetime.date.today().year+1,4))
+    region_codes={"2580":"2580"}
+    try:
+        national=read("/municipality?title=Riket")
+        exact=[x for x in national if x.get("title","").strip().casefold()=="riket"]
+        print("Kolada national metadata",exact,flush=True)
+        if len(exact)==1: region_codes["00"]=exact[0]["id"]
+    except Exception as exc:
+        print(f"::warning::2.6 national metadata: {exc}",flush=True)
+    rows=[]
+    for region,code in region_codes.items():
+        try:
+            data=read("/data/municipality/"+str(code)+"/kpi/"+kpi)
+            local={}
+            for item in data:
+                if item.get("kpi")!=kpi or str(item.get("municipality"))!=str(code): raise ValueError("Unexpected data identity")
+                year=int(item["period"])
+                if year not in years: continue
+                totals=[v.get("value") for v in item["values"] if v.get("gender")=="T"]
+                if len(totals)!=1: raise ValueError(f"Expected single total for {year}")
+                if totals[0] is None: continue
+                v=float(totals[0])
+                if not math.isfinite(v) or not 0<=v<=100 or year in local: raise ValueError(f"Invalid or duplicate observation {year}")
+                local[year]=v
+            if region=="2580":
+                if 2022 not in local: raise ValueError("Missing 2022 local control")
+                # Website reports 60.0; report text says 58. Preserve both as separate source statements.
+                if abs(local[2022]-60)>0.051 and abs(local[2022]-58)>0.051: raise ValueError(f"2022 Luleå differs from both municipal sources: {local[2022]}")
+            for y,v in sorted(local.items()):
+                rows.append({"region":region,"year":y,"value":v,"source":"Kolada N05816 (SCB), API v3","ckm":None})
+            print("2.6",region,"valår",local,flush=True)
+        except Exception as exc:
+            if region=="2580": raise
+            print(f"::warning::2.6 national: {exc}",flush=True)
+    if not any(r["region"]=="2580" for r in rows): raise ValueError("No Luleå observations")
+    return rows
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -462,6 +520,17 @@ def main():
     except Exception as exc:
         output["status"]["2.1"]={"ok":False,"error":str(exc),"retained":"2.1" in output["series"]}
         print(f"::warning::2.1: {exc}",flush=True)
+    try:
+        rows=chairwomen()
+        output["series"]["2.6"]=rows
+        years=list(range(2010,2023,4))
+        actual={(r["region"],r["year"]) for r in rows}
+        missing={r:[y for y in years if (r,y) not in actual] for r in REGIONS}
+        output["status"]["2.6"]={"ok":True,"updated":output["updated"],"missing":{r:ys for r,ys in missing.items() if ys}}
+        print(f"2.6: {len(rows)} election-year observations",flush=True)
+    except Exception as exc:
+        output["status"]["2.6"]={"ok":False,"error":str(exc),"retained":"2.6" in output["series"]}
+        print(f"::warning::2.6: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
