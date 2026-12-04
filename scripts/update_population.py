@@ -466,22 +466,38 @@ def protected_nature():
     query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
     axes=[k for k in selections if k!="ContentsCode"]
     rows=[]
+    seen=set()
+    missing={}
     for row in data_v2(path,query)["data"]:
         keys=dict(zip(axes,row["key"]))
-        v=float(row["values"][0])
+        key=(keys["Region"],int(keys["Tid"]))
+        if key in seen: raise ValueError(f"Duplicate protected nature cell {key}")
+        seen.add(key)
+        raw=row["values"][0]
+        if raw=="..":
+            missing.setdefault(key[0],[]).append(key[1])
+            print("TAB6828 missing source value",key,repr(raw),flush=True)
+            continue
+        v=float(raw)
         if not math.isfinite(v) or not 0<=v<=100: raise ValueError("Invalid protected nature share")
         rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":v,"source":"TAB6828 (PxWeb API v2)","ckm":None})
     expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
-    if len(rows)!=len(expected) or {(r["region"],r["year"]) for r in rows}!=expected: raise ValueError("Incomplete protected nature series")
+    if seen!=expected: raise ValueError("Incomplete protected nature response grid")
+    if not any(r["region"]=="2580" for r in rows): raise ValueError("No usable protected nature observations for Luleå")
+    print("TAB6828 missing years",missing,flush=True)
     lookup={(r["region"],r["year"]):r["value"] for r in rows}
     # Independent comparison to municipal goal website; allow documented
     # historical revisions but do not silently substitute the website series.
     controls={"2580":[4.5,4.5,4.6,4.6,5.6,5.7,5.7,5.7,5.8,5.8,5.8,5.8],"00":[10.3,10.4,10.4,10.6,10.8,10.9,11.2,11.3,11.5,11.6,12.0,12.1]}
     for r,values in controls.items():
-        diffs=[(y,lookup[(r,y)],v) for y,v in zip(range(2014,2026),values) if abs(lookup[(r,y)]-v)>0.051]
-        print("TAB6828 municipal website differences",r,diffs,flush=True)
-    if abs(lookup[("2580",2025)]-5.8)>0.151 or abs(lookup[("00",2025)]-12.1)>0.151: raise ValueError("Latest protected nature controls differ; verify definition")
-    return sorted(rows,key=lambda r:(r["region"],r["year"]))
+        diffs=[(y,lookup[(r,y)],v) for y,v in zip(range(2014,2026),values) if (r,y) in lookup and abs(lookup[(r,y)]-v)>0.051]
+        unavailable=[y for y in range(2014,2026) if (r,y) not in lookup]
+        print("TAB6828 municipal website differences",r,diffs,"unavailable controls",unavailable,flush=True)
+    for r,control in (("2580",5.8),("00",12.1)):
+        if (r,2025) in lookup and abs(lookup[(r,2025)]-control)>0.151:
+            raise ValueError(f"Latest protected nature control differs: {r} {lookup[(r,2025)]}; verify definition")
+        if (r,2025) not in lookup: print(f"::warning::4.3 latest control unavailable: {r} 2025",flush=True)
+    return sorted(rows,key=lambda r:(r["region"],r["year"])),{r:sorted(ys) for r,ys in missing.items()}
 
 def main():
     current=datetime.date.today().year-1
@@ -578,9 +594,9 @@ def main():
         output["status"]["2.6"]={"ok":False,"error":str(exc),"retained":"2.6" in output["series"]}
         print(f"::warning::2.6: {exc}",flush=True)
     try:
-        rows=protected_nature()
+        rows,missing=protected_nature()
         output["series"]["4.3"]=rows
-        output["status"]["4.3"]={"ok":True,"updated":output["updated"],"missing":{}}
+        output["status"]["4.3"]={"ok":True,"updated":output["updated"],"missing":missing}
         print(f"4.3: {len(rows)} annual observations",flush=True)
     except Exception as exc:
         output["status"]["4.3"]={"ok":False,"error":str(exc),"retained":"4.3" in output["series"]}
