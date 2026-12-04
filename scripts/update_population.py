@@ -295,7 +295,7 @@ def election_counts(tid,years):
             allowed={"antal röster"} if tid=="TAB2685" else {"antal röstberättigade","röstberättigade, antal","röstberättigade"}
             chosen=[x for x,t in zip(vals,labels) if norm(t) in allowed]
             if len(chosen)!=1: raise ValueError(f"{tid}: ambiguous count measure")
-        elif tid=="TAB2685" and k.lower() in ("parti","partier"):
+        elif tid=="TAB2685" and k.lower() in ("parti","partier","partimm"):
             category=k
             # All ballots and nonvoters must form disjoint categories.
             allowed={"moderaterna","centerpartiet","folkpartiet","folkpartiet liberalerna","liberalerna","kristdemokraterna","miljöpartiet","socialdemokraterna","vänsterpartiet","sverigedemokraterna","övriga partier","ogiltiga valsedlar","ej röstande"}
