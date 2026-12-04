@@ -505,6 +505,46 @@ def protected_nature():
         if (r,2025) not in lookup: print(f"::warning::4.3 latest control unavailable: {r} 2025",flush=True)
     return sorted(rows,key=lambda r:(r["region"],r["year"])),{r:sorted(ys) for r,ys in missing.items()}
 
+def nature_distance():
+    path="nature_distance"
+    TABLES[path]="TAB4422"
+    meta=metadata_v2(path)
+    variables={v["code"]:v for v in meta["variables"]}
+    if set(variables)!={"Region","Tid","ContentsCode"}: raise ValueError("Unexpected TAB4422 dimensions")
+    if not set(REGIONS)<=set(variables["Region"]["values"]): raise ValueError("Missing regions")
+    years=sorted(x for x in variables["Tid"]["values"] if x.isdigit() and int(x)>=2013)
+    if not years: raise ValueError("No years")
+    labels={"mean":"Medelavstånd, meter i jämna 100-tal","300":"Inom 300 meter, andel i procent","1000":"Inom 1 kilometer, andel i procent","3000":"Inom 3 kilometer, andel i procent","5000":"Inom 5 kilometer, andel i procent","10000":"Inom 10 kilometer, andel i procent"}
+    contents=variables["ContentsCode"]
+    codes=dict(zip(contents["valueTexts"],contents["values"]))
+    print("TAB4422 content metadata",codes,flush=True)
+    rows=[]; missing={}
+    for measure,label in labels.items():
+        if label not in codes: raise ValueError(f"TAB4422 missing measure {label}")
+        query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in (("Region",list(REGIONS)),("Tid",years),("ContentsCode",[codes[label]]))]
+        seen=set()
+        for cell in data_v2(path,query)["data"]:
+            r,y=cell["key"]; y=int(y)
+            if (r,y) in seen: raise ValueError("Duplicate TAB4422 cell")
+            seen.add((r,y))
+            raw=cell["values"][0]
+            if raw=="..":
+                missing.setdefault(measure,{}).setdefault(r,[]).append(y)
+                continue
+            v=float(raw)
+            if not math.isfinite(v) or v<0 or (measure!="mean" and v>100) or (measure=="mean" and v%100!=0): raise ValueError(f"Invalid TAB4422 {measure} value {v}")
+            rows.append({"region":r,"year":y,"measure":measure,"value":v/1000 if measure=="mean" else v,"source":"TAB4422 (PxWeb API v2)","ckm":None})
+        if seen!={(r,int(y)) for r in REGIONS for y in years}: raise ValueError("Incomplete TAB4422 grid")
+    lookup={(r["region"],r["year"],r["measure"]):r["value"] for r in rows}
+    if lookup.get(("2580",2025,"mean"))!=1.8: raise ValueError("Luleå 2025 mean distance differs from SCB published table (1800 m)")
+    for r in REGIONS:
+        for y in map(int,years):
+            vals=[lookup[(r,y,m)] for m in ("300","1000","3000","5000","10000") if (r,y,m) in lookup]
+            if vals!=sorted(vals): raise ValueError(f"Nonmonotonic cumulative distance shares {r} {y}")
+    print("TAB4422 missing",missing,flush=True)
+    print("TAB4422 mean observations",[(r["region"],r["year"],r["value"]) for r in rows if r["measure"]=="mean"],flush=True)
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -607,6 +647,14 @@ def main():
     except Exception as exc:
         output["status"]["4.3"]={"ok":False,"error":str(exc),"retained":"4.3" in output["series"]}
         print(f"::warning::4.3: {exc}",flush=True)
+    try:
+        rows,missing=nature_distance()
+        output["series"]["4.7"]=rows
+        output["status"]["4.7"]={"ok":True,"updated":output["updated"],"missing":missing.get("mean",{}),"missing_by_measure":missing}
+        print(f"4.7: {len(rows)} observations across six measures",flush=True)
+    except Exception as exc:
+        output["status"]["4.7"]={"ok":False,"error":str(exc),"retained":"4.7" in output["series"]}
+        print(f"::warning::4.7: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
