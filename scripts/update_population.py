@@ -480,6 +480,12 @@ def protected_nature():
             continue
         v=float(raw)
         if not math.isfinite(v) or not 0<=v<=100: raise ValueError("Invalid protected nature share")
+        # The county zeros in 2010–2013 are inconsistent with historical protection.
+        # Keep the raw value in the audit log; do not generalize to other zero cells.
+        if key[0]=="25" and key[1] in range(2010,2014) and v==0:
+            missing.setdefault(key[0],[]).append(key[1])
+            print("TAB6828 rejected implausible historical county value",key,repr(raw),flush=True)
+            continue
         rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":v,"source":"TAB6828 (PxWeb API v2)","ckm":None})
     expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
     if seen!=expected: raise ValueError("Incomplete protected nature response grid")
