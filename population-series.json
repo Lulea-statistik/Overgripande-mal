@@ -4569,52 +4569,780 @@
         "method": "reported_urban_small_houses",
         "ckm": null
       }
+    ],
+    "5.3": [
+      {
+        "region": "2580",
+        "year": 2014,
+        "measure": "total",
+        "value": 170.7996867019456,
+        "energy_mwh": 12974969.0,
+        "population": 75966.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "measure": "excluding_industry",
+        "value": 33.47128978753653,
+        "energy_mwh": 2542680.0,
+        "population": 75966.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "measure": "total",
+        "value": 110.30301755861633,
+        "energy_mwh": 8392736.0,
+        "population": 76088.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "measure": "excluding_industry",
+        "value": 33.72025812217432,
+        "energy_mwh": 2565707.0,
+        "population": 76088.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "measure": "total",
+        "value": 169.90086485091004,
+        "energy_mwh": 13162220.0,
+        "population": 77470.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "measure": "excluding_industry",
+        "value": 33.6077965664128,
+        "energy_mwh": 2603596.0,
+        "population": 77470.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "measure": "total",
+        "value": 158.42848699763593,
+        "energy_mwh": 12330806.0,
+        "population": 77832.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "measure": "excluding_industry",
+        "value": 32.92866687223764,
+        "energy_mwh": 2562904.0,
+        "population": 77832.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "measure": "total",
+        "value": 160.60011522949875,
+        "energy_mwh": 12543672.0,
+        "population": 78105.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "measure": "excluding_industry",
+        "value": 36.15371615133474,
+        "energy_mwh": 2823786.0,
+        "population": 78105.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "measure": "total",
+        "value": 160.01655017886924,
+        "energy_mwh": 12569140.0,
+        "population": 78549.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "measure": "excluding_industry",
+        "value": 33.785942532686605,
+        "energy_mwh": 2653852.0,
+        "population": 78549.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "measure": "total",
+        "value": 164.17511760305325,
+        "energy_mwh": 12947999.0,
+        "population": 78867.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "measure": "excluding_industry",
+        "value": 35.75087172074505,
+        "energy_mwh": 2819564.0,
+        "population": 78867.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "measure": "total",
+        "value": 160.6352405229418,
+        "energy_mwh": 12729379.0,
+        "population": 79244.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "measure": "excluding_industry",
+        "value": 33.488554338498815,
+        "energy_mwh": 2653767.0,
+        "population": 79244.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "measure": "total",
+        "value": 162.639820042343,
+        "energy_mwh": 12905795.0,
+        "population": 79352.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "measure": "excluding_industry",
+        "value": 36.36351950801492,
+        "energy_mwh": 2885518.0,
+        "population": 79352.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "measure": "total",
+        "value": 152.15380752087387,
+        "energy_mwh": 12118290.0,
+        "population": 79645.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "measure": "excluding_industry",
+        "value": 33.5713353003955,
+        "energy_mwh": 2673789.0,
+        "population": 79645.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "measure": "total",
+        "value": 126.66904255276357,
+        "energy_mwh": 31491064.0,
+        "population": 248609.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "measure": "excluding_industry",
+        "value": 34.0693176835915,
+        "energy_mwh": 8469939.0,
+        "population": 248609.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "measure": "total",
+        "value": 124.10891790219075,
+        "energy_mwh": 30846651.0,
+        "population": 248545.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "measure": "excluding_industry",
+        "value": 32.14858073990625,
+        "energy_mwh": 7990369.0,
+        "population": 248545.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "measure": "total",
+        "value": 125.17616634074311,
+        "energy_mwh": 31365392.0,
+        "population": 250570.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "measure": "excluding_industry",
+        "value": 34.686909845552144,
+        "energy_mwh": 8691499.0,
+        "population": 250570.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "measure": "total",
+        "value": 125.16392685887105,
+        "energy_mwh": 31453069.0,
+        "population": 251295.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "measure": "excluding_industry",
+        "value": 34.76001114228298,
+        "energy_mwh": 8735017.0,
+        "population": 251295.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "measure": "total",
+        "value": 123.35923783518365,
+        "energy_mwh": 30901119.0,
+        "population": 250497.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "measure": "excluding_industry",
+        "value": 34.99751693633058,
+        "energy_mwh": 8766773.0,
+        "population": 250497.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "measure": "total",
+        "value": 127.4359658207147,
+        "energy_mwh": 31870843.0,
+        "population": 250093.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "measure": "excluding_industry",
+        "value": 37.28017577461184,
+        "energy_mwh": 9323511.0,
+        "population": 250093.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "measure": "total",
+        "value": 128.44454637961013,
+        "energy_mwh": 32061557.0,
+        "population": 249614.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "measure": "excluding_industry",
+        "value": 36.280220660700124,
+        "energy_mwh": 9056051.0,
+        "population": 249614.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "measure": "total",
+        "value": 132.91914070478546,
+        "energy_mwh": 33188979.0,
+        "population": 249693.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "measure": "excluding_industry",
+        "value": 39.65838449616128,
+        "energy_mwh": 9902421.0,
+        "population": 249693.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "measure": "total",
+        "value": 131.7353567945677,
+        "energy_mwh": 32825421.0,
+        "population": 249177.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "measure": "excluding_industry",
+        "value": 39.42505126877681,
+        "energy_mwh": 9823816.0,
+        "population": 249177.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "measure": "total",
+        "value": 124.10077226289116,
+        "energy_mwh": 30853934.0,
+        "population": 248620.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "measure": "excluding_industry",
+        "value": 33.943669053173515,
+        "energy_mwh": 8439075.0,
+        "population": 248620.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "measure": "total",
+        "value": 41.65597856736152,
+        "energy_mwh": 398060074.0,
+        "population": 9555893.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "measure": "excluding_industry",
+        "value": 24.02035539744951,
+        "energy_mwh": 229535946.0,
+        "population": 9555893.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "measure": "total",
+        "value": 40.438535680751954,
+        "energy_mwh": 390024177.0,
+        "population": 9644864.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "measure": "excluding_industry",
+        "value": 23.443395884068455,
+        "energy_mwh": 226108365.0,
+        "population": 9644864.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "measure": "total",
+        "value": 39.54950137755319,
+        "energy_mwh": 385503030.0,
+        "population": 9747355.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "measure": "excluding_industry",
+        "value": 22.74388334066011,
+        "energy_mwh": 221692705.0,
+        "population": 9747355.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "measure": "total",
+        "value": 38.873088534919795,
+        "energy_mwh": 382939456.0,
+        "population": 9851017.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "measure": "excluding_industry",
+        "value": 22.79046112700851,
+        "energy_mwh": 224509220.0,
+        "population": 9851017.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "measure": "total",
+        "value": 39.57338541991303,
+        "energy_mwh": 395542042.0,
+        "population": 9995153.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "measure": "excluding_industry",
+        "value": 23.132104130872232,
+        "energy_mwh": 231208920.0,
+        "population": 9995153.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "measure": "total",
+        "value": 39.12159432551119,
+        "energy_mwh": 395920002.0,
+        "population": 10120242.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "measure": "excluding_industry",
+        "value": 22.885466078775586,
+        "energy_mwh": 231606455.0,
+        "population": 10120242.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "measure": "total",
+        "value": 38.255988528066695,
+        "energy_mwh": 391365840.0,
+        "population": 10230185.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "measure": "excluding_industry",
+        "value": 22.210741936729395,
+        "energy_mwh": 227219999.0,
+        "population": 10230185.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "measure": "total",
+        "value": 37.85413836666041,
+        "energy_mwh": 390941983.0,
+        "population": 10327589.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "measure": "excluding_industry",
+        "value": 22.122365926839265,
+        "energy_mwh": 228470703.0,
+        "population": 10327589.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "measure": "total",
+        "value": 35.09753995815708,
+        "energy_mwh": 364287721.0,
+        "population": 10379295.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "measure": "excluding_industry",
+        "value": 20.016470001093523,
+        "energy_mwh": 207756847.0,
+        "population": 10379295.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "measure": "total",
+        "value": 37.55432302819487,
+        "energy_mwh": 392530027.0,
+        "population": 10452326.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "measure": "excluding_industry",
+        "value": 21.806151759904925,
+        "energy_mwh": 227925007.0,
+        "population": 10452326.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "measure": "total",
+        "value": 36.65574027263648,
+        "energy_mwh": 385675424.0,
+        "population": 10521556.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "measure": "excluding_industry",
+        "value": 21.419261371607014,
+        "energy_mwh": 225363958.0,
+        "population": 10521556.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "measure": "total",
+        "value": 35.56948776155365,
+        "energy_mwh": 375318813.0,
+        "population": 10551707.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "measure": "excluding_industry",
+        "value": 20.478869153588136,
+        "energy_mwh": 216087027.0,
+        "population": 10551707.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "measure": "total",
+        "value": 34.49120829716719,
+        "energy_mwh": 365182911.0,
+        "population": 10587710.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "measure": "excluding_industry",
+        "value": 19.493203723940304,
+        "energy_mwh": 206388388.0,
+        "population": 10587710.0,
+        "source": "TAB3654 and SCB population (PxWeb API v2)",
+        "ckm": false,
+        "method": "energy_per_capita"
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {
         "25": [
           2010,
@@ -4629,7 +5357,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {
         "2580": [
           2010,
@@ -4653,7 +5381,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-04T12:47:30.871982+00:00",
+      "updated": "2026-12-04T13:15:56.589616+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -4748,7 +5476,73 @@
       "updated": "2026-12-04",
       "mode": "manual_snapshot",
       "missing": {}
+    },
+    "5.3": {
+      "ok": true,
+      "updated": "2026-12-04T13:15:56.589616+00:00",
+      "missing": {
+        "2580": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2016
+        ],
+        "25": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2023
+        ],
+        "00": [
+          2010,
+          2011
+        ]
+      },
+      "missing_by_measure": {
+        "total": {
+          "2580": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2016
+          ],
+          "25": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2023
+          ],
+          "00": [
+            2010,
+            2011
+          ]
+        },
+        "excluding_industry": {
+          "2580": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2016
+          ],
+          "25": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2023
+          ],
+          "00": [
+            2010,
+            2011
+          ]
+        }
+      }
     }
   },
-  "updated": "2026-12-04T12:47:30.871982+00:00"
+  "updated": "2026-12-04T13:15:56.589616+00:00"
 }
