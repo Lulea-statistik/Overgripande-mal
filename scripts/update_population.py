@@ -437,6 +437,52 @@ def chairwomen():
     if not any(r["region"]=="2580" for r in rows): raise ValueError("No Luleå observations")
     return rows
 
+def protected_nature():
+    path="protected_nature"
+    TABLES[path]="TAB6828"
+    meta=metadata_v2(path)
+    selections={}
+    norm=lambda t: re.sub(r"\s+"," ",t.strip().casefold())
+    for v in meta["variables"]:
+        k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
+        print("TAB6828 METADATA",k,list(zip(vals,labels)) if k!="Region" else [(x,t) for x,t in zip(vals,labels) if x in REGIONS],flush=True)
+        if k=="Region": chosen=list(REGIONS)
+        elif k=="Tid":
+            chosen=[x for x in vals if x.isdigit() and 2010<=int(x)<=datetime.date.today().year-1]
+            if not chosen or set(map(int,chosen))!=set(range(2010,max(map(int,chosen))+1)) or max(map(int,chosen))<2025: raise ValueError("Incomplete protected nature years")
+        elif k=="ContentsCode":
+            chosen=[x for x,t in zip(vals,labels) if norm(t)=="andel"]
+        else:
+            # The two remaining axes must select the published overlap-free
+            # aggregate and the total environment, never sum individual forms.
+            overlap=[x for x,t in zip(vals,labels) if norm(t) in ("totalt (överlapp borträknat)","total (överlapp borträknat)","summa utan överlapp","totalt, utan överlapp","totalt utan överlapp","samtliga skyddsformer, utan överlapp")]
+            total=[x for x,t in zip(vals,labels) if norm(t) in ("totalt","total","totalareal","total areal","land och vatten","land- och vattenareal","land och allt vatten")]
+            chosen=overlap or total
+            if len(vals)==6 and not overlap: raise ValueError("Cannot verify overlap-free protection aggregate")
+        if not chosen or not set(chosen)<=set(vals) or (k not in ("Region","Tid") and len(chosen)!=1): raise ValueError(f"TAB6828 ambiguous or missing selection {k}")
+        selections[k]=chosen
+        print("TAB6828 selection",k,chosen,flush=True)
+    if len(selections)!=5: raise ValueError("Unexpected protected nature dimensions")
+    query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in selections.items()]
+    axes=[k for k in selections if k!="ContentsCode"]
+    rows=[]
+    for row in data_v2(path,query)["data"]:
+        keys=dict(zip(axes,row["key"]))
+        v=float(row["values"][0])
+        if not math.isfinite(v) or not 0<=v<=100: raise ValueError("Invalid protected nature share")
+        rows.append({"region":keys["Region"],"year":int(keys["Tid"]),"value":v,"source":"TAB6828 (PxWeb API v2)","ckm":None})
+    expected={(r,int(y)) for r in REGIONS for y in selections["Tid"]}
+    if len(rows)!=len(expected) or {(r["region"],r["year"]) for r in rows}!=expected: raise ValueError("Incomplete protected nature series")
+    lookup={(r["region"],r["year"]):r["value"] for r in rows}
+    # Independent comparison to municipal goal website; allow documented
+    # historical revisions but do not silently substitute the website series.
+    controls={"2580":[4.5,4.5,4.6,4.6,5.6,5.7,5.7,5.7,5.8,5.8,5.8,5.8],"00":[10.3,10.4,10.4,10.6,10.8,10.9,11.2,11.3,11.5,11.6,12.0,12.1]}
+    for r,values in controls.items():
+        diffs=[(y,lookup[(r,y)],v) for y,v in zip(range(2014,2026),values) if abs(lookup[(r,y)]-v)>0.051]
+        print("TAB6828 municipal website differences",r,diffs,flush=True)
+    if abs(lookup[("2580",2025)]-5.8)>0.151 or abs(lookup[("00",2025)]-12.1)>0.151: raise ValueError("Latest protected nature controls differ; verify definition")
+    return sorted(rows,key=lambda r:(r["region"],r["year"]))
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -531,6 +577,14 @@ def main():
     except Exception as exc:
         output["status"]["2.6"]={"ok":False,"error":str(exc),"retained":"2.6" in output["series"]}
         print(f"::warning::2.6: {exc}",flush=True)
+    try:
+        rows=protected_nature()
+        output["series"]["4.3"]=rows
+        output["status"]["4.3"]={"ok":True,"updated":output["updated"],"missing":{}}
+        print(f"4.3: {len(rows)} annual observations",flush=True)
+    except Exception as exc:
+        output["status"]["4.3"]={"ok":False,"error":str(exc),"retained":"4.3" in output["series"]}
+        print(f"::warning::4.3: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()

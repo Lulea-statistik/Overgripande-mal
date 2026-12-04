@@ -463,17 +463,17 @@ window.sourceRegister = [
     "name": "Andel av kommunens areal som är skyddad natur",
     "source": "SCB",
     "classification": "A",
-    "url": "https://www.statistikdatabasen.scb.se/",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0603__MI0603D/ArealNationellt/",
     "route": "SCB PxWeb; kontrollera tabell, population och enhet",
     "candidate": null,
     "kpiId": null,
-    "tableId": null,
+    "tableId": "TAB6828",
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Tabell och definition identifierade; API-metadata och uttag återstår"
   },
   {
     "code": "ÖM.4.4",
