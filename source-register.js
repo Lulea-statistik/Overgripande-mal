@@ -582,17 +582,17 @@ window.sourceRegister = [
     "name": "Total energianvändning per invånare",
     "source": "Energimyndigheten och SCB",
     "classification": "A",
-    "url": "https://www.statistikdatabasen.scb.se/",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__EN__EN0203__EN0203A/SlutAnvSektor/",
     "route": "Kommunal och regional energistatistik; kontrollera sektorer",
     "candidate": null,
     "kpiId": null,
-    "tableId": null,
+    "tableId": "TAB3654",
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Tabell identifierad; API-urval och kontroll mot kommunens målwebb återstår"
   },
   {
     "code": "ÖM.5.4",
