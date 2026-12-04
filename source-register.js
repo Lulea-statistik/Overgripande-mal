@@ -531,17 +531,17 @@ window.sourceRegister = [
     "name": "Boendes medelavstånd till skyddad natur",
     "source": "SCB",
     "classification": "A",
-    "url": "https://www.statistikdatabasen.scb.se/",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__MI__MI0603__MI0603P/FmangdAvst/",
     "route": "SCB PxWeb; kontrollera tabell, population och enhet",
     "candidate": null,
     "kpiId": null,
-    "tableId": null,
+    "tableId": "TAB4422",
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "SCB-tabell och huvudmått verifierade; API-uttag återstår"
   },
   {
     "code": "ÖM.5.1",
