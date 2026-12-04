@@ -259,17 +259,17 @@ window.sourceRegister = [
     "name": "Andel kvinnor på kommunala ordförandeposter",
     "source": "SCB",
     "classification": "A",
-    "url": "https://www.statistikdatabasen.scb.se/",
-    "route": "SCB PxWeb; kontrollera tabell, population och enhet",
+    "url": "https://api.kolada.se/v3/kpi/N05816",
+    "route": "Kolada API v3, ursprungskälla SCB; kontrollera valår och geografier",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "N05816",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Definition matchad mot SKR och kommunens målwebb; API-uttag återstår"
   },
   {
     "code": "ÖM.3.1",
