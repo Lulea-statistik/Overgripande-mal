@@ -655,6 +655,10 @@ def main():
     except Exception as exc:
         output["status"]["4.7"]={"ok":False,"error":str(exc),"retained":"4.7" in output["series"]}
         print(f"::warning::4.7: {exc}",flush=True)
+    # Published municipal indicator snapshot, not an automatically refreshed SCB series.
+    output["series"]["5.2"]=[{"region":"2580","year":y,"value":v,"source":"Luleå kommuns målwebb","source_url":"https://mal2040.lulea.se/klimat/energianvandning-i-bostader/table/","method":"reported_urban_small_houses","ckm":None} for y,v in [(2019,273),(2020,251),(2021,281),(2022,234)]]
+    output["status"]["5.2"]={"ok":True,"updated":"2026-12-04","mode":"manual_snapshot","missing":{}}
+    print("5.2: 4 published municipal snapshot observations; no automatic source refresh",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
