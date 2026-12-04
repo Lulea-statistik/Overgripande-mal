@@ -1,16 +1,30 @@
 name: Update SCB population pilot
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_population.py'
+      - '.github/workflows/update-population.yml'
+      - 'population-view.js'
+      - 'tidsserier.html'
+      - 'source-register.js'
 permissions:
   contents: write
+concurrency:
+  group: update-population-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m py_compile scripts/update_population.py
       - run: python scripts/update_population.py
       - run: |
           git config user.name "github-actions[bot]"
