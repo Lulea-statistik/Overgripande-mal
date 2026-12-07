@@ -7509,52 +7509,285 @@
         "source": "Kolada N45977 (Energimyndigheten)",
         "ckm": null
       }
+    ],
+    "5.7": [
+      {
+        "region": "2580",
+        "year": 2010,
+        "value": 2.71803815,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 2.5099353,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 2.43940556,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 2.27261291,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 2.07059572,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 2.04981908,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 1.85573799,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 1.79306962,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 1.58975607,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 1.76441929,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 2.29921001,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "value": 2.85847219,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 2.64162318,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 2.56092942,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 2.60955677,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 2.3161486,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 2.30435527,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 2.11065743,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 2.09246359,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 1.8528931,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 1.99996012,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 2.57742141,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2010,
+        "value": 2.20438953,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 1.90500733,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 1.81133133,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 1.7500308,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 1.66380603,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 1.63554851,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 1.4923993,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 1.48233615,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 1.32750587,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 1.31893993,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 1.59267132,
+        "source": "Kolada N85073 (Nationella emissionsdatabasen och SCB)",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {
         "25": [
           2010,
@@ -7569,7 +7802,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {
         "2580": [
           2010,
@@ -7593,7 +7826,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -7691,7 +7924,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {
         "2580": [
           2010,
@@ -7757,7 +7990,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {
         "25": [
           2020,
@@ -7771,7 +8004,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T09:10:12.398092+00:00",
+      "updated": "2026-12-07T09:25:57.736843+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -7815,7 +8048,31 @@
           ]
         }
       }
+    },
+    "5.7": {
+      "ok": true,
+      "updated": "2026-12-07T09:25:57.736843+00:00",
+      "missing": {
+        "2580": [
+          2011,
+          2012,
+          2013,
+          2014
+        ],
+        "25": [
+          2011,
+          2012,
+          2013,
+          2014
+        ],
+        "00": [
+          2011,
+          2012,
+          2013,
+          2014
+        ]
+      }
     }
   },
-  "updated": "2026-12-07T09:10:12.398092+00:00"
+  "updated": "2026-12-07T09:25:57.736843+00:00"
 }
