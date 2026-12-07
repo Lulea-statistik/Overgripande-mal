@@ -669,59 +669,72 @@ def fossil_independent_cars():
     return rows,{r:[y for y in years if (r,y) not in present] for r in REGIONS if any((r,y) not in present for y in years)}
 
 def solar_capacity(population):
-    url="https://pxexternal.energimyndigheten.se/api/v1/sv/Energimyndighetens_statistikdatabas/Officiell_energistatistik/Natanslutna_solcellsanlaggningar/EN0123_1.px"
-    meta=request(url)
-    variables=meta["variables"]
-    print("EN0123_1 metadata",[(v["code"],v["text"],[(x,t) for x,t in zip(v["values"],v["valueTexts"]) if len(v["values"])<40 or x in REGIONS]) for v in variables],flush=True)
-    def axis(predicate):
-        found=[v for v in variables if predicate(v["text"].casefold())]
-        if len(found)!=1: raise ValueError("Ambiguous solar axis")
-        return found[0]
-    time=axis(lambda t:t in ("år","tid"))
-    region=axis(lambda t:t in ("region","område"))
-    effect=axis(lambda t:"effektklass" in t)
-    category=axis(lambda t:t in ("kategori","tabellinnehåll"))
-    def select(v,predicate):
-        found=[x for x,t in zip(v["values"],v["valueTexts"]) if predicate(t.casefold().strip())]
-        if len(found)!=1: raise ValueError(f"Ambiguous solar selection {v['code']}: {found}")
-        return found[0]
-    total=select(effect,lambda t:t in ("totalt","total","samtliga","alla") or t.startswith("totalt "))
-    mw=select(category,lambda t:"effekt" in t and "mw" in t)
-    count=select(category,lambda t:"antal" in t)
-    years=[y for y in time["values"] if y.isdigit() and 2016<=int(y)<datetime.date.today().year]
-    if not years or not set(REGIONS)<=set(region["values"]): raise ValueError("Missing solar years or regions")
+    root="https://api.kolada.se/v3"
+    codes={"mw":"N45970","mw_small":"N45971","mw_medium":"N45972","mw_large":"N45973","count":"N45974","count_small":"N45975","count_medium":"N45976","count_large":"N45977"}
+    areas={"2580":"2580","25":"0025","00":"0000"}
+    def read(path):
+        url=root+path
+        rows=[]
+        for _ in range(100):
+            d=request(url)
+            rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
     pops={(r["region"],r["year"]):r["value"] for r in population}
-    rows=[]; missing={}
-    for measure,cat in (("mw",mw),("count",count)):
-        selections={time["code"]:years,region["code"]:list(REGIONS),effect["code"]:[total],category["code"]:[cat]}
-        query=[{"code":v["code"],"selection":{"filter":"item","values":selections[v["code"]]}} for v in variables]
-        result=request(url,{"query":query,"response":{"format":"json-stat2"}})
-        dims=result["id"]
-        if set(dims)!=set(selections): raise ValueError("Unexpected solar response dimensions")
-        axes=[category_codes(result["dimension"][k]) for k in dims]
-        if any(set(a)!=set(selections[k]) or len(a)!=len(selections[k]) for k,a in zip(dims,axes)): raise ValueError("Unexpected solar response codes")
-        values=result["value"]; n=math.prod(map(len,axes))
-        if isinstance(values,list) and len(values)!=n: raise ValueError("Incomplete solar array")
-        for idx,key in enumerate(itertools.product(*axes)):
-            cell=dict(zip(dims,key)); r=cell[region["code"]]; y=int(cell[time["code"]])
-            raw=values[idx] if isinstance(values,list) else values.get(str(idx))
-            if raw is None:
-                missing.setdefault(measure,{}).setdefault(r,[]).append(y)
-                if measure=="mw": missing.setdefault("per_capita",{}).setdefault(r,[]).append(y)
-                continue
-            val=float(raw)
-            if not math.isfinite(val) or val<0 or (measure=="count" and not val.is_integer()): raise ValueError("Invalid solar value")
-            rows.append({"region":r,"year":y,"measure":measure,"value":val,"source":"Energimyndigheten EN0123_1","ckm":None})
-            if measure=="mw":
-                p=pops.get((r,y))
-                if p and p>0:
-                    rows.append({"region":r,"year":y,"measure":"per_capita","value":val*1000000/p,"population":p,"capacity_mw":val,"source":"Energimyndigheten EN0123_1 / SCB folkmängd","ckm":y>=2025})
-                else: missing.setdefault("per_capita",{}).setdefault(r,[]).append(y)
-    control=next((r["value"] for r in rows if r["region"]=="2580" and r["year"]==2024 and r["measure"]=="mw"),None)
-    print("EN0123_1 Luleå 2024 control",control,"report 9.8 MW",flush=True)
-    print("EN0123_1 missing",missing,flush=True)
-    print("EN0123_1 MW observations",[(r["region"],r["year"],r["value"]) for r in rows if r["measure"]=="mw"],flush=True)
-    if control is None or abs(control-9.8)>0.051: raise ValueError("Official solar capacity differs from report; verify source comparability before publishing")
+    rows=[]; missing={}; observed={}
+    for measure,kpi in codes.items():
+        meta=read("/kpi/"+kpi)
+        if len(meta)!=1 or meta[0].get("id")!=kpi: raise ValueError("Unexpected solar KPI metadata")
+        title=meta[0]["title"].casefold()
+        desc=meta[0]["description"].casefold()
+        if "solcellsanläggningar" not in title or "energimyndigheten" not in desc or ("mw" not in title if measure.startswith("mw") else "antal" not in title): raise ValueError("Solar KPI definition changed")
+        print("Solar metadata",kpi,meta[0]["title"],flush=True)
+        for region,area in areas.items():
+            seen=set()
+            for item in read("/data/municipality/"+area+"/kpi/"+kpi):
+                if item.get("kpi")!=kpi or str(item.get("municipality"))!=area: raise ValueError("Unexpected solar identity")
+                y=int(item["period"])
+                if y<2016 or y>=datetime.date.today().year: continue
+                if y in seen: raise ValueError("Duplicate solar year")
+                seen.add(y)
+                totals=[v for v in item["values"] if v.get("gender")=="T"]
+                if len(totals)!=1: raise ValueError("Expected one solar total")
+                v=totals[0]
+                if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"):
+                    continue
+                val=float(v["value"])
+                if not math.isfinite(val) or val<0 or (measure.startswith("count") and not val.is_integer()): raise ValueError("Invalid solar value")
+                observed[region,y,measure]=val
+                rows.append({"region":region,"year":y,"measure":measure,"value":val,"source":f"Kolada {kpi} (Energimyndigheten)","ckm":None})
+                if measure=="mw":
+                    p=pops.get((region,y))
+                    if p and p>0:
+                        observed[region,y,"per_capita"]=val*1000000/p
+                        rows.append({"region":region,"year":y,"measure":"per_capita","value":val*1000000/p,"population":p,"capacity_mw":val,"source":f"Kolada {kpi} (Energimyndigheten) / SCB folkmängd","ckm":y>=2025})
+    if abs(observed.get(("2580",2024,"mw"),-999)-9.8)>0.051: raise ValueError("Solar report control differs")
+    for region in areas:
+        for y in range(2016,2026):
+            for m in ("mw","count","per_capita"):
+                if (region,y,m) not in observed: raise ValueError(f"Missing verified baseline {region} {y} {m}")
+    years=range(2016,max(y for r,y,m in observed)+1)
+    for m in list(codes)+["per_capita"]:
+        for r in areas:
+            gaps=[y for y in years if (r,y,m) not in observed]
+            if gaps: missing.setdefault(m,{})[r]=gaps
+    # Compare complete class breakdowns without reconstructing suppressed values.
+    for r in areas:
+        for y in years:
+            for m in ("mw","count"):
+                keys=[(r,y,m+s) for s in ("_small","_medium","_large")]
+                if (r,y,m) in observed and all(k in observed for k in keys):
+                    diff=sum(observed[k] for k in keys)-observed[r,y,m]
+                    if abs(diff)>(0.021 if m=="mw" else 0):
+                        print("Solar class discrepancy",r,y,m,diff,flush=True)
+    print("Solar missing",missing,flush=True)
+    print("Solar counts",{m:sum(x["measure"]==m for x in rows) for m in list(codes)+["per_capita"]},flush=True)
     return rows,missing
 
 def main():
@@ -860,7 +873,7 @@ def main():
         rows,missing=solar_capacity(output["series"]["8.4"])
         output["series"]["5.6"]=rows
         output["status"]["5.6"]={"ok":True,"updated":output["updated"],"missing":missing.get("mw",{}),"missing_by_measure":missing}
-        print(f"5.6: {len(rows)} observations across three measures",flush=True)
+        print(f"5.6: {len(rows)} observations across nine measures",flush=True)
     except Exception as exc:
         output["status"]["5.6"]={"ok":False,"error":str(exc),"retained":"5.6" in output["series"]}
         print(f"::warning::5.6: {exc}",flush=True)
