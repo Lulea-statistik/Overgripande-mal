@@ -9403,52 +9403,549 @@
         "source": "Kolada N07530 (Tillväxtverket/Pipos)",
         "ckm": null
       }
+    ],
+    "7.3": [
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 527.8609566,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 474.36550749,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 10,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2011,
+        "value": 522.4882410356522,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 230,
+        "municipality_count": 290,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 557.9,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 510.4557142857143,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 7,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "value": 525.0839639639639,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 222,
+        "municipality_count": 290,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 555.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 443.1111111111111,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 9,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 519.0685483870968,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 248,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 564.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 481.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 8,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 520.2642276422764,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 246,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 577.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 503.1,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 10,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 527.2671755725191,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 262,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 540.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 496.1111111111111,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 9,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 517.6186770428016,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 257,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 511.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 559.3333333333334,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 9,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 514.8849206349206,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 252,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 508.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 473.8,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 5,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 498.924,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 250,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 499.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 542.8,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 5,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 502.9418604651163,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 258,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 525.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 489.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 7,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 516.8664122137404,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 262,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 492.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 484.5,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 12,
+        "municipality_count": 14,
+        "quality_flag": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 495.5501858736059,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 269,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 462.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 502.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 11,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 466.21090909090907,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 275,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 434.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 482.64285714285717,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 14,
+        "municipality_count": 14,
+        "quality_flag": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 450.27719298245614,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 285,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 462.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 481.5833333333333,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 12,
+        "municipality_count": 14,
+        "quality_flag": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 456.275092936803,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 269,
+        "municipality_count": 290,
+        "quality_flag": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 437.0,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "published",
+        "reporting_count": 1,
+        "municipality_count": 1,
+        "quality_flag": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 497.54545454545456,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 11,
+        "municipality_count": 14,
+        "quality_flag": "low_coverage"
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 447.2014925373134,
+        "source": "Kolada U07801 (Avfall Sverige)",
+        "ckm": null,
+        "method": "unweighted_municipality_mean",
+        "reporting_count": 268,
+        "municipality_count": 290,
+        "quality_flag": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "25": [
           2010,
@@ -9463,7 +9960,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9487,7 +9984,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -9585,7 +10082,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9651,7 +10148,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "25": [
           2020,
@@ -9665,7 +10162,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -9712,7 +10209,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2011,
@@ -9774,7 +10271,7 @@
     },
     "6.2": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9806,7 +10303,7 @@
     },
     "6.3": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2013
@@ -9815,12 +10312,12 @@
     },
     "6.4": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {}
     },
     "6.8": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2015
@@ -9829,7 +10326,7 @@
     },
     "6.9": {
       "ok": true,
-      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "updated": "2026-12-07T14:23:12.049240+00:00",
       "missing": {
         "2580": [
           2020,
@@ -9844,7 +10341,12 @@
           2021
         ]
       }
+    },
+    "7.3": {
+      "ok": true,
+      "updated": "2026-12-07T14:23:12.049240+00:00",
+      "missing": {}
     }
   },
-  "updated": "2026-12-07T12:43:58.104856+00:00"
+  "updated": "2026-12-07T14:23:12.049240+00:00"
 }
