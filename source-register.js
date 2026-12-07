@@ -633,17 +633,17 @@ window.sourceRegister = [
     "name": "Installerad effekt solceller",
     "source": "Luleå Energi AB",
     "classification": "A",
-    "url": "https://pxexternal.energimyndigheten.se/pxweb/sv/Energimyndighetens_statistikdatabas/Energimyndighetens_statistikdatabas__Officiell_energistatistik__Natanslutna_solcellsanlaggningar/EN0123_1.px/",
-    "route": "Energimyndigheten PxWeb API; jämför med Luleå Energi AB:s rapportvärde",
+    "url": "https://api.kolada.se/v3/kpi/N45970",
+    "route": "Kolada API v3 N45970–N45977 (Energimyndigheten); effekt per invånare från SCB",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "N45970",
     "tableId": "EN0123_1",
     "years": "2016–2025",
     "geography": "Luleå, Norrbotten, riket",
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Officiell tabell identifierad; API och jämförbarhet med rapportvärdet återstår"
+    "verification": "Audit #1 verifierade 2016–2025 för tre geografier och rapportvärdet 9,8 MW 2024; effektklasser har luckor. Produktionskörning återstår."
   },
   {
     "code": "ÖM.5.7",
