@@ -24,6 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install maintained public CA bundle
+        run: python -m pip install certifi
+      - name: Diagnose Energimyndigheten HTTPS
+        continue-on-error: true
+        run: |
+          python -c "import ssl, certifi; print(ssl.get_default_verify_paths()); print(certifi.where())"
+          curl --head --verbose --connect-timeout 15 --max-time 25 https://pxexternal.energimyndigheten.se/pxweb/sv/
+          curl --head --verbose --connect-timeout 15 --max-time 25 --cacert "$(python -m certifi)" https://pxexternal.energimyndigheten.se/pxweb/sv/
       - run: python -m py_compile scripts/update_population.py
       - run: python scripts/update_population.py
       - run: |

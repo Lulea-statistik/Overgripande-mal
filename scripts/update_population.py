@@ -1,3 +1,4 @@
+import ssl
 import json, urllib.request, urllib.error, urllib.parse, pathlib, datetime, re, itertools, math
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
@@ -7,6 +8,15 @@ def request(url, body=None):
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1000]
         raise ValueError(f"{req.get_method()} {url}: HTTP {exc.code}: {detail}") from exc
+    except urllib.error.URLError as exc:
+        # Retry only certificate errors for the official energy host, using a
+        # maintained public CA bundle, never an unverified SSL context.
+        if urllib.parse.urlsplit(url).hostname!="pxexternal.energimyndigheten.se" or not isinstance(exc.reason,ssl.SSLCertVerificationError):
+            raise
+        import certifi
+        print("Energy TLS: system trust failed; retry with certifi CA bundle",flush=True)
+        context=ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(req,timeout=90,context=context) as r: return json.load(r)
 TABLES={"life_expectancy":"TAB4394","BO/BO0101/BO0101A/LghReHustypAr":"TAB2538","BE0101C/BefArealTathetKon":"TAB628","BE0101G/BefforandrKvRLK":"TAB5169","BE0101G/BefforandrKvRLKCKM":"TAB6481","BE0101A/FkvotHVD":"TAB4642","BE0101A/BefolkManad":"TAB5444","BE0101A/FolkmangdDecCKM":"TAB6776"}
 ROOT="https://statistikdatabasen.scb.se/api/v2/tables"
 def category_codes(d):
