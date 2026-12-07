@@ -737,6 +737,60 @@ def solar_capacity(population):
     print("Solar counts",{m:sum(x["measure"]==m for x in rows) for m in list(codes)+["per_capita"]},flush=True)
     return rows,missing
 
+def transport_emissions():
+    root="https://api.kolada.se/v3"
+    kpi="N85073"
+    areas={"2580":"2580","25":"0025","00":"0000"}
+    def read(path):
+        url=root+path
+        rows=[]
+        for _ in range(100):
+            d=request(url)
+            rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    meta=read("/kpi/"+kpi)
+    if len(meta)!=1 or meta[0].get("id")!=kpi: raise ValueError("Unexpected transport KPI metadata")
+    title=meta[0]["title"].casefold()
+    desc=meta[0]["description"].casefold()
+    if not all(t in title for t in ("växthusgaser","transporter","ton co2e/inv")) or not all(t in desc for t in ("nationella emissionsdatabasen","scb","geografiska området","per invånare")):
+        raise ValueError("Transport indicator definition changed")
+    print("Transport metadata",meta[0]["title"],flush=True)
+    controls={"2580":[2.51,2.44,2.27,2.07,2.05,1.86,1.79,1.59,1.76,2.30],"00":[1.91,1.81,1.75,1.66,1.64,1.49,1.48,1.33,1.32,1.59]}
+    rows=[]; observed={}; missing={}
+    for region,area in areas.items():
+        seen=set(); local={}
+        for item in read("/data/municipality/"+area+"/kpi/"+kpi):
+            if item.get("kpi")!=kpi or str(item.get("municipality"))!=area: raise ValueError("Unexpected transport identity")
+            y=int(item["period"])
+            if y<2010 or y>=datetime.date.today().year: continue
+            if y in seen: raise ValueError("Duplicate transport year")
+            seen.add(y)
+            totals=[v for v in item["values"] if v.get("gender")=="T"]
+            if len(totals)!=1: raise ValueError("Expected one transport total")
+            v=totals[0]
+            if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+            val=float(v["value"])
+            if not math.isfinite(val) or val<0: raise ValueError("Invalid transport value")
+            local[y]=val
+            observed[region,y]=val
+            rows.append({"region":region,"year":y,"value":val,"source":"Kolada N85073 (Nationella emissionsdatabasen och SCB)","ckm":None})
+        baseline=[2010]+list(range(2015,2025))
+        if any(y not in local for y in baseline): raise ValueError(f"Missing verified transport baseline {region}")
+        # Historical emissions are revised by the source: log revisions rather than silently forcing old values.
+        if region in controls:
+            diffs={y:round(local[y]-v,8) for y,v in zip(range(2015,2025),controls[region]) if abs(local[y]-v)>0.005001}
+            print("Transport control differences",region,diffs,flush=True)
+        print("Transport series",region,local,flush=True)
+    years=range(2010,max(y for r,y in observed)+1)
+    for region in areas:
+        gaps=[y for y in years if (region,y) not in observed]
+        if gaps: missing[region]=gaps
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -877,6 +931,14 @@ def main():
     except Exception as exc:
         output["status"]["5.6"]={"ok":False,"error":str(exc),"retained":"5.6" in output["series"]}
         print(f"::warning::5.6: {exc}",flush=True)
+    try:
+        rows,missing=transport_emissions()
+        output["series"]["5.7"]=rows
+        output["status"]["5.7"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"5.7: {len(rows)} annual observations; missing {missing}",flush=True)
+    except Exception as exc:
+        output["status"]["5.7"]={"ok":False,"error":str(exc),"retained":"5.7" in output["series"]}
+        print(f"::warning::5.7: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
