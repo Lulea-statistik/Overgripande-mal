@@ -1180,6 +1180,65 @@ def transit_access():
     print("Transit observations",len(rows),"missing",len(missing),"primary",main,flush=True)
     return rows,{"cells":missing} if missing else {}
 
+def driving_distance():
+    import statistics
+    root="https://api.kolada.se/v3"
+    def read(path):
+        url=root+path; rows=[]
+        for _ in range(100):
+            d=request(url); rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination")
+        raise ValueError("Too many pages")
+    areas={str(a["id"]) for a in read("/municipality") if a.get("type")=="K"}
+    county={a for a in areas if a.startswith("25")}
+    if len(areas)!=290 or len(county)!=14: raise ValueError("Unexpected municipality roster")
+    oldyears=[1999,2000,2005]+list(range(2008,2025))
+    controls={"2580":[682,689,697,692,676,659,609,621,630,623,641],"25":[813,821,826,823,817,793,726,736,743,747,757],"00":[655,663,673,673,670,651,605,611,617,616,625]}
+    rows=[]; missing={}; checked=0; matches=0
+    for k,years,model in [("U07917",oldyears,"old"),("N07934",range(2025,datetime.date.today().year+1),"new")]:
+        meta=read("/kpi/"+k)
+        if len(meta)!=1 or meta[0].get("id")!=k: raise ValueError("KPI identity")
+        desc=(meta[0]["title"]+" "+meta[0]["description"]).casefold()
+        if not all(t in desc for t in ("körsträcka","personbil","mil/inv","registrerade","juridiska")): raise ValueError("KPI definition changed")
+        if model=="new" and not all(t in desc for t in ("u07917","ny modell")): raise ValueError("Method description changed")
+        def extract(items,y):
+            vals={}
+            for item in items:
+                if item.get("kpi")!=k or int(item["period"])!=y: raise ValueError("Wrong observation identity")
+                a=str(item["municipality"])
+                if a not in areas and a!="0000": continue
+                totals=[v for v in item["values"] if v.get("gender")=="T"]
+                if len(totals)>1: raise ValueError("Duplicate total")
+                if not totals: continue
+                v=totals[0]
+                if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+                n=float(v["value"])
+                if not math.isfinite(n) or n<0 or a in vals: raise ValueError("Invalid driving value")
+                vals[a]=n
+            return vals
+        for y in years:
+            vals=extract(read(f"/data/kpi/{k}/year/{y}"),y)
+            national=extract([item for item in read("/data/municipality/0000/kpi/"+k) if int(item["period"])==y],y)
+            cv=[v for a,v in vals.items() if a in county]
+            lv=vals.get("2580"); nv=national.get("0000"); cm=statistics.mean(cv) if len(cv)==14 else None
+            if y<=2025 and (lv is None or nv is None or cm is None): raise ValueError(f"Missing audited driving baseline {k} {y}")
+            if not vals and nv is None: continue
+            for r,v in (("2580",lv),("25",cm),("00",nv)):
+                if v is None:
+                    missing.setdefault(r,[]).append(y); continue
+                rows.append({"region":r,"year":y,"value":v,"source":"Kolada "+k+(" (Trafikanalys)" if model=="old" else " (Länsstyrelserna)"),"method":"unweighted_municipality_mean" if r=="25" else "published","model":model,"ckm":None})
+                if model=="old" and 2014<=y<=2024:
+                    checked+=1
+                    ok=abs(v-controls[r][y-2014])<=0.500001
+                    matches+=int(ok)
+                    if not ok: print("Driving revised control",r,y,v,flush=True)
+            print("DRIVING",k,y,lv,cm,nv,"county coverage",len(cv),flush=True)
+    print("DRIVING SUMMARY",matches,"of",checked,"controls match",len(rows),"observations",flush=True)
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1392,6 +1451,14 @@ def main():
     except Exception as exc:
         output["status"]["7.6"]={"ok":False,"error":str(exc),"retained":"7.6" in output["series"]}
         print(f"::warning::7.6: {exc}",flush=True)
+    try:
+        rows,missing=driving_distance()
+        output["series"]["7.7"]=rows
+        output["status"]["7.7"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"7.7: {len(rows)} observations",flush=True)
+    except Exception as exc:
+        output["status"]["7.7"]={"ok":False,"error":str(exc),"retained":"7.7" in output["series"]}
+        print(f"::warning::7.7: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
