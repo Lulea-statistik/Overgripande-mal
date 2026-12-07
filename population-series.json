@@ -7818,52 +7818,861 @@
         "method": "manual_snapshot",
         "ckm": null
       }
+    ],
+    "6.2": [
+      {
+        "region": "00",
+        "year": 2016,
+        "sex": "kvinnor",
+        "value": 35.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.7,
+        "period": "2016 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "sex": "män",
+        "value": 8.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2016 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "sex": "totalt",
+        "value": 22.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2016 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "sex": "kvinnor",
+        "value": 40.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.6,
+        "period": "2018 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "sex": "män",
+        "value": 10.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2018 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "sex": "totalt",
+        "value": 25.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2018 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "sex": "kvinnor",
+        "value": 43.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.7,
+        "period": "2020 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "sex": "män",
+        "value": 13.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.6,
+        "period": "2020 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "sex": "totalt",
+        "value": 28.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.5,
+        "period": "2020 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "sex": "kvinnor",
+        "value": 44.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.6,
+        "period": "2021 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "sex": "män",
+        "value": 13.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.5,
+        "period": "2021 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "sex": "totalt",
+        "value": 28.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2021 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "sex": "kvinnor",
+        "value": 42.6,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.5,
+        "period": "2022 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "sex": "män",
+        "value": 14.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2022 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "sex": "totalt",
+        "value": 28.2,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.4,
+        "period": "2022 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "sex": "kvinnor",
+        "value": 41.7,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.8,
+        "period": "2024 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "sex": "män",
+        "value": 14.2,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.5,
+        "period": "2024 (referensår)"
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "sex": "totalt",
+        "value": 27.8,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 0.5,
+        "period": "2024 (referensår)"
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "sex": "kvinnor",
+        "value": 31.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2007,
+        "period": "2007–2010"
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "sex": "män",
+        "value": 7.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2007,
+        "period": "2007–2010"
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "sex": "totalt",
+        "value": 19.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2007,
+        "period": "2007–2010"
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "sex": "kvinnor",
+        "value": 29.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2008,
+        "period": "2008–2011"
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "sex": "män",
+        "value": 6.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2008,
+        "period": "2008–2011"
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "sex": "totalt",
+        "value": 17.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2008,
+        "period": "2008–2011"
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "sex": "kvinnor",
+        "value": 29.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2009,
+        "period": "2009–2012"
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "sex": "män",
+        "value": 5.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2009,
+        "period": "2009–2012"
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "sex": "totalt",
+        "value": 17.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2009,
+        "period": "2009–2012"
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "sex": "kvinnor",
+        "value": 26.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2010,
+        "period": "2010–2013"
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "sex": "män",
+        "value": 3.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2010,
+        "period": "2010–2013"
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "sex": "totalt",
+        "value": 14.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2010,
+        "period": "2010–2013"
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "sex": "kvinnor",
+        "value": 25.5,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "sex": "män",
+        "value": 4.4,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "sex": "totalt",
+        "value": 14.6,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "sex": "kvinnor",
+        "value": 26.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 3.7,
+        "period_start": 2012,
+        "period": "2012–2015"
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "sex": "män",
+        "value": 5.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.8,
+        "period_start": 2012,
+        "period": "2012–2015"
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "sex": "totalt",
+        "value": 15.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.1,
+        "period_start": 2012,
+        "period": "2012–2015"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "sex": "kvinnor",
+        "value": 26.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 3.7,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "sex": "män",
+        "value": 6.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.1,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "sex": "totalt",
+        "value": 16.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "sex": "kvinnor",
+        "value": 29.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 4.0,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "sex": "män",
+        "value": 6.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.3,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "sex": "totalt",
+        "value": 17.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.4,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "sex": "kvinnor",
+        "value": 31.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 4.4,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "sex": "män",
+        "value": 7.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.5,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "sex": "totalt",
+        "value": 19.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.7,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "sex": "kvinnor",
+        "value": 31.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 3.5,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "sex": "män",
+        "value": 6.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.9,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "sex": "totalt",
+        "value": 18.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "sex": "kvinnor",
+        "value": 32.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 3.6,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "sex": "män",
+        "value": 6.1,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.9,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "sex": "totalt",
+        "value": 18.6,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "sex": "kvinnor",
+        "value": 33.1,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 4.5,
+        "period_start": 2021,
+        "period": "2021–2024"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "sex": "män",
+        "value": 5.2,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2021,
+        "period": "2021–2024"
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "sex": "totalt",
+        "value": 18.6,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.7,
+        "period_start": 2021,
+        "period": "2021–2024"
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "sex": "kvinnor",
+        "value": 33.8,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "sex": "män",
+        "value": 5.9,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "sex": "totalt",
+        "value": 19.8,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": null,
+        "period_start": 2011,
+        "period": "2011–2014"
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "sex": "kvinnor",
+        "value": 33.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 3.4,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "sex": "män",
+        "value": 6.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.0,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "sex": "totalt",
+        "value": 20.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2013,
+        "period": "2013–2016"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "sex": "kvinnor",
+        "value": 40.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "sex": "män",
+        "value": 7.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.2,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "sex": "totalt",
+        "value": 23.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.4,
+        "period_start": 2015,
+        "period": "2015–2018"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "sex": "kvinnor",
+        "value": 40.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "sex": "män",
+        "value": 7.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.3,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "sex": "totalt",
+        "value": 23.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.4,
+        "period_start": 2017,
+        "period": "2017–2020"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "sex": "kvinnor",
+        "value": 40.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.2,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "sex": "män",
+        "value": 7.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.2,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "sex": "totalt",
+        "value": 23.0,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.3,
+        "period_start": 2018,
+        "period": "2018–2021"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "sex": "kvinnor",
+        "value": 37.3,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.5,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "sex": "män",
+        "value": 7.1,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.4,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "sex": "totalt",
+        "value": 21.4,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.5,
+        "period_start": 2019,
+        "period": "2019–2022"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "sex": "kvinnor",
+        "value": 37.7,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 2.6,
+        "period_start": 2021,
+        "period": "2021–2024"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "sex": "män",
+        "value": 7.4,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.5,
+        "period_start": 2021,
+        "period": "2021–2024"
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "sex": "totalt",
+        "value": 21.9,
+        "source": "Kolada U01420 (Folkhälsomyndigheten)",
+        "ckm": null,
+        "uncertainty": 1.6,
+        "period_start": 2021,
+        "period": "2021–2024"
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {
         "25": [
           2010,
@@ -7878,7 +8687,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {
         "2580": [
           2010,
@@ -7902,7 +8711,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -8000,7 +8809,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {
         "2580": [
           2010,
@@ -8066,7 +8875,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {
         "25": [
           2020,
@@ -8080,7 +8889,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -8127,7 +8936,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T09:49:27.536885+00:00",
+      "updated": "2026-12-07T10:04:08.657533+00:00",
       "missing": {
         "2580": [
           2011,
@@ -8186,7 +8995,39 @@
           2025
         ]
       }
+    },
+    "6.2": {
+      "ok": true,
+      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "missing": {
+        "2580": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2015,
+          2017,
+          2019,
+          2023
+        ],
+        "25": [
+          2017,
+          2019,
+          2023
+        ],
+        "00": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2017,
+          2019,
+          2023
+        ]
+      }
     }
   },
-  "updated": "2026-12-07T09:49:27.536885+00:00"
+  "updated": "2026-12-07T10:04:08.657533+00:00"
 }
