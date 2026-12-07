@@ -8627,52 +8627,383 @@
         "period_start": 2021,
         "period": "2021–2024"
       }
+    ],
+    "6.3": [
+      {
+        "region": "2580",
+        "year": 2010,
+        "value": 1141.84798,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 1085.64211,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 941.19217,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 785.87789,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 707.07601,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 874.03933,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 842.90693,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 944.34165,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 827.09173,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 782.61646,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 856.32972,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 828.53185,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 847.43625,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 1025.17657,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 972.81008,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "value": 1036.91914,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 1069.68866,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 1005.26567,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 897.05545,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 856.18804,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 774.03345,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 912.64693,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 876.72979,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 911.93163,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 823.02882,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 820.4808,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 819.93643,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 802.213,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 857.21691,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 932.60913,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 931.77126,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2010,
+        "value": 1204.17448,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2011,
+        "value": 1230.40941,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "value": 1186.5381,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 1082.85313,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 1107.66075,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 1103.59166,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 1137.05566,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 1080.97305,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 1063.2111,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 1074.10461,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 1051.91104,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 1020.35266,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 1022.93891,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 1038.92785,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 1049.85865,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 1066.80248,
+        "source": "Kolada N07403 (Brå och SCB)",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "25": [
           2010,
@@ -8687,7 +9018,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "2580": [
           2010,
@@ -8711,7 +9042,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -8809,7 +9140,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "2580": [
           2010,
@@ -8875,7 +9206,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "25": [
           2020,
@@ -8889,7 +9220,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -8936,7 +9267,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "2580": [
           2011,
@@ -8998,7 +9329,7 @@
     },
     "6.2": {
       "ok": true,
-      "updated": "2026-12-07T10:04:08.657533+00:00",
+      "updated": "2026-12-07T10:25:42.913722+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9027,7 +9358,16 @@
           2023
         ]
       }
+    },
+    "6.3": {
+      "ok": true,
+      "updated": "2026-12-07T10:25:42.913722+00:00",
+      "missing": {
+        "2580": [
+          2013
+        ]
+      }
     }
   },
-  "updated": "2026-12-07T10:04:08.657533+00:00"
+  "updated": "2026-12-07T10:25:42.913722+00:00"
 }
