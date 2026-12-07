@@ -1030,6 +1030,54 @@ def plan_readiness():
     missing={r:[y for y in years if not any(x["region"]==r and x["year"]==y for x in rows)] for r in REGIONS}
     return rows,{r:ys for r,ys in missing.items() if ys}
 
+def grocery_access():
+    root="https://api.kolada.se/v3"
+    kpi="N07530"
+    areas={"2580":"2580","25":"0025","00":"0000"}
+    def read(path):
+        url=root+path
+        rows=[]
+        for _ in range(100):
+            d=request(url)
+            rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    meta=read("/kpi/"+kpi)
+    if len(meta)!=1 or meta[0].get("id")!=kpi: raise ValueError("Unexpected grocery access metadata")
+    title=meta[0]["title"].casefold()
+    desc=meta[0]["description"].casefold()
+    if not all(t in title for t in ("dagligvarubutik","2 km","andel")) or not all(t in desc for t in ("kortare än 2 kilometer","närmaste dagligvarubutik","folkbokförda","tillväxtverket","pipos")):
+        raise ValueError("Grocery access definition changed")
+    controls={"2580":{2017:73.67992977,2018:73.59569329,2019:74.23702298,2022:73.60921803,2023:73.54319992,2024:73.97821877,2025:73.22285814},"25":{2017:68.32118938,2018:68.33774456,2019:68.48211821,2022:68.85361694,2023:69.4204765,2024:69.67260288,2025:69.80488158},"00":{2017:78.32858764,2018:78.34654017,2019:78.87650876,2022:78.32263172,2023:78.31444713,2024:78.73803743,2025:78.08601393}}
+    rows=[]; observed={}
+    for region,area in areas.items():
+        local={}; seen=set()
+        for item in read("/data/municipality/"+area+"/kpi/"+kpi):
+            if item.get("kpi")!=kpi or str(item.get("municipality"))!=area: raise ValueError("Unexpected grocery access identity")
+            y=int(item["period"])
+            if y<2010 or y>datetime.date.today().year: continue
+            if y in seen: raise ValueError("Duplicate grocery access year")
+            seen.add(y)
+            totals=[v for v in item["values"] if v.get("gender")=="T"]
+            if len(totals)!=1: continue
+            v=totals[0]
+            if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+            val=float(v["value"])
+            if not math.isfinite(val) or not 0<=val<=100: raise ValueError("Invalid grocery access value")
+            local[y]=val
+            observed[region,y]=val
+            rows.append({"region":region,"year":y,"value":val,"source":"Kolada N07530 (Tillväxtverket/Pipos)","ckm":None})
+        if any(y not in local for y in controls[region]): raise ValueError(f"Missing verified grocery access baseline {region}")
+        diffs={y:round(local[y]-v,8) for y,v in controls[region].items() if abs(local[y]-v)>0.00001}
+        print("Grocery access revised controls",region,diffs,flush=True)
+        print("Grocery access series",region,local,flush=True)
+    years=range(min(y for r,y in observed),max(y for r,y in observed)+1)
+    missing={r:[y for y in years if (r,y) not in observed] for r in areas}
+    return rows,{r:ys for r,ys in missing.items() if ys}
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1218,6 +1266,14 @@ def main():
     except Exception as exc:
         output["status"]["6.8"]={"ok":False,"error":str(exc),"retained":"6.8" in output["series"]}
         print(f"::warning::6.8: {exc}",flush=True)
+    try:
+        rows,missing=grocery_access()
+        output["series"]["6.9"]=rows
+        output["status"]["6.9"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"6.9: {len(rows)} observations; missing {missing}",flush=True)
+    except Exception as exc:
+        output["status"]["6.9"]={"ok":False,"error":str(exc),"retained":"6.9" in output["series"]}
+        print(f"::warning::6.9: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
