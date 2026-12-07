@@ -1111,7 +1111,7 @@ window.register = {
         }
       ],
       "observationStatus": "Textvärde registrerat",
-      "observationNote": null
+      "observationNote": "Historiska rapportvärden bevaras. Brås kvalitetsgranskning 2023 visar betydande felklassificering av relationstyp; jämförbar automatisk tidsserie har inte verifierats. Kolada N07549 omfattar en bredare grupp och ersätter inte indikatorn. Målwebben bekräftar Luleå 107 år 2022. Ingen extrapolering eller trendberäkning."
     },
     {
       "code": "ÖM.6.6",
