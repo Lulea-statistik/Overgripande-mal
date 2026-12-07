@@ -667,17 +667,17 @@ window.sourceRegister = [
     "name": "Antal laddpunkter för elbilar",
     "source": "Energimyndigheten",
     "classification": "B",
-    "url": "https://www.energimyndigheten.se/",
-    "route": "Identifiera laddpunktsstatistik och definition",
+    "url": "https://mal2040.lulea.se/klimat/laddplatser-for-elbilar/table/",
+    "route": "Manuellt verifierad kommunal måltabell; Energimyndigheten som källa",
     "candidate": null,
     "kpiId": null,
     "tableId": null,
-    "years": null,
-    "geography": null,
+    "years": "2023–2025",
+    "geography": "Luleå",
     "sex": null,
     "age": null,
-    "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "frequency": "Årlig",
+    "verification": "Kommunens publicerade tabell 2026-07-08: 87, 95, 388; rapportens 95 år 2024 bekräftat. Nobil uppfyller inte kraven för officiell statistik; ingen jämförbar läns- eller riksserie verifierad."
   },
   {
     "code": "ÖM.6.1",
