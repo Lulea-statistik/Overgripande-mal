@@ -1136,6 +1136,50 @@ def waste_indicator():
     print("SUMMARY",sum(checks),"of",len(checks),"controls match; revisions logged",flush=True)
     return rows,{}
 
+def transit_access():
+    import itertools
+    url="https://statistikdatabasen.scb.se/api/v2/tables/TAB4948"
+    meta=request(url+"/metadata?lang=sv")
+    dims=meta["dimension"]
+    years=[y for y in category_codes(dims["Tid"]) if y.isdigit() and int(y)>=2014]
+    sel={"Region":["2580","25","00"],"AvstandKoll":["400","500","1000","2000"],"InomUtanforTatort":["100","200","300"],"Kon":["SAM","2","1"],"ContentsCode":["00000250","00000251"],"Tid":years}
+    if set(meta["id"])!=set(sel) or not set(map(str,range(2014,2025)))<=set(years): raise ValueError("Unexpected transit dimensions or historical years")
+    expected={"Region":{"2580":"Luleå","25":"Norrbottens län","00":"Riket"},"AvstandKoll":{"400":"inom 400 meter från hållplats","500":"inom 500 meter från hållplats","1000":"inom 1 000 meter från hållplats","2000":"inom 2 000 meter från hållplats"},"InomUtanforTatort":{"100":"inom tätort","200":"utanför tätort","300":"totalt"},"Kon":{"SAM":"samtliga","2":"kvinnor","1":"män"},"ContentsCode":{"00000250":"antal","00000251":"andel"}}
+    for k,m in expected.items():
+        if any(dims[k]["category"]["label"].get(code)!=label for code,label in m.items()): raise ValueError("Changed transit metadata: "+k)
+    notes=" ".join(meta.get("note",[])+dims["AvstandKoll"].get("note",[])).casefold()
+    if not all(t in notes for t in ("2024","ckm","fågelavstånd","minst en avgång i timmen")): raise ValueError("Transit methodology changed")
+    params={"lang":"sv","outputFormat":"json-stat2"}
+    params.update({f"valueCodes[{k}]":",".join(v) for k,v in sel.items()})
+    d=request(url+"/data?"+urllib.parse.urlencode(params))
+    if set(d["id"])!=set(sel): raise ValueError("Unexpected transit result dimensions")
+    for k in d["id"]:
+        if set(category_codes(d["dimension"][k]))!=set(sel[k]): raise ValueError("Unexpected transit categories "+k)
+    keys=list(itertools.product(*(category_codes(d["dimension"][k]) for k in d["id"])))
+    if len(keys)!=math.prod(d["size"]) or len(set(keys))!=len(keys): raise ValueError("Invalid transit grid")
+    values=d["value"]
+    if isinstance(values,list) and len(values)!=len(keys): raise ValueError("Wrong transit value length")
+    rows=[]; missing=[]; main={}
+    for i,key in enumerate(keys):
+        x=dict(zip(d["id"],key)); y=int(x["Tid"]); r=x["Region"]
+        measure="share" if x["ContentsCode"]=="00000251" else "count"
+        v=values[i] if isinstance(values,list) else values.get(str(i))
+        primary=x["AvstandKoll"]=="500" and x["InomUtanforTatort"]=="300" and x["Kon"]=="SAM" and measure=="share"
+        if v is None:
+            missing.append(x)
+            if primary and y<=2024: raise ValueError("Missing historical transit indicator")
+            continue
+        if not isinstance(v,(int,float)) or not math.isfinite(v) or v<0 or (measure=="share" and v>100) or (measure=="count" and v!=int(v)): raise ValueError("Invalid transit value")
+        rows.append({"region":r,"year":y,"value":v,"measure":measure,"distance":x["AvstandKoll"],"urban":x["InomUtanforTatort"],"sex":x["Kon"],"source":"SCB TAB4948 (PxWeb API v2)","ckm":y>=2024})
+        if primary: main[r,y]=v
+    controls={"2580":[85.1,85.7,86.4,86.5,87.9,88,87.8,87.6,87.7,87.3,87.4],"25":[60.8,61.2,65.3,65.4,70.5,71.3,70.7,71.2,71.8,72.9,73.1],"00":[78.7,79.4,79.4,79.6,81.1,81.4,81.1,80.9,80.8,81,80.9]}
+    for r,series in controls.items():
+        for y,c in enumerate(series,2014):
+            if (r,y) not in main: raise ValueError("Missing historical transit control")
+            if abs(main[r,y]-c)>0.050001: print("Transit revised control",r,y,main[r,y],c,flush=True)
+    print("Transit observations",len(rows),"missing",len(missing),"primary",main,flush=True)
+    return rows,{"cells":missing} if missing else {}
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1340,6 +1384,14 @@ def main():
     except Exception as exc:
         output["status"]["7.3"]={"ok":False,"error":str(exc),"retained":"7.3" in output["series"]}
         print(f"::warning::7.3: {exc}",flush=True)
+    try:
+        rows,missing=transit_access()
+        output["series"]["7.6"]=rows
+        output["status"]["7.6"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"7.6: {len(rows)} observations",flush=True)
+    except Exception as exc:
+        output["status"]["7.6"]={"ok":False,"error":str(exc),"retained":"7.6" in output["series"]}
+        print(f"::warning::7.6: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
