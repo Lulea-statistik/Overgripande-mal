@@ -943,6 +943,10 @@ def main():
     output["series"]["5.8"]=[{"region":"2580","year":y,"value":v,"source":"Energimyndigheten via Luleå kommuns målwebb","source_url":"https://mal2040.lulea.se/klimat/laddplatser-for-elbilar/table/","method":"manual_snapshot","ckm":None} for y,v in [(2023,87),(2024,95),(2025,388)]]
     output["status"]["5.8"]={"ok":True,"updated":"2026-12-07","mode":"manual_snapshot","missing":{"25":[2023,2024,2025],"00":[2023,2024,2025]}}
     print("5.8: 3 verified municipal snapshot observations; no automatic source refresh",flush=True)
+    # Use the municipality's recalculated problem index, not a mixture of old and new models.
+    output["series"]["6.1"]=[{"region":"2580","year":y,"value":v,"source":"Luleå kommun och Polisen, generellt problemindex","source_url":"https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html" if y<2025 else "https://www.lulea.se/download/18.30d19a8a19c4bf113482c79/1771256204592/Trygghetsunders%25C3%25B6kning%2520-%2520Lule%25C3%25A5%2520Kommun%2520-%25202025%2520v2.pdf","method":"manual_snapshot","ckm":None} for y,v in [(2012,1.52),(2016,1.43),(2019,1.40),(2023,1.38),(2025,1.05)]]
+    output["status"]["6.1"]={"ok":True,"updated":"2026-12-07","mode":"manual_snapshot","missing":{"25":[2012,2016,2019,2023,2025],"00":[2012,2016,2019,2023,2025]}}
+    print("6.1: 5 published municipal problem index observations; manual snapshot",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
