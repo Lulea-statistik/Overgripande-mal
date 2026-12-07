@@ -604,6 +604,60 @@ def energy_per_capita(population):
     print("TAB3654 missing",missing,flush=True)
     return rows,missing
 
+def fossil_independent_cars():
+    root="https://api.kolada.se/v3"
+    def read(path):
+        url=root+path
+        result=[]
+        for _ in range(100):
+            d=request(url)
+            result.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return result
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    # Discover current ID by definition, since historical U00501 may have been replaced.
+    candidates=read("/kpi?title="+urllib.parse.quote("Fossiloberoende personbilar"))
+    matches=[]
+    for m in candidates:
+        title=m.get("title","").casefold()
+        desc=m.get("description","").casefold()
+        if all(x in title for x in ("fossiloberoende personbilar","geografiska")) and all(x in desc for x in ("hvo100","miljöfordon sverige","personbilar")) and "(-" not in title:
+            matches.append(m)
+    print("5.5 Kolada candidates",candidates,flush=True)
+    if len(matches)!=1: raise ValueError("No unique matching current fossil-independent car KPI")
+    kpi=matches[0]["id"]
+    print("5.5 selected KPI",kpi,flush=True)
+    controls={"2580":[8.5,13.2,15.8,18.0,20.0,22.4],"00":[12.2,16.5,19.3,21.7,23.7,26.0]}
+    areas={"2580":"2580"}
+    national=[x for x in read("/municipality?title=Riket") if x.get("title","").strip().casefold()=="riket"]
+    if len(national)==1: areas["00"]=national[0]["id"]
+    rows=[]
+    for r,code in areas.items():
+        seen=set(); local={}
+        for item in read("/data/municipality/"+str(code)+"/kpi/"+kpi):
+            if item.get("kpi")!=kpi or str(item.get("municipality"))!=str(code): raise ValueError("Unexpected KPI identity")
+            y=int(item["period"])
+            if y<2020: continue
+            if y in seen: raise ValueError("Duplicate KPI year")
+            seen.add(y)
+            totals=[v.get("value") for v in item["values"] if v.get("gender")=="T"]
+            if len(totals)!=1: raise ValueError("Expected one total")
+            if totals[0] is None: continue
+            v=float(totals[0])
+            if not math.isfinite(v) or not 0<=v<=100: raise ValueError("Invalid vehicle share")
+            local[y]=v
+        for y,expected in zip(range(2020,2026),controls[r]):
+            if y not in local or abs(local[y]-expected)>0.051: raise ValueError(f"5.5 control mismatch {r} {y}: {local.get(y)} vs {expected}")
+        print("5.5 verified controls",r,local,flush=True)
+        for y,v in sorted(local.items()):
+            rows.append({"region":r,"year":y,"value":v,"source":f"Kolada {kpi} (Miljöfordon Sverige), API v3","ckm":None})
+    # No unweighted county average and no mixed vehicle types.
+    years=sorted({r["year"] for r in rows})
+    present={(r["region"],r["year"]) for r in rows}
+    return rows,{r:[y for y in years if (r,y) not in present] for r in REGIONS if any((r,y) not in present for y in years)}
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -727,6 +781,14 @@ def main():
     except Exception as exc:
         output["status"]["5.3"]={"ok":False,"error":str(exc),"retained":"5.3" in output["series"]}
         print(f"::warning::5.3: {exc}",flush=True)
+    try:
+        rows,missing=fossil_independent_cars()
+        output["series"]["5.5"]=rows
+        output["status"]["5.5"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"5.5: {len(rows)} annual observations",flush=True)
+    except Exception as exc:
+        output["status"]["5.5"]={"ok":False,"error":str(exc),"retained":"5.5" in output["series"]}
+        print(f"::warning::5.5: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
