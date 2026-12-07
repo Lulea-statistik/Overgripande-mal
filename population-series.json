@@ -7771,52 +7771,99 @@
         "method": "manual_snapshot",
         "ckm": null
       }
+    ],
+    "6.1": [
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 1.52,
+        "source": "Luleå kommun och Polisen, generellt problemindex",
+        "source_url": "https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html",
+        "method": "manual_snapshot",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 1.43,
+        "source": "Luleå kommun och Polisen, generellt problemindex",
+        "source_url": "https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html",
+        "method": "manual_snapshot",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 1.4,
+        "source": "Luleå kommun och Polisen, generellt problemindex",
+        "source_url": "https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html",
+        "method": "manual_snapshot",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 1.38,
+        "source": "Luleå kommun och Polisen, generellt problemindex",
+        "source_url": "https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html",
+        "method": "manual_snapshot",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 1.05,
+        "source": "Luleå kommun och Polisen, generellt problemindex",
+        "source_url": "https://www.lulea.se/download/18.30d19a8a19c4bf113482c79/1771256204592/Trygghetsunders%25C3%25B6kning%2520-%2520Lule%25C3%25A5%2520Kommun%2520-%25202025%2520v2.pdf",
+        "method": "manual_snapshot",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {
         "25": [
           2010,
@@ -7831,7 +7878,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {
         "2580": [
           2010,
@@ -7855,7 +7902,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -7953,7 +8000,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {
         "2580": [
           2010,
@@ -8019,7 +8066,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {
         "25": [
           2020,
@@ -8033,7 +8080,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -8080,7 +8127,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T09:38:19.205361+00:00",
+      "updated": "2026-12-07T09:49:27.536885+00:00",
       "missing": {
         "2580": [
           2011,
@@ -8118,7 +8165,28 @@
           2025
         ]
       }
+    },
+    "6.1": {
+      "ok": true,
+      "updated": "2026-12-07",
+      "mode": "manual_snapshot",
+      "missing": {
+        "25": [
+          2012,
+          2016,
+          2019,
+          2023,
+          2025
+        ],
+        "00": [
+          2012,
+          2016,
+          2019,
+          2023,
+          2025
+        ]
+      }
     }
   },
-  "updated": "2026-12-07T09:38:19.205361+00:00"
+  "updated": "2026-12-07T09:49:27.536885+00:00"
 }
