@@ -910,6 +910,61 @@ def violent_crime():
         if gaps: missing[region]=gaps
     return rows,missing
 
+def citizen_recommendation():
+    tid="TAB5878"
+    TABLES[tid]=tid
+    meta=metadata_v2(tid)
+    selections={}
+    for v in meta["variables"]:
+        k=v["code"]; vals=v["values"]; labels=v["valueTexts"]
+        if k=="Region": chosen=list(REGIONS)
+        elif k=="Tid": chosen=[x for x in vals if x.isdigit() and 2021<=int(x)<=datetime.date.today().year]
+        elif k=="MedBakgrund": 
+            chosen=["000"]
+            if "000" not in vals or labels[vals.index("000")].strip().casefold()!="samtliga": raise ValueError("Unexpected background definition")
+        elif k=="ContentsCode":
+            chosen=["000005EG"]
+            for code,expected in [("000005EG","andel höga betyg (mycket och ganska bra)"),("000005EH","andel höga betyg (mycket och ganska bra) - osäkerhetstal")]:
+                if code not in vals or labels[vals.index(code)].strip().casefold()!=expected: raise ValueError("Unexpected recommendation content definition")
+        else:
+            chosen=["1240"]
+            if "1240" not in vals or "rekommendera andra som inte bor här i kommunen att flytta hit" not in labels[vals.index("1240")].casefold(): raise ValueError("Unexpected recommendation question "+k)
+        if not chosen or not set(chosen)<=set(vals): raise ValueError("Missing recommendation selection "+k)
+        selections[k]=chosen
+        print(tid,k,chosen,flush=True)
+    if len(selections)!=5 or not {"Region","Tid","MedBakgrund","ContentsCode"}<=set(selections): raise ValueError("Unexpected recommendation dimensions")
+    def fetch_cells(code):
+        sel={**selections,"ContentsCode":[code]}
+        query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in sel.items()]
+        axes=[k for k in sel if k!="ContentsCode"]
+        out={}
+        for row in data_v2(tid,query)["data"]:
+            keys=dict(zip(axes,row["key"]))
+            raw=row["values"][0]
+            if raw=="..": continue
+            v=float(raw)
+            if not math.isfinite(v) or not 0<=v<=100: raise ValueError("Invalid recommendation percentage")
+            key=(keys["Region"],int(keys["Tid"]))
+            if key in out: raise ValueError("Duplicate recommendation cell")
+            out[key]=v
+        return out
+    estimates=fetch_cells("000005EG")
+    try:
+        errors=fetch_cells("000005EH")
+    except Exception as exc:
+        print("::warning::Recommendation uncertainty unavailable: "+str(exc),flush=True)
+        errors={}
+    controls={"2580":[68,70.5,77.1,69.4,74.2],"25":[63.6,65.9,66.9,62.7,60.5],"00":[62.3,62.6,62.3,63.2,63.9]}
+    for r,vals in controls.items():
+        for y,v in enumerate(vals,2021):
+            if (r,y) not in estimates: raise ValueError("Missing verified recommendation baseline")
+            if abs(estimates[r,y]-v)>0.051: print("Recommendation control difference",r,y,estimates[r,y]-v,flush=True)
+    rows=[{"region":r,"year":y,"value":v,"source":"SCB TAB5878 (PxWeb API v2)","ckm":None,"uncertainty":errors.get((r,y))} for (r,y),v in sorted(estimates.items())]
+    missing={r:[int(y) for y in selections["Tid"] if (r,int(y)) not in estimates] for r in REGIONS}
+    missing={r:ys for r,ys in missing.items() if ys}
+    print("Recommendation counts",len(rows),"matched uncertainty",sum(x["uncertainty"] is not None for x in rows),flush=True)
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1082,6 +1137,14 @@ def main():
     except Exception as exc:
         output["status"]["6.3"]={"ok":False,"error":str(exc),"retained":"6.3" in output["series"]}
         print(f"::warning::6.3: {exc}",flush=True)
+    try:
+        rows,missing=citizen_recommendation()
+        output["series"]["6.4"]=rows
+        output["status"]["6.4"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"6.4: {len(rows)} observations; missing {missing}",flush=True)
+    except Exception as exc:
+        output["status"]["6.4"]={"ok":False,"error":str(exc),"retained":"6.4" in output["series"]}
+        print(f"::warning::6.4: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
