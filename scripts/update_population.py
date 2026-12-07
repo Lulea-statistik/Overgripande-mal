@@ -965,6 +965,71 @@ def citizen_recommendation():
     print("Recommendation counts",len(rows),"matched uncertainty",sum(x["uncertainty"] is not None for x in rows),flush=True)
     return rows,missing
 
+def plan_readiness():
+    root="https://api.kolada.se/v3"
+    kpi="N07923"
+    def read(path):
+        url=root+path
+        rows=[]
+        for _ in range(100):
+            d=request(url)
+            rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    meta=read("/kpi/"+kpi)
+    if len(meta)!=1 or meta[0].get("id")!=kpi: raise ValueError("Wrong plan readiness metadata")
+    title=meta[0]["title"].casefold()
+    desc=meta[0]["description"].casefold()
+    if not all(t in title for t in ("planberedskap","detaljplaner","31/12","1000 inv")) or not all(t in desc for t in ("skr","laga kraft","31 december")): raise ValueError("Plan readiness definition changed")
+    areas=read("/municipality")
+    municipalities={str(a["id"]) for a in areas if a.get("type")=="K"}
+    county=set(COUNTY_MUNICIPALITIES)
+    if len(municipalities)!=290 or not county<=municipalities or len(county)!=14: raise ValueError("Unexpected municipality roster")
+    def extract(items,year=None):
+        vals={}
+        seen=set()
+        for item in items:
+            if item.get("kpi")!=kpi: raise ValueError("Wrong plan readiness KPI")
+            a=str(item["municipality"]); y=int(item["period"])
+            if year is not None and y!=year: raise ValueError("Wrong plan readiness year")
+            if a not in municipalities: continue
+            key=(a,y)
+            if key in seen: raise ValueError("Duplicate plan readiness observation")
+            seen.add(key)
+            totals=[v for v in item["values"] if v.get("gender")=="T"]
+            if len(totals)!=1: continue
+            v=totals[0]
+            if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+            val=float(v["value"])
+            if not math.isfinite(val) or val<0: raise ValueError("Invalid plan readiness value")
+            vals[key]=val
+        return vals
+    # Discover future survey years without inventing annual observations.
+    local=extract(read("/data/municipality/2580/kpi/"+kpi))
+    years=sorted(set(range(2015,2026,2))|{y for a,y in local if 2015<=y<=datetime.date.today().year})
+    controls={2017:51.6328902,2019:58.89507714,2021:38.0,2023:3.27654,2025:26.524208}
+    rows=[]
+    for y in years:
+        values=extract(read("/data/kpi/"+kpi+"/year/"+str(y)),y)
+        lv=values.get(("2580",y))
+        if lv!=local.get(("2580",y)): raise ValueError("Local and cross-sectional plan readiness values differ")
+        if y in controls and lv is None: raise ValueError("Missing verified Lulea baseline")
+        if y in controls and abs(lv-controls[y])>0.00001: print("Plan readiness revised local control",y,lv,controls[y],flush=True)
+        if lv is not None:
+            rows.append({"region":"2580","year":y,"value":lv,"source":"Kolada N07923 (SKR)","ckm":None,"quality_flag":"questioned_2023" if y==2023 else None})
+        for r,roster in (("25",county),("00",municipalities)):
+            vals=[v for (a,t),v in values.items() if a in roster]
+            if not vals:
+                if y<=2025: raise ValueError("Missing verified plan readiness comparison")
+                continue
+            rows.append({"region":r,"year":y,"value":sum(vals)/len(vals),"source":"Kolada N07923 (SKR)","ckm":None,"method":"unweighted_municipality_mean","reporting_count":len(vals),"municipality_count":len(roster),"quality_flag":"includes_questioned_2023" if y==2023 and lv is not None else None})
+            print("Plan readiness",r,y,len(vals),len(roster),sum(vals)/len(vals),flush=True)
+    missing={r:[y for y in years if not any(x["region"]==r and x["year"]==y for x in rows)] for r in REGIONS}
+    return rows,{r:ys for r,ys in missing.items() if ys}
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1145,6 +1210,14 @@ def main():
     except Exception as exc:
         output["status"]["6.4"]={"ok":False,"error":str(exc),"retained":"6.4" in output["series"]}
         print(f"::warning::6.4: {exc}",flush=True)
+    try:
+        rows,missing=plan_readiness()
+        output["series"]["6.8"]=rows
+        output["status"]["6.8"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"6.8: {len(rows)} observations; missing {missing}",flush=True)
+    except Exception as exc:
+        output["status"]["6.8"]={"ok":False,"error":str(exc),"retained":"6.8" in output["series"]}
+        print(f"::warning::6.8: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
