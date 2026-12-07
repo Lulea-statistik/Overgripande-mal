@@ -658,6 +658,62 @@ def fossil_independent_cars():
     present={(r["region"],r["year"]) for r in rows}
     return rows,{r:[y for y in years if (r,y) not in present] for r in REGIONS if any((r,y) not in present for y in years)}
 
+def solar_capacity(population):
+    url="https://pxexternal.energimyndigheten.se/api/v1/sv/Energimyndighetens_statistikdatabas/Officiell_energistatistik/Natanslutna_solcellsanlaggningar/EN0123_1.px"
+    meta=request(url)
+    variables=meta["variables"]
+    print("EN0123_1 metadata",[(v["code"],v["text"],[(x,t) for x,t in zip(v["values"],v["valueTexts"]) if len(v["values"])<40 or x in REGIONS]) for v in variables],flush=True)
+    def axis(predicate):
+        found=[v for v in variables if predicate(v["text"].casefold())]
+        if len(found)!=1: raise ValueError("Ambiguous solar axis")
+        return found[0]
+    time=axis(lambda t:t in ("år","tid"))
+    region=axis(lambda t:t in ("region","område"))
+    effect=axis(lambda t:"effektklass" in t)
+    category=axis(lambda t:t in ("kategori","tabellinnehåll"))
+    def select(v,predicate):
+        found=[x for x,t in zip(v["values"],v["valueTexts"]) if predicate(t.casefold().strip())]
+        if len(found)!=1: raise ValueError(f"Ambiguous solar selection {v['code']}: {found}")
+        return found[0]
+    total=select(effect,lambda t:t in ("totalt","total","samtliga","alla") or t.startswith("totalt "))
+    mw=select(category,lambda t:"effekt" in t and "mw" in t)
+    count=select(category,lambda t:"antal" in t)
+    years=[y for y in time["values"] if y.isdigit() and 2016<=int(y)<datetime.date.today().year]
+    if not years or not set(REGIONS)<=set(region["values"]): raise ValueError("Missing solar years or regions")
+    pops={(r["region"],r["year"]):r["value"] for r in population}
+    rows=[]; missing={}
+    for measure,cat in (("mw",mw),("count",count)):
+        selections={time["code"]:years,region["code"]:list(REGIONS),effect["code"]:[total],category["code"]:[cat]}
+        query=[{"code":v["code"],"selection":{"filter":"item","values":selections[v["code"]]}} for v in variables]
+        result=request(url,{"query":query,"response":{"format":"json-stat2"}})
+        dims=result["id"]
+        if set(dims)!=set(selections): raise ValueError("Unexpected solar response dimensions")
+        axes=[category_codes(result["dimension"][k]) for k in dims]
+        if any(set(a)!=set(selections[k]) or len(a)!=len(selections[k]) for k,a in zip(dims,axes)): raise ValueError("Unexpected solar response codes")
+        values=result["value"]; n=math.prod(map(len,axes))
+        if isinstance(values,list) and len(values)!=n: raise ValueError("Incomplete solar array")
+        for idx,key in enumerate(itertools.product(*axes)):
+            cell=dict(zip(dims,key)); r=cell[region["code"]]; y=int(cell[time["code"]])
+            raw=values[idx] if isinstance(values,list) else values.get(str(idx))
+            if raw is None:
+                missing.setdefault(measure,{}).setdefault(r,[]).append(y)
+                if measure=="mw": missing.setdefault("per_capita",{}).setdefault(r,[]).append(y)
+                continue
+            val=float(raw)
+            if not math.isfinite(val) or val<0 or (measure=="count" and not val.is_integer()): raise ValueError("Invalid solar value")
+            rows.append({"region":r,"year":y,"measure":measure,"value":val,"source":"Energimyndigheten EN0123_1","ckm":None})
+            if measure=="mw":
+                p=pops.get((r,y))
+                if p and p>0:
+                    rows.append({"region":r,"year":y,"measure":"per_capita","value":val*1000000/p,"population":p,"capacity_mw":val,"source":"Energimyndigheten EN0123_1 / SCB folkmängd","ckm":y>=2025})
+                else: missing.setdefault("per_capita",{}).setdefault(r,[]).append(y)
+    control=next((r["value"] for r in rows if r["region"]=="2580" and r["year"]==2024 and r["measure"]=="mw"),None)
+    print("EN0123_1 Luleå 2024 control",control,"report 9.8 MW",flush=True)
+    print("EN0123_1 missing",missing,flush=True)
+    print("EN0123_1 MW observations",[(r["region"],r["year"],r["value"]) for r in rows if r["measure"]=="mw"],flush=True)
+    if control is None or abs(control-9.8)>0.051: raise ValueError("Official solar capacity differs from report; verify source comparability before publishing")
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -789,6 +845,15 @@ def main():
     except Exception as exc:
         output["status"]["5.5"]={"ok":False,"error":str(exc),"retained":"5.5" in output["series"]}
         print(f"::warning::5.5: {exc}",flush=True)
+    try:
+        if not output["status"].get("8.4",{}).get("ok"): raise ValueError("Current population retrieval failed")
+        rows,missing=solar_capacity(output["series"]["8.4"])
+        output["series"]["5.6"]=rows
+        output["status"]["5.6"]={"ok":True,"updated":output["updated"],"missing":missing.get("mw",{}),"missing_by_measure":missing}
+        print(f"5.6: {len(rows)} observations across three measures",flush=True)
+    except Exception as exc:
+        output["status"]["5.6"]={"ok":False,"error":str(exc),"retained":"5.6" in output["series"]}
+        print(f"::warning::5.6: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
