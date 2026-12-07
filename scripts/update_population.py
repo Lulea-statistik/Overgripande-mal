@@ -939,6 +939,10 @@ def main():
     except Exception as exc:
         output["status"]["5.7"]={"ok":False,"error":str(exc),"retained":"5.7" in output["series"]}
         print(f"::warning::5.7: {exc}",flush=True)
+    # Municipal official indicator table, published 2026-07-08. Nobil historical register coverage is not stable.
+    output["series"]["5.8"]=[{"region":"2580","year":y,"value":v,"source":"Energimyndigheten via Luleå kommuns målwebb","source_url":"https://mal2040.lulea.se/klimat/laddplatser-for-elbilar/table/","method":"manual_snapshot","ckm":None} for y,v in [(2023,87),(2024,95),(2025,388)]]
+    output["status"]["5.8"]={"ok":True,"updated":"2026-12-07","mode":"manual_snapshot","missing":{"25":[2023,2024,2025],"00":[2023,2024,2025]}}
+    print("5.8: 3 verified municipal snapshot observations; no automatic source refresh",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
