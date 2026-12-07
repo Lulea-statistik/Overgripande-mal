@@ -791,6 +791,71 @@ def transport_emissions():
         if gaps: missing[region]=gaps
     return rows,missing
 
+def fear_going_out():
+    root="https://api.kolada.se/v3"
+    areas={"2580":"2580","25":"0025","00":"0000"}
+    genders={"T":"totalt","M":"män","K":"kvinnor"}
+    def read(path):
+        url=root+path
+        rows=[]
+        for _ in range(100):
+            d=request(url)
+            rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination URL")
+        raise ValueError("Too many Kolada pages")
+    for k in ("U01420","U01532"):
+        meta=read("/kpi/"+k)
+        if len(meta)!=1 or meta[0].get("id")!=k: raise ValueError("Unexpected fear KPI metadata")
+        title=meta[0]["title"].casefold()
+        desc=meta[0]["description"].casefold()
+        if not all(t in title for t in ("16-84","gå ut ensam")) or "folkhälsomyndigheten" not in desc: raise ValueError("Fear KPI definition changed")
+        if k=="U01420" and ("ofta eller ibland" not in desc or "t-3 till t" not in desc): raise ValueError("Fear period definition changed")
+        if k=="U01532" and "osäkerhetstal" not in title: raise ValueError("Wrong uncertainty KPI")
+        print("Fear metadata",k,meta[0]["title"],flush=True)
+    def series(k):
+        values={}
+        for region,area in areas.items():
+            seen=set()
+            for item in read("/data/municipality/"+area+"/kpi/"+k):
+                if item.get("kpi")!=k or str(item.get("municipality"))!=area: raise ValueError("Unexpected fear identity")
+                y=int(item["period"])
+                if y<2010 or y>=datetime.date.today().year: continue
+                for v in item["values"]:
+                    g=v.get("gender")
+                    if g not in genders: continue
+                    key=(region,y,g)
+                    if key in seen: raise ValueError("Duplicate fear observation")
+                    seen.add(key)
+                    if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+                    val=float(v["value"])
+                    if not math.isfinite(val) or not 0<=val<=100: raise ValueError("Invalid fear value")
+                    values[key]=val
+        return values
+    estimates=series("U01420")
+    try:
+        errors=series("U01532")
+    except Exception as exc:
+        print("::warning::Fear uncertainty unavailable: "+str(exc),flush=True)
+        errors={}
+    baseline={"2580":[2014,2016,2018,2020,2021,2022,2024],"25":[2010,2011,2012,2013,2014,2015,2016,2018,2020,2021,2022,2024],"00":[2016,2018,2020,2021,2022,2024]}
+    for r,ys in baseline.items():
+        if any((r,y,g) not in estimates for y in ys for g in genders): raise ValueError("Missing verified fear baseline "+r)
+    controls={("2580",2024,"T"):22,("2580",2024,"M"):7,("2580",2024,"K"):38,("00",2024,"T"):28}
+    print("Fear report controls",{str(k):round(estimates[k]-v,3) for k,v in controls.items()},flush=True)
+    rows=[]
+    for (r,y,g),v in sorted(estimates.items()):
+        row={"region":r,"year":y,"sex":genders[g],"value":v,"source":"Kolada U01420 (Folkhälsomyndigheten)","ckm":None,"uncertainty":errors.get((r,y,g))}
+        if r!="00": row.update({"period_start":y-3,"period":f"{y-3}–{y}"})
+        else: row["period"]=f"{y} (referensår)"
+        rows.append(row)
+    years=range(2010,max(y for r,y,g in estimates)+1)
+    missing={r:[y for y in years if (r,y,"T") not in estimates] for r in areas}
+    print("Fear counts",len(rows),"matched uncertainty",sum(x["uncertainty"] is not None for x in rows),flush=True)
+    return rows,missing
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -947,6 +1012,14 @@ def main():
     output["series"]["6.1"]=[{"region":"2580","year":y,"value":v,"source":"Luleå kommun och Polisen, generellt problemindex","source_url":"https://www.lulea.se/kommun--politik/fakta-och-statistik/enkater-och-undersokningar/trygghetsmatningar.html" if y<2025 else "https://www.lulea.se/download/18.30d19a8a19c4bf113482c79/1771256204592/Trygghetsunders%25C3%25B6kning%2520-%2520Lule%25C3%25A5%2520Kommun%2520-%25202025%2520v2.pdf","method":"manual_snapshot","ckm":None} for y,v in [(2012,1.52),(2016,1.43),(2019,1.40),(2023,1.38),(2025,1.05)]]
     output["status"]["6.1"]={"ok":True,"updated":"2026-12-07","mode":"manual_snapshot","missing":{"25":[2012,2016,2019,2023,2025],"00":[2012,2016,2019,2023,2025]}}
     print("6.1: 5 published municipal problem index observations; manual snapshot",flush=True)
+    try:
+        rows,missing=fear_going_out()
+        output["series"]["6.2"]=rows
+        output["status"]["6.2"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"6.2: {len(rows)} observations; missing {missing}",flush=True)
+    except Exception as exc:
+        output["status"]["6.2"]={"ok":False,"error":str(exc),"retained":"6.2" in output["series"]}
+        print(f"::warning::6.2: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
