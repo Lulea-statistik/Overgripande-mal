@@ -9254,52 +9254,201 @@
         "municipality_count": 290,
         "quality_flag": null
       }
+    ],
+    "6.9": [
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 73.67992977,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 73.59569329,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 74.23702298,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 73.60921803,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 73.54319992,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 73.97821877,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 73.22285814,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 68.32118938,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 68.33774456,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 68.48211821,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 68.85361694,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 69.4204765,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 69.67260288,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 69.80488158,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 78.32858764,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 78.34654017,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 78.87650876,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 78.32263172,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 78.31444713,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 78.73803743,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 78.08601393,
+        "source": "Kolada N07530 (Tillväxtverket/Pipos)",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "25": [
           2010,
@@ -9314,7 +9463,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9338,7 +9487,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -9436,7 +9585,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9502,7 +9651,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "25": [
           2020,
@@ -9516,7 +9665,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -9563,7 +9712,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2011,
@@ -9625,7 +9774,7 @@
     },
     "6.2": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2010,
@@ -9657,7 +9806,7 @@
     },
     "6.3": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2013
@@ -9666,18 +9815,36 @@
     },
     "6.4": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {}
     },
     "6.8": {
       "ok": true,
-      "updated": "2026-12-07T12:16:46.445524+00:00",
+      "updated": "2026-12-07T12:43:58.104856+00:00",
       "missing": {
         "2580": [
           2015
         ]
       }
+    },
+    "6.9": {
+      "ok": true,
+      "updated": "2026-12-07T12:43:58.104856+00:00",
+      "missing": {
+        "2580": [
+          2020,
+          2021
+        ],
+        "25": [
+          2020,
+          2021
+        ],
+        "00": [
+          2020,
+          2021
+        ]
+      }
     }
   },
-  "updated": "2026-12-07T12:16:46.445524+00:00"
+  "updated": "2026-12-07T12:43:58.104856+00:00"
 }
