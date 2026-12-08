@@ -25,6 +25,7 @@ def query(path,selector):
         if set(codes(s["code"]))!=set(s["selection"]["values"]): raise ValueError("Unexpected categories")
     keys=list(itertools.product(*(codes(k) for k in d["id"])))
     if len(keys)!=math.prod(d["size"]): raise ValueError("Unexpected cell count")
+    observations=[]
     for i,key in enumerate(keys):
         val=d["value"][i] if isinstance(d["value"],list) else d["value"].get(str(i))
         status=d.get("status",{})
@@ -32,7 +33,8 @@ def query(path,selector):
         if val is not None and (not isinstance(val,(int,float)) or not math.isfinite(val) or val<0): raise ValueError("Invalid value")
         labels={k:d["dimension"][k]["category"]["label"][c] for k,c in zip(d["id"],key)}
         print("OBS",path,json.dumps(labels,ensure_ascii=False),val,"STATUS",flag,flush=True)
-    return meta
+        observations.append((labels,val,flag))
+    return observations
 def select(v,pairs):
     label=v["text"].casefold()
     if "kommun" in label:
@@ -46,15 +48,47 @@ def select(v,pairs):
         return chosen
     if "år" in label or label=="tid": return [c for c,t in pairs if t.isdigit() and 2010<=int(t)<=2025]
     return [c for c,t in pairs]
+eco={}
 for table in ("JO0104C3.px","JO0104C06.px"):
-    query(ECO+"/"+table,select)
-# Discover the exact denominator tables without guessing identifiers.
-def walk(path,depth=0):
-    for item in read(path):
-        title=item.get("text","")
-        print("CATALOG",path,item.get("id"),title,item.get("type"),flush=True)
-        if item.get("type")=="l" and depth<2 and (depth>0 or any(w in title.casefold() for w in ("kommun","riket","län"))):
-            walk(path+"/"+item["id"],depth+1)
-walk("Arealer")
-print("Controls: municipal target 2025 rounds to 9 percent; national 2025 converted 15.0, combined 15.9; 2024 combined 16.6. Compare after denominator validation.",flush=True)
+    for labels,val,flag in query(ECO+"/"+table,select):
+        region=(labels.get("Kommun") or labels.get("Län")).split()[0]
+        measure=labels.get("Variabel","Areal, hektar")
+        eco[region,int(labels["År"]),labels["Ägoslag"],labels["Omställd/under omställning"],measure]=val
+AREA="Arealer/1 Riket län kommun"
+den={}
+for table,land in (("JO0104B1.px","Åkermark"),("JO0104B2.px","Åkermark"),("JO0104B6.px","Betesmark"),("JO0104B7.px","Betesmark")):
+    def area_select(v,pairs):
+        label=v["text"].casefold()
+        if "gröda" in label or "gröds" in label:
+            def norm(s):
+                return " ".join(s.casefold().replace(","," ").split())
+            target={"Åkermark":{"total åkermark","åkermark totalt","summa åkermark","åker totalt","totalt åkermark","totalt"},"Betesmark":{"total betesmark","betesmark totalt","summa betesmark","totalt betesmark","betesmark och slåtteräng totalt","total betesmark och slåtteräng","totalt"}}[land]
+            chosen=[c for c,t in pairs if norm(t) in target]
+            if len(chosen)!=1: raise ValueError("Ambiguous total category "+str(pairs))
+            return chosen
+        if "variabel" in label or "tabellinnehåll" in label:
+            chosen=[c for c,t in pairs if "hektar" in t.casefold() and "areal" in t.casefold()]
+            if len(chosen)!=1: raise ValueError("Ambiguous area unit "+str(pairs))
+            return chosen
+        return select(v,pairs)
+    for labels,val,flag in query(AREA+"/"+table,area_select):
+        region=(labels.get("Kommun") or labels.get("Län") or labels.get("Region")).split()[0]
+        key=(region,int(labels["År"]),land)
+        if key in den: raise ValueError("Duplicate denominator "+str(key))
+        den[key]=val
+for region in ("2580","25","00"):
+    for y in range(2010,2026):
+        a,b=[den.get((region,y,l)) for l in ("Åkermark","Betesmark")]
+        den[region,y,"Total jordbruksmark"]=a+b if a is not None and b is not None else None
+        for land in ("Total jordbruksmark","Åkermark","Betesmark"):
+            d=den.get((region,y,land))
+            for status in ("Totalt omställd/under omställning","Omställd mark","Mark under omställning"):
+                e=eco.get((region,y,land,status,"Areal, hektar"))
+                p=100*e/d if e is not None and d is not None and d>0 else None
+                published=eco.get((region,y,land,status,"Andel ekologisk areal, procent"))
+                diff=p-published if p is not None and published is not None else None
+                if p is not None and p>100: print("QUALITY WARNING share above 100",region,y,land,status,flush=True)
+                print("SHARE",json.dumps({"region":region,"year":y,"land":land,"status":status,"numerator":e,"denominator":d,"calculated":p,"published":published,"difference_pp":diff},ensure_ascii=False),flush=True)
+                if region=="2580" and y==2025 and land=="Total jordbruksmark":
+                    print("CONTROL 9 percent",status,p,"MATCH" if p is not None and 8.5<=p<9.5 else "NO MATCH",flush=True)
 print("Audit only. No production changes.",flush=True)
