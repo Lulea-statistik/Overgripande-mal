@@ -35,8 +35,15 @@ def query(path,selector):
     return meta
 def select(v,pairs):
     label=v["text"].casefold()
-    if "kommun" in label: return [c for c,t in pairs if "luleå" in t.casefold() and c.startswith("2580")]
-    if "län" in label: return [c for c,t in pairs if "riket" in t.casefold() or "norrbotten" in t.casefold()]
+    if "kommun" in label:
+        chosen=[c for c,t in pairs if t.strip().casefold()=="2580 luleå"]
+        if len(chosen)!=1: raise ValueError("Luleå label missing or ambiguous")
+        print("VERIFIED REGION",chosen[0],"2580 LULEÅ",flush=True)
+        return chosen
+    if "län" in label or "region" in label:
+        chosen=[c for c,t in pairs if "riket" in t.casefold() or "norrbotten" in t.casefold()]
+        if len(chosen)!=2: raise ValueError("Expected Norrbotten and riket: "+str(chosen))
+        return chosen
     if "år" in label or label=="tid": return [c for c,t in pairs if t.isdigit() and 2010<=int(t)<=2025]
     return [c for c,t in pairs]
 for table in ("JO0104C3.px","JO0104C06.px"):
