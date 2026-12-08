@@ -36038,52 +36038,621 @@
         "source": "SCB TAB4948 (PxWeb API v2)",
         "ckm": true
       }
+    ],
+    "7.7": [
+      {
+        "region": "2580",
+        "year": 1999,
+        "value": 672.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 1999,
+        "value": 735.7857142857143,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 1999,
+        "value": 640.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2000,
+        "value": 685.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2000,
+        "value": 753.2142857142857,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2000,
+        "value": 659.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2005,
+        "value": 698.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2005,
+        "value": 789.7857142857143,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2005,
+        "value": 681.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2008,
+        "value": 698.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2008,
+        "value": 805.5,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2008,
+        "value": 688.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2009,
+        "value": 680.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2009,
+        "value": 800.2142857142857,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2009,
+        "value": 672.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2010,
+        "value": 683.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2010,
+        "value": 803.9285714285714,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2010,
+        "value": 667.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2011,
+        "value": 693.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2011,
+        "value": 816.2142857142857,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2011,
+        "value": 667.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2012,
+        "value": 683.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2012,
+        "value": 802.2857142857143,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2012,
+        "value": 658.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2013,
+        "value": 676.5010874,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2013,
+        "value": 808.5340823428571,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2013,
+        "value": 651.6656039,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2014,
+        "value": 681.7466968,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2014,
+        "value": 812.6902827428571,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2014,
+        "value": 655.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2015,
+        "value": 688.8966784,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2015,
+        "value": 820.6442501142857,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2015,
+        "value": 663.0,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2016,
+        "value": 697.178096,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2016,
+        "value": 825.75095045,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2016,
+        "value": 673.4676589,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "value": 692.2397876,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2017,
+        "value": 823.2576981571428,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "value": 673.3021186,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "value": 675.6226711,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2018,
+        "value": 816.7018085285714,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "value": 669.8176384,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "value": 659.3447107,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "value": 792.8347040071428,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "value": 650.634623,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "value": 609.1437751,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "value": 726.2498185,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "value": 605.327177,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "value": 621.459702,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "value": 735.8682183357142,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "value": 610.8698607,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "value": 630.3184646,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "value": 742.5431998928572,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "value": 616.7682458,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "value": 623.4826851,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "value": 746.8936316071429,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "value": 616.2065156,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "value": 641.2490271,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "value": 756.5603804857143,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "unweighted_municipality_mean",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "value": 624.7835084,
+        "source": "Kolada U07917 (Trafikanalys)",
+        "method": "published",
+        "model": "old",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "value": 681.7631455,
+        "source": "Kolada N07934 (Länsstyrelserna)",
+        "method": "published",
+        "model": "new",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "value": 811.0685942714285,
+        "source": "Kolada N07934 (Länsstyrelserna)",
+        "method": "unweighted_municipality_mean",
+        "model": "new",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "value": 663.7785529,
+        "source": "Kolada N07934 (Länsstyrelserna)",
+        "method": "published",
+        "model": "new",
+        "ckm": null
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "25": [
           2010,
@@ -36098,7 +36667,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2010,
@@ -36122,7 +36691,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -36220,7 +36789,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2010,
@@ -36286,7 +36855,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "25": [
           2020,
@@ -36300,7 +36869,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -36347,7 +36916,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2011,
@@ -36409,7 +36978,7 @@
     },
     "6.2": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2010,
@@ -36441,7 +37010,7 @@
     },
     "6.3": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2013
@@ -36450,12 +37019,12 @@
     },
     "6.4": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "6.8": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2015
@@ -36464,7 +37033,7 @@
     },
     "6.9": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {
         "2580": [
           2020,
@@ -36482,14 +37051,19 @@
     },
     "7.3": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     },
     "7.6": {
       "ok": true,
-      "updated": "2026-12-07T15:08:00.411273+00:00",
+      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "missing": {}
+    },
+    "7.7": {
+      "ok": true,
+      "updated": "2026-12-08T07:27:27.957303+00:00",
       "missing": {}
     }
   },
-  "updated": "2026-12-07T15:08:00.411273+00:00"
+  "updated": "2026-12-08T07:27:27.957303+00:00"
 }
