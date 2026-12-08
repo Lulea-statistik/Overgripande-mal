@@ -36,11 +36,18 @@ def discover(url,depth=0):
     print("PX DIRECTORY",url,json.dumps(entries,ensure_ascii=False),flush=True)
     found={}
     for e in entries:
-        child=url.rstrip("/")+"/"+urllib.parse.quote(e["id"],safe="")
-        if e["type"]=="t" and "nystartade_foretag_kvartal" in e["id"]:
-            found[e["id"]]=child
-        elif e["type"]=="l" and (depth==0 or "nystart" in (e["id"]+" "+e.get("text","")).casefold()):
+        ident=e.get("id") or e.get("dbid")
+        if not isinstance(ident,str) or not ident: raise ValueError("Unknown directory entry: "+repr(e))
+        child=url.rstrip("/")+"/"+urllib.parse.quote(ident,safe="")
+        if "dbid" in e:
+            if depth!=0: raise ValueError("Unexpected nested database")
             found.update(discover(child+"/",depth+1))
+        elif e.get("type")=="t" and "nystartade_foretag_kvartal" in ident:
+            found[ident]=child
+        elif e.get("type")=="l" and ("nystart" in (ident+" "+e.get("text","")).casefold() or depth==0):
+            found.update(discover(child+"/",depth+1))
+        elif e.get("type") not in ("t","l"):
+            raise ValueError("Unknown directory entry type: "+repr(e))
     return found
 tables=discover(ROOT)
 print("PX TABLES",tables,flush=True)
