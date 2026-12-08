@@ -72,19 +72,30 @@ def population(tid,kind,years):
         sels=dict(selections)
         sels["Tid"]=[t for t in sels["Tid"] if int(t[:4])==y]
         if len(sels["Tid"])!=1: raise ValueError("Missing or duplicate year "+str(y))
-        params={"lang":"sv","outputFormat":"json-stat2"}
-        params.update({f"valueCodes[{k}]":",".join(v) for k,v in sels.items()})
-        d=request(url+"/data?"+urllib.parse.urlencode(params))
-        dims=d["id"]
-        axes=[category_codes(d["dimension"][k]) for k in dims]
-        if set(dims)!=set(sels) or any(set(a)!=set(sels[k]) for k,a in zip(dims,axes)): raise ValueError("Unexpected SCB data codes")
-        vals=d["value"]; parts=defaultdict(list)
-        for i,coords in enumerate(itertools.product(*axes)):
-            v=vals.get(str(i)) if isinstance(vals,dict) else vals[i]
-            key=dict(zip(dims,coords))
-            parts[key["Region"]].append(v)
+        parts=defaultdict(list)
+        for offset in range(0,len(regions),30):
+            batch=regions[offset:offset+30]
+            chunk={**sels,"Region":batch}
+            params={"lang":"sv","outputFormat":"json-stat2"}
+            params.update({f"valueCodes[{k}]":",".join(v) for k,v in chunk.items()})
+            query=urllib.parse.urlencode(params)
+            print("SCB BATCH",tid,y,offset,len(batch),"query_length",len(query),flush=True)
+            d=request(url+"/data?"+query)
+            dims=d["id"]
+            axes=[category_codes(d["dimension"][k]) for k in dims]
+            if set(dims)!=set(chunk) or any(set(a)!=set(chunk[k]) or len(a)!=len(chunk[k]) for k,a in zip(dims,axes)): raise ValueError("Unexpected SCB data codes")
+            if d["size"]!=[len(a) for a in axes]: raise ValueError("Unexpected SCB dimension sizes")
+            vals=d["value"]
+            if isinstance(vals,list) and len(vals)!=math.prod(d["size"]): raise ValueError("Unexpected SCB value count")
+            for i,coords in enumerate(itertools.product(*axes)):
+                v=vals.get(str(i)) if isinstance(vals,dict) else vals[i]
+                key=dict(zip(dims,coords))
+                parts[key["Region"]].append(v)
+        if set(parts)!=set(regions): raise ValueError("Incomplete geographical batches")
+        expected=math.prod(len(v) for k,v in sels.items() if k!="Region")
         for r,vs in parts.items():
-            if all(isinstance(v,(int,float)) and v>=0 and int(v)==v for v in vs): out[r,y]=sum(vs)
+            if len(vs)!=expected: raise ValueError("Incomplete population cells")
+            if all(isinstance(v,(int,float)) and not isinstance(v,bool) and v>=0 and int(v)==v for v in vs): out[r,y]=sum(vs)
         print("SCB YEAR",tid,y,len(parts),sum((r,y) in out for r in regions),flush=True)
     return out
 pop=population("TAB628","total",range(2009,2026))
