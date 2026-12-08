@@ -48,8 +48,14 @@ for k in IDS:
             if key[0]!=region: raise ValueError("Unexpected region")
             if key in a and abs(a[key]-value)>1e-8: raise ValueError("Conflicting endpoint values "+str(key))
             a[key]=value
+    # Retain official municipality IDs and the direct national aggregate only.
+    excluded={r for r,y in a if r not in municipalities and r!="0000"}
+    print("EXCLUDED GROUPS",k,len(excluded),sorted(excluded),flush=True)
+    a={key:v for key,v in a.items() if key[0] in municipalities or key[0]=="0000"}
     for key,v in a.items():
-        if v<0 or (k not in COUNTS and v>100) or (k in COUNTS and v!=int(v)):
+        # A national published count may itself be an aggregate mean.
+        # Only municipality-level respondent counts can serve as integer weights.
+        if v<0 or (k not in COUNTS and v>100) or (k in COUNTS and key[0] in municipalities and v!=int(v)):
             raise ValueError("Invalid scale "+str((k,key,v)))
     all_rows[k]=a
     for (r,y),v in sorted(a.items()):
