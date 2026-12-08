@@ -1239,6 +1239,78 @@ def driving_distance():
     print("DRIVING SUMMARY",matches,"of",checked,"controls match",len(rows),"observations",flush=True)
     return rows,missing
 
+def cycleways(population):
+    root="https://api.kolada.se/v3"
+    def read(path):
+        url=root+path; rows=[]
+        for _ in range(100):
+            d=request(url); rows.extend(d["values"])
+            nxt=d.get("next_page")
+            if not nxt: return rows
+            url=urllib.parse.urljoin(url,nxt)
+            if not url.startswith(root+"/"): raise ValueError("Unexpected pagination")
+        raise ValueError("Too many pages")
+    areas={str(a["id"]) for a in read("/municipality") if a.get("type")=="K"}
+    county={a for a in areas if a.startswith("25")}
+    if len(areas)!=290 or len(county)!=14: raise ValueError("Unexpected municipality roster")
+    pop={r["year"]:r for r in population if r["region"]=="25"}
+    specs=[("N07806","total","ratio","total",2017),("N07803","municipal","ratio","kommunal",2017),("N07817","state","ratio","statlig",2020),("N07818","private","ratio","enskild",2020),("N07822","total","km","total",2020),("N07812","municipal","km","kommunal",2017),("N07819","state","km","statlig",2020),("N07820","private","km","enskild",2020)]
+    rows=[]; missing=[]; lengths={}
+    for k,owner,measure,label,start in specs:
+        meta=read("/kpi/"+k)
+        if len(meta)!=1 or meta[0].get("id")!=k: raise ValueError("KPI identity")
+        title=meta[0]["title"].casefold()
+        if not title.startswith("cykelväg i kommunen, "+label+", ") or not title.endswith("meter/inv" if measure=="ratio" else "meter"): raise ValueError("KPI definition changed "+k)
+        def extract(items):
+            vals={}
+            for item in items:
+                if item["kpi"]!=k: raise ValueError("Wrong KPI")
+                a=str(item["municipality"]); y=int(item["period"])
+                totals=[v for v in item["values"] if v.get("gender")=="T"]
+                if len(totals)>1: raise ValueError("Duplicate total")
+                if not totals: continue
+                v=totals[0]
+                if v.get("isdeleted") or v.get("value") is None or v.get("status") in ("Privacy","Missing"): continue
+                n=float(v["value"])
+                if not math.isfinite(n) or n<0 or (a,y) in vals: raise ValueError("Invalid cycleway value")
+                vals[a,y]=n
+            return vals
+        local=extract(read("/data/municipality/2580/kpi/"+k))
+        national=extract(read("/data/municipality/0000/kpi/"+k))
+        for y in range(start,2026):
+            vals=extract(read(f"/data/kpi/{k}/year/{y}"))
+            if any(t!=y for a,t in vals): raise ValueError("Wrong year")
+            lv=local.get(("2580",y)); nv=national.get(("0000",y))
+            if lv is None or nv is None or vals.get(("2580",y))!=lv: raise ValueError("Missing or inconsistent verified cycleway baseline")
+            cv=[v for (a,t),v in vals.items() if a in county]
+            if measure=="km" and len(cv)==14: lengths[owner,y]=sum(cv)
+            for r,v in (("2580",lv),("00",nv)):
+                rows.append({"region":r,"year":y,"owner":owner,"measure":measure,"value":v/1000 if measure=="km" else v,"source":"Kolada "+k+" (NVDB/SCB)","method":"published","ckm":None})
+            if len(cv)==14:
+                if measure=="km": rows.append({"region":"25","year":y,"owner":owner,"measure":measure,"value":sum(cv)/1000,"source":"Kolada "+k+" (NVDB/SCB)","method":"sum_14_municipalities","ckm":None})
+            else: missing.append({"region":"25","year":y,"owner":owner,"measure":measure,"reporting_count":len(cv)})
+            print("CYCLE",k,y,lv,nv,"county coverage",len(cv),flush=True)
+    for k,owner,measure,label,start in specs:
+        if measure!="ratio": continue
+        for y in range(start,2026):
+            p=pop.get(y); v=lengths.get((owner,y))
+            if p is None or p["value"]<=0 or v is None:
+                missing.append({"region":"25","year":y,"owner":owner,"measure":"ratio","reason":"Complete absolute length or population unavailable"})
+                continue
+            rows.append({"region":"25","year":y,"owner":owner,"measure":"ratio","value":v/p["value"],"source":"Kolada NVDB length / SCB population 31 Dec","method":"weighted_county_ratio","ckm":p.get("ckm"),"population":p["value"]})
+    lookup={(r["region"],r["year"],r["owner"],r["measure"]):r["value"] for r in rows}
+    for y in (2024,2025):
+        if abs(lookup["2580",y,"total","ratio"]-3.0)>0.050001: print("CYCLE revised control",y,flush=True)
+    for r in ("2580","25","00"):
+        for y in range(2020,2026):
+            keys=[(r,y,o,"km") for o in ("total","municipal","state","private")]
+            if all(k in lookup for k in keys):
+                diff=sum(lookup[k] for k in keys[1:])-lookup[keys[0]]
+                print("CYCLE PARTS",r,y,"difference km",diff,flush=True)
+    if len(lookup)!=len(rows): raise ValueError("Duplicate cycleway observation")
+    print("CYCLE SUMMARY",len(rows),"observations",len(missing),"missing selections",flush=True)
+    return rows,{"cells":missing} if missing else {}
+
 def main():
     current=datetime.date.today().year-1
     specs={"6.7":[("BO/BO0101/BO0101A/LghReHustypAr","Färdigställda lägenheter i nybyggda hus",2010,current)],"8.4":[("BE0101C/BefArealTathetKon","Folkmängd",2010,current)],"8.5":[("BE0101G/BefforandrKvRLK","Utflyttningar",2010,2024),("BE0101G/BefforandrKvRLKCKM","Utflyttningar",2025,current)],"8.7":[("BE0101A/FkvotHVD","Försörjningskvot totalt",2010,current)]}
@@ -1459,6 +1531,15 @@ def main():
     except Exception as exc:
         output["status"]["7.7"]={"ok":False,"error":str(exc),"retained":"7.7" in output["series"]}
         print(f"::warning::7.7: {exc}",flush=True)
+    try:
+        if not output["status"].get("8.4",{}).get("ok"): raise ValueError("Population update failed")
+        rows,missing=cycleways(output["series"]["8.4"])
+        output["series"]["7.8"]=rows
+        output["status"]["7.8"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"7.8: {len(rows)} observations",flush=True)
+    except Exception as exc:
+        output["status"]["7.8"]={"ok":False,"error":str(exc),"retained":"7.8" in output["series"]}
+        print(f"::warning::7.8: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
