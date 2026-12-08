@@ -1,5 +1,6 @@
 import ssl
 import json, urllib.request, urllib.error, urllib.parse, pathlib, datetime, re, itertools, math
+from organic_farmland import organic_farmland
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
@@ -1540,6 +1541,14 @@ def main():
     except Exception as exc:
         output["status"]["7.8"]={"ok":False,"error":str(exc),"retained":"7.8" in output["series"]}
         print(f"::warning::7.8: {exc}",flush=True)
+    try:
+        rows,missing=organic_farmland()
+        output["series"]["7.9"]=rows
+        output["status"]["7.9"]={"ok":True,"updated":output["updated"],"missing":missing}
+        print(f"7.9: {len(rows)} observations",flush=True)
+    except Exception as exc:
+        output["status"]["7.9"]={"ok":False,"error":str(exc),"retained":"7.9" in output["series"]}
+        print(f"::warning::7.9: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
