@@ -31,9 +31,23 @@ for k in IDS:
     meta=list(read("/kpi/"+k))
     if len(meta)!=1: raise ValueError("Missing metadata "+k)
     print("DETAIL META",json.dumps(meta[0],ensure_ascii=False),flush=True)
-    # Query the complete KPI rather than inferring available years from Lulea.
-    a=records("/data/kpi/"+k,k)
-    a={key:v for key,v in a.items() if 2010<=key[1]<=2025}
+    # Query each year independently using the verified year endpoint.
+    a={}
+    for y in range(2010,2026):
+        path="/data/kpi/"+k+"/year/"+str(y)
+        print("DETAIL REQUEST",path,flush=True)
+        page=records(path,k)
+        if any(t!=y for r,t in page): raise ValueError("Unexpected year "+path)
+        if a.keys() & page.keys(): raise ValueError("Duplicate year observations "+path)
+        a.update(page)
+    # Fetch direct national and local historical values separately as a cross-check.
+    for region in ("2580","0000"):
+        direct=records("/data/municipality/"+region+"/kpi/"+k,k)
+        for key,value in direct.items():
+            if not 2010<=key[1]<=2025: continue
+            if key[0]!=region: raise ValueError("Unexpected region")
+            if key in a and abs(a[key]-value)>1e-8: raise ValueError("Conflicting endpoint values "+str(key))
+            a[key]=value
     for key,v in a.items():
         if v<0 or (k not in COUNTS and v>100) or (k in COUNTS and v!=int(v)):
             raise ValueError("Invalid scale "+str((k,key,v)))
