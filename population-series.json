@@ -36607,52 +36607,1719 @@
         "model": "new",
         "ckm": null
       }
+    ],
+    "7.8": [
+      {
+        "region": "2580",
+        "year": 2017,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.78650732,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.21163957,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.86817708,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.24058041,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.90067947,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.32593819,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.91160931,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.40354504,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.93328008,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.45688271,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.87875423,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.50491885,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.89967487,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.55882475,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 3.02405675,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.61813744,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 3.0248431,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.66633274,
+        "source": "Kolada N07806 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.50824377,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.81985469,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.44285314,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.85532677,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.47967017,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.91808417,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.46733886,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.96944397,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.47118567,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.99355799,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.48875625,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.02115486,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.48226888,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.05209773,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.54930002,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.09831616,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.55364614,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.13121748,
+        "source": "Kolada N07803 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.34305975,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.29384163,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.34702727,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.30259858,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.27546565,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.3122004,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.30295393,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.32522652,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.35776257,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.33157557,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.35365611,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.33646913,
+        "source": "Kolada N07817 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.10121071,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.14025943,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.11506714,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.16072604,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.11453233,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.1715636,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.11443946,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.18150011,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.11699416,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.18824524,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.11754084,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.19864612,
+        "source": "Kolada N07818 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "total",
+        "measure": "km",
+        "value": 228.704,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "total",
+        "measure": "km",
+        "value": 24947.103,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "total",
+        "measure": "km",
+        "value": 655.084,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "total",
+        "measure": "km",
+        "value": 231.339,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "total",
+        "measure": "km",
+        "value": 25680.138,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "total",
+        "measure": "km",
+        "value": 695.308,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "total",
+        "measure": "km",
+        "value": 228.124,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "total",
+        "measure": "km",
+        "value": 26355.644,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "total",
+        "measure": "km",
+        "value": 727.925,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "total",
+        "measure": "km",
+        "value": 230.094,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "total",
+        "measure": "km",
+        "value": 26999.965,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "total",
+        "measure": "km",
+        "value": 739.43,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "total",
+        "measure": "km",
+        "value": 240.851,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "total",
+        "measure": "km",
+        "value": 27720.075,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "total",
+        "measure": "km",
+        "value": 752.762,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "total",
+        "measure": "km",
+        "value": 242.907,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "total",
+        "measure": "km",
+        "value": 28277.869168,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "total",
+        "measure": "km",
+        "value": 759.923,
+        "source": "Kolada N07822 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2017,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 194.31364480000002,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2017,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 18417.369870000002,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2018,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 190.1321453,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2018,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 18980.33607,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 193.67463850000001,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 19809.18497,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 468.2563818867,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 193.807,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 20441.44,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 502.268,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 194.895,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 20837.318,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 538.907,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 197.219,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 21265.694,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 569.081,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 196.973,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 21653.134,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 571.413,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 203.039,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 22216.363,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 577.436,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 205.068,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 22602.68881,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "km",
+        "value": 586.893,
+        "source": "Kolada N07812 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "state",
+        "measure": "km",
+        "value": 26.947,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "state",
+        "measure": "km",
+        "value": 3049.869,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "state",
+        "measure": "km",
+        "value": 136.878,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "state",
+        "measure": "km",
+        "value": 27.369,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "state",
+        "measure": "km",
+        "value": 3162.859,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "state",
+        "measure": "km",
+        "value": 139.363,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "state",
+        "measure": "km",
+        "value": 21.829,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "state",
+        "measure": "km",
+        "value": 3284.834,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "state",
+        "measure": "km",
+        "value": 141.031,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "state",
+        "measure": "km",
+        "value": 24.04,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "state",
+        "measure": "km",
+        "value": 3431.695,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "state",
+        "measure": "km",
+        "value": 149.809,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "state",
+        "measure": "km",
+        "value": 28.494,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "state",
+        "measure": "km",
+        "value": 3510.626,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "state",
+        "measure": "km",
+        "value": 155.485,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "state",
+        "measure": "km",
+        "value": 28.4,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "state",
+        "measure": "km",
+        "value": 3568.4331540000003,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "state",
+        "measure": "km",
+        "value": 150.733,
+        "source": "Kolada N07819 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2020,
+        "owner": "private",
+        "measure": "km",
+        "value": 7.95,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2020,
+        "owner": "private",
+        "measure": "km",
+        "value": 1455.794,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "private",
+        "measure": "km",
+        "value": 15.938,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2021,
+        "owner": "private",
+        "measure": "km",
+        "value": 9.075,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2021,
+        "owner": "private",
+        "measure": "km",
+        "value": 1679.961,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "private",
+        "measure": "km",
+        "value": 17.038,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2022,
+        "owner": "private",
+        "measure": "km",
+        "value": 9.076,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2022,
+        "owner": "private",
+        "measure": "km",
+        "value": 1805.116,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "private",
+        "measure": "km",
+        "value": 17.813,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2023,
+        "owner": "private",
+        "measure": "km",
+        "value": 9.081,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2023,
+        "owner": "private",
+        "measure": "km",
+        "value": 1915.136,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "private",
+        "measure": "km",
+        "value": 18.208,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2024,
+        "owner": "private",
+        "measure": "km",
+        "value": 9.318,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2024,
+        "owner": "private",
+        "measure": "km",
+        "value": 1993.086,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "private",
+        "measure": "km",
+        "value": 19.841,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "2580",
+        "year": 2025,
+        "owner": "private",
+        "measure": "km",
+        "value": 9.439,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "00",
+        "year": 2025,
+        "owner": "private",
+        "measure": "km",
+        "value": 2106.747204,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "published",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "private",
+        "measure": "km",
+        "value": 22.297,
+        "source": "Kolada N07820 (NVDB/SCB)",
+        "method": "sum_14_municipalities",
+        "ckm": null
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.6243880551571626,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249614.0
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.784651552105986,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249693.0
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.921316975483291,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249177.0
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 2.9758129426915647,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248480.0
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 3.02776124205615,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248620.0
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "total",
+        "measure": "ratio",
+        "value": 3.052794594399161,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": true,
+        "population": 248927.0
+      },
+      {
+        "region": "25",
+        "year": 2019,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 1.8723290211509318,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 250093.0
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.0121788040734896,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249614.0
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.1582783658332434,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249693.0
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.283842409211123,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249177.0
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.299633773341919,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248480.0
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.322564556351058,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248620.0
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "municipal",
+        "measure": "ratio",
+        "value": 2.3576912106762222,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": true,
+        "population": 248927.0
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.5483586657799643,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249614.0
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.558137392718258,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249693.0
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.5659872299610317,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249177.0
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.6029016419832582,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248480.0
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.6253921647494168,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248620.0
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "state",
+        "measure": "ratio",
+        "value": 0.6055309387892837,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": true,
+        "population": 248927.0
+      },
+      {
+        "region": "25",
+        "year": 2020,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.06385058530370892,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249614.0
+      },
+      {
+        "region": "25",
+        "year": 2021,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.0682357935544849,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249693.0
+      },
+      {
+        "region": "25",
+        "year": 2022,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.07148733631113625,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 249177.0
+      },
+      {
+        "region": "25",
+        "year": 2023,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.07327752736638764,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248480.0
+      },
+      {
+        "region": "25",
+        "year": 2024,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.07980452095567533,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": false,
+        "population": 248620.0
+      },
+      {
+        "region": "25",
+        "year": 2025,
+        "owner": "private",
+        "measure": "ratio",
+        "value": 0.08957244493365525,
+        "source": "Kolada NVDB length / SCB population 31 Dec",
+        "method": "weighted_county_ratio",
+        "ckm": true,
+        "population": 248927.0
+      }
     ]
   },
   "status": {
     "6.7": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "8.4": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "8.5": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "8.7": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "6.6": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "1.3": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "1.5": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "2.1": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "2.6": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "25": [
           2010,
@@ -36667,7 +38334,7 @@
     },
     "4.3": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2010,
@@ -36691,7 +38358,7 @@
     },
     "4.7": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {},
       "missing_by_measure": {
         "300": {
@@ -36789,7 +38456,7 @@
     },
     "5.3": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2010,
@@ -36855,7 +38522,7 @@
     },
     "5.5": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "25": [
           2020,
@@ -36869,7 +38536,7 @@
     },
     "5.6": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {},
       "missing_by_measure": {
         "mw_small": {
@@ -36916,7 +38583,7 @@
     },
     "5.7": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2011,
@@ -36978,7 +38645,7 @@
     },
     "6.2": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2010,
@@ -37010,7 +38677,7 @@
     },
     "6.3": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2013
@@ -37019,12 +38686,12 @@
     },
     "6.4": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "6.8": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2015
@@ -37033,7 +38700,7 @@
     },
     "6.9": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {
         "2580": [
           2020,
@@ -37051,19 +38718,90 @@
     },
     "7.3": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "7.6": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
     },
     "7.7": {
       "ok": true,
-      "updated": "2026-12-08T07:27:27.957303+00:00",
+      "updated": "2026-12-08T08:32:18.516347+00:00",
       "missing": {}
+    },
+    "7.8": {
+      "ok": true,
+      "updated": "2026-12-08T08:32:18.516347+00:00",
+      "missing": {
+        "cells": [
+          {
+            "region": "25",
+            "year": 2017,
+            "owner": "municipal",
+            "measure": "ratio",
+            "reporting_count": 13
+          },
+          {
+            "region": "25",
+            "year": 2018,
+            "owner": "municipal",
+            "measure": "ratio",
+            "reporting_count": 13
+          },
+          {
+            "region": "25",
+            "year": 2017,
+            "owner": "municipal",
+            "measure": "km",
+            "reporting_count": 13
+          },
+          {
+            "region": "25",
+            "year": 2018,
+            "owner": "municipal",
+            "measure": "km",
+            "reporting_count": 13
+          },
+          {
+            "region": "25",
+            "year": 2017,
+            "owner": "total",
+            "measure": "ratio",
+            "reason": "Complete absolute length or population unavailable"
+          },
+          {
+            "region": "25",
+            "year": 2018,
+            "owner": "total",
+            "measure": "ratio",
+            "reason": "Complete absolute length or population unavailable"
+          },
+          {
+            "region": "25",
+            "year": 2019,
+            "owner": "total",
+            "measure": "ratio",
+            "reason": "Complete absolute length or population unavailable"
+          },
+          {
+            "region": "25",
+            "year": 2017,
+            "owner": "municipal",
+            "measure": "ratio",
+            "reason": "Complete absolute length or population unavailable"
+          },
+          {
+            "region": "25",
+            "year": 2018,
+            "owner": "municipal",
+            "measure": "ratio",
+            "reason": "Complete absolute length or population unavailable"
+          }
+        ]
+      }
     }
   },
-  "updated": "2026-12-08T07:27:27.957303+00:00"
+  "updated": "2026-12-08T08:32:18.516347+00:00"
 }
