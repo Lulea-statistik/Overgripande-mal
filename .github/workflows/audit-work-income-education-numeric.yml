@@ -1,0 +1,31 @@
+name: Audit work income education numeric
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit_work_income_education_numeric.py'
+      - '.github/workflows/audit-work-income-education-numeric.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_work_income_education_numeric.py'
+      - '.github/workflows/audit-work-income-education-numeric.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/audit_work_income_education_numeric.py
+      - run: |
+          set -o pipefail
+          python scripts/audit_work_income_education_numeric.py | tee audit-numeric.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labour-numeric-audit
+          path: audit-numeric.log
