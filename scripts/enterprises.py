@@ -136,7 +136,9 @@ def enterprises():
     years=sorted({y for r,y in counts})
     if not set(range(2010,2026))<=set(years): raise ValueError("Incomplete historical annual series")
     pop=population("TAB628","total",range(2009,max(years)),regions)
-    age=population("TAB638","16-64",range(2009,min(2025,max(years))),regions)
+    age=population("TAB638","16-64",range(2009,min(2025,max(years))),["25"])
+    if len(pop)!=len(regions)*(max(years)-2009): raise ValueError("Incomplete total population denominators")
+    if len(age)!=min(2025,max(years))-2009: raise ValueError("Incomplete county age denominators")
     rows=[]
     def add(region,period,measure,value,source,method,**extra):
         if value is not None:
