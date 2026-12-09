@@ -22,7 +22,7 @@ def records(path,kpi):
             result[key]=n
     return result
 
-import re, itertools
+import re, itertools, urllib.error
 from collections import defaultdict
 from update_population import request, category_codes, ROOT
 municipalities={m["id"] for m in read("/municipality") if m.get("type")=="K"}
@@ -53,6 +53,9 @@ def population(tid,kind,years):
         elif k.lower() in ("kon","kön"):
             chosen=[x for x,t in labels.items() if x in ("TotSa","1+2") or t.strip().casefold() in ("totalt","båda könen","totalt, samtliga män och kvinnor")]
             if not chosen and set(labels)=={"1","2"} and max(years)<2025: chosen=list(labels)
+        elif k.lower() in ("civilstand","civilstånd"):
+            chosen=[x for x,t in labels.items() if t.strip().casefold() in ("totalt","samtliga","samtliga civilstånd","alla civilstånd")]
+            if not chosen and len(labels)==4 and max(years)<2025: chosen=list(labels)
         elif k.lower()=="alder":
             chosen=[x for x,t in labels.items() if re.fullmatch(r"16\s*[-–−]\s*64 år",t.strip())]
             if not chosen and max(years)<2025:
@@ -63,8 +66,7 @@ def population(tid,kind,years):
             if not chosen and len(labels)==1: chosen=list(labels)
         else: raise ValueError("Unexpected dimension "+k)
         if not chosen or not set(chosen)<=set(labels):
-            print("UNRESOLVED SCB",tid,k,list(labels.items())[:150],flush=True)
-            return {}
+            raise ValueError(f"Unresolved SCB {tid} {k}: missing {set(chosen)-set(labels)}; labels {list(labels.items())[:150]}")
         selections[k]=chosen
     print("SCB SELECTION",tid,kind,{k:(len(v) if k=="Region" else v) for k,v in selections.items()},flush=True)
     out={}
@@ -98,16 +100,48 @@ def population(tid,kind,years):
             if all(isinstance(v,(int,float)) and not isinstance(v,bool) and v>=0 and int(v)==v for v in vs): out[r,y]=sum(vs)
         print("SCB YEAR",tid,y,len(parts),sum((r,y) in out for r in regions),flush=True)
     return out
-pop=population("TAB628","total",range(2009,2026))
-# Historical age table used by the existing dependency-ratio indicator.
-age=population("TAB4642","16-64",range(2009,2025))
+pop=population("TAB628","total",range(2009,2025))
+# TAB638 is the historical population stock by age, sex and civil status, through 2024.
+age=population("TAB638","16-64",range(2009,2025))
+if len(age)!=len(regions)*16: raise ValueError(f"Incomplete age denominator: {len(age)}")
 if not pop or not age: print("DENOMINATOR GAP",bool(pop),bool(age),flush=True)
 counts,rates=annual["N01003"],annual["N00999"]
+# Direct annual county candidates, if the source publishes one; never use partial sums as totals.
+for k in ("N01003","N00999"):
+    for r in ("25","2500"):
+        try:
+            a=records("/data/municipality/"+r+"/kpi/"+k,k)
+        except urllib.error.HTTPError as e:
+            if e.code!=404: raise
+            print("COUNTY ENDPOINT UNAVAILABLE",r,k,flush=True)
+            continue
+        print("COUNTY CANDIDATE",r,k,sorted(a.items()),flush=True)
+missing=[r for r in sorted(municipalities) if (r,2024) not in counts]
+print("MISSING 2024",missing,"county",sorted(set(missing)&county),flush=True)
+# Independent direct county quarterly table; explicitly not equivalent to revised annual totals.
+url="https://statistik.tillvaxtanalys.se/PxWeb/api/v1/sv/"+urllib.parse.quote("Tillväxtanalys statistikdatabas")+"/"+urllib.parse.quote("Nystartade företag")+"/nystartade_foretag_kvartal_lan.px"
+m=request(url)
+q=[]
+for v in m["variables"]:
+    if v["code"]=="Tid": chosen=[x for x in v["values"] if re.fullmatch(r"2024Q[1-4]",x)]
+    elif v["code"]=="Län": chosen=[x for x,t in zip(v["values"],v["valueTexts"]) if t.startswith("25 ")]
+    else: raise ValueError("Unexpected county dimension")
+    if len(chosen)!=(4 if v["code"]=="Tid" else 1): raise ValueError("County selection incomplete")
+    q.append({"code":v["code"],"selection":{"filter":"item","values":chosen}})
+d=request(url,{"query":q,"response":{"format":"json"}})
+if len(d["data"])!=4: raise ValueError("Incomplete county quarters")
+print("COUNTY 2024 QUARTERS",d["data"],"sum",sum(int(x["values"][0]) for x in d["data"]),flush=True)
+
 for y in range(2010,2026):
     vals={r:counts[r,y] for r in municipalities if (r,y) in counts}
     rel={r:rates[r,y] for r in municipalities if (r,y) in rates}
     allpop={r:1000*v/pop[r,y-1] for r,v in vals.items() if pop.get((r,y-1),0)>0}
     matched={r:1000*v/age[r,y-1]-rel[r] for r,v in vals.items() if r in rel and age.get((r,y-1),0)>0}
+    county_age=sum(age[r,y-1] for r in county)
+    county_count=sum(vals[r] for r in county) if county<=vals.keys() else None
+    direct_age=age["25",y-1]
+    print("AGE AGGREGATE",y,"county_direct",direct_age,"county_sum",county_age,"county_rate",1000*county_count/direct_age if county_count is not None else None,"national_difference",1000*counts["0000",y]/age["00",y-1]-rates["0000",y],flush=True)
+    print("AGE DEVIATIONS",y,sorted(matched.items(),key=lambda x:abs(x[1]),reverse=True)[:5],flush=True)
     def rank(a): return 1+sum(v>a["2580"] for v in a.values()) if "2580" in a else None
     def aggregate(group):
         if not all(r in vals for r in group): return None
