@@ -178,7 +178,7 @@ def enterprises():
         dims=[x["code"] for x in result["columns"] if x.get("type")!="c"]
         maps={v["code"]:dict(zip(v["values"],v["valueTexts"])) for v in variables}
         if set(dims)!=set(selections): raise ValueError("Unexpected PX dimensions")
-        seen=set(); grouped=defaultdict(list)
+        seen=set(); grouped=defaultdict(list); legal=defaultdict(list)
         for item in result["data"]:
             key=tuple(item["key"])
             if key in seen or len(key)!=len(dims) or len(item["values"])!=1: raise ValueError("Invalid PX key")
@@ -192,6 +192,10 @@ def enterprises():
             if value is not None and (value<0 or value!=int(value)): raise ValueError("Invalid quarterly count")
             details={k:maps[k][v] for k,v in codes.items() if k not in ("Tid","Kommun","Län","variabel")}
             grouped[q].append(value)
+            if name=="tot_bransch_jurform":
+                j=next((v for k,v in details.items() if "jur" in k.casefold()),None)
+                if j is None: raise ValueError("Missing legal form dimension")
+                legal[q,j].append(value)
             if name in ("lan_bransch","lan_jurform","tot_bransch","tot_bransch_jurform"):
                 add("25" if name.startswith("lan") else "00",q,name,value,"Tillväxtanalys "+name,"direct",category=" · ".join(details.values()),categories=details)
         if len(seen)!=math.prod(len(v) for v in selections.values()): raise ValueError("Incomplete PX cells "+name)
@@ -199,6 +203,9 @@ def enterprises():
             r={"kom":"2580","lan":"25","tot_bransch":"00"}[name]
             quarters[r]={q:sum(vs) if all(v is not None for v in vs) else None for q,vs in grouped.items()}
             for q,v in quarters[r].items(): add(r,q,"quarter",v,"Tillväxtanalys "+name,"sum_branches" if r=="00" else "direct")
+        if name=="tot_bransch_jurform":
+            for (q,j),vs in legal.items():
+                if all(v is not None for v in vs): add("00",q,"national_legal",sum(vs),"Tillväxtanalys tot_bransch_jurform","sum_complete_branches",category=j)
         print("ENTERPRISE PX",name,len(seen),flush=True)
     for r,a in quarters.items():
         for q in sorted(a):
