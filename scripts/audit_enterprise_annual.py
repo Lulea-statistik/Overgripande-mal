@@ -1,4 +1,32 @@
 import json, urllib.request, urllib.parse, statistics, math
+import time, socket, urllib.error, http.client, ssl
+def retry_json(url,operation):
+    for attempt in range(1,5):
+        try:
+            return operation()
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            cause=exc
+            while cause.__cause__ is not None:
+                cause=cause.__cause__
+            if isinstance(cause,urllib.error.HTTPError):
+                transient=cause.code in (408,429,500,502,503,504)
+                retry_after=cause.headers.get("Retry-After","")
+            else:
+                reason=cause.reason if isinstance(cause,urllib.error.URLError) else cause
+                transient=isinstance(reason,(TimeoutError,ConnectionError,socket.gaierror,http.client.RemoteDisconnected,http.client.IncompleteRead)) and not isinstance(reason,ssl.SSLError)
+                retry_after=""
+            if not transient or attempt==4:
+                raise
+            delay=max(5*2**(attempt-1),int(retry_after) if retry_after.isdigit() else 0)
+            delay=min(delay,120)
+            print("NETWORK RETRY",urllib.parse.urlsplit(url).hostname,"attempt",attempt,"delay",delay,type(cause).__name__,flush=True)
+            time.sleep(delay)
+def kolada_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Lulea-statistik audit"}),timeout=90) as r:
+        return json.load(r)
+def request(url,body=None):
+    return retry_json(url,lambda: scb_request(url,body))
+
 BASE="https://api.kolada.se/v3"
 def read(path):
     url=BASE+path
@@ -6,7 +34,7 @@ def read(path):
     while url:
         if not url.startswith(BASE+"/") or url in seen: raise ValueError("Invalid pagination")
         seen.add(url)
-        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Lulea-statistik audit"}),timeout=90) as r: d=json.load(r)
+        d=retry_json(url,lambda: kolada_json(url))
         yield from d["values"]
         url=urllib.parse.urljoin(url,d["next_page"]) if d.get("next_page") else None
 def records(path,kpi):
@@ -24,7 +52,7 @@ def records(path,kpi):
 
 import re, itertools, urllib.error
 from collections import defaultdict
-from update_population import request, category_codes, ROOT
+from update_population import request as scb_request, category_codes, ROOT
 municipalities={m["id"] for m in read("/municipality") if m.get("type")=="K"}
 county={r for r in municipalities if r.startswith("25")}
 if len(municipalities)!=290 or len(county)!=14: raise ValueError("Unexpected geography")
