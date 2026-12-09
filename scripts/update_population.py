@@ -3,6 +3,7 @@ import json, urllib.request, urllib.error, urllib.parse, pathlib, datetime, re, 
 from organic_farmland import organic_farmland
 from business_service import business_service
 from enterprises import enterprises
+from public_health import public_health
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
@@ -1565,6 +1566,23 @@ def main():
     except Exception as exc:
         output["status"]["8.3"]={"ok":False,"error":str(exc),"retained":"8.3" in output["series"]}
         print(f"::warning::8.3: {exc}",flush=True)
+    for code in ("1.1","1.9","2.3","3.4","3.6"):
+        try:
+            rows,details=public_health(code)
+            if code=="3.6":
+                try:
+                    extra,info=public_health("overweight")
+                    rows.extend(extra)
+                    details["overweight"]=info
+                except Exception as exc:
+                    rows.extend(r for r in output["series"].get(code,[]) if r.get("measure")=="overweight")
+                    details["overweight"]={"ok":False,"error":str(exc)}
+                    print(f"::warning::overweight: {exc}",flush=True)
+            output["series"][code]=rows
+            output["status"][code]={"ok":True,"updated":output["updated"],**details}
+        except Exception as exc:
+            output["status"][code]={"ok":False,"error":str(exc),"retained":code in output["series"]}
+            print(f"::warning::{code}: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
