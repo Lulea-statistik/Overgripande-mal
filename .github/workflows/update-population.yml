@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/update_population.py'
       - 'scripts/business_service.py'
+      - 'scripts/enterprises.py'
+      - 'enterprise-view.js'
       - 'nki-view.js'
       - '.github/workflows/update-population.yml'
       - 'population-view.js'
@@ -34,7 +36,8 @@ jobs:
           python -c "import ssl, certifi; print(ssl.get_default_verify_paths()); print(certifi.where())"
           curl --head --verbose --connect-timeout 15 --max-time 25 https://pxexternal.energimyndigheten.se/pxweb/sv/
           curl --head --verbose --connect-timeout 15 --max-time 25 --cacert "$(python -m certifi)" https://pxexternal.energimyndigheten.se/pxweb/sv/
-      - run: python -m py_compile scripts/update_population.py scripts/business_service.py
+      - run: python -m py_compile scripts/update_population.py scripts/business_service.py scripts/enterprises.py
+      - run: node --check enterprise-view.js && node --check population-view.js
       - run: python scripts/update_population.py
       - run: |
           git config user.name "github-actions[bot]"
