@@ -5,16 +5,16 @@ window.sourceRegister = [
     "source": "Folkhälsomyndigheten",
     "classification": "A",
     "url": "https://www.folkhalsomyndigheten.se/statistik-och-data/om-vara-data/statistikdatabaser/folkhalsodata-hitta-och-hamta-statistik/",
-    "route": "Folkhälsodata API; kontrollera åldersintervall och flerårsmedel",
+    "route": "Kolada API v3 (FHM), exakta matchningar av osäkerhetstal",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "U01405, U01511",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Audit 48279085527: metadata och värden verifierade. Rikets periodisering ej oberoende verifierad. Produktionstest återstår."
   },
   {
     "code": "ÖM.1.2",
@@ -141,16 +141,16 @@ window.sourceRegister = [
     "source": "Folkhälsomyndigheten",
     "classification": "A",
     "url": "https://www.folkhalsomyndigheten.se/statistik-och-data/om-vara-data/statistikdatabaser/folkhalsodata-hitta-och-hamta-statistik/",
-    "route": "Folkhälsodata API; kontrollera åldersintervall och flerårsmedel",
+    "route": "Kolada API v3 (FHM), exakta matchningar av osäkerhetstal",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "U01473, U01573",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Audit 48279085527: metadata och värden verifierade. Rikets periodisering ej oberoende verifierad. Produktionstest återstår."
   },
   {
     "code": "ÖM.1.10",
@@ -209,16 +209,16 @@ window.sourceRegister = [
     "source": "Folkhälsomyndigheten",
     "classification": "A",
     "url": "https://www.folkhalsomyndigheten.se/statistik-och-data/om-vara-data/statistikdatabaser/folkhalsodata-hitta-och-hamta-statistik/",
-    "route": "Folkhälsodata API; kontrollera åldersintervall och flerårsmedel",
+    "route": "Kolada API v3 (FHM), exakta matchningar av osäkerhetstal",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "U01413, U01519",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Audit 48279085527: metadata och värden verifierade. Rikets periodisering ej oberoende verifierad. Produktionstest återstår."
   },
   {
     "code": "ÖM.2.4",
@@ -328,16 +328,16 @@ window.sourceRegister = [
     "source": "Folkhälsomyndigheten",
     "classification": "A",
     "url": "https://www.folkhalsomyndigheten.se/statistik-och-data/om-vara-data/statistikdatabaser/folkhalsodata-hitta-och-hamta-statistik/",
-    "route": "Folkhälsodata API; kontrollera åldersintervall och flerårsmedel",
+    "route": "Kolada API v3 (FHM), exakta matchningar av osäkerhetstal",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "U01429, U01545",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Audit 48279085527: metadata och värden verifierade. Rikets periodisering ej oberoende verifierad. Produktionstest återstår."
   },
   {
     "code": "ÖM.3.5",
@@ -360,18 +360,18 @@ window.sourceRegister = [
     "code": "ÖM.3.6",
     "name": "Andel 16–84 år med BMI högre än 30",
     "source": "Folkhälsomyndigheten",
-    "classification": "A",
+    "classification": "B",
     "url": "https://www.folkhalsomyndigheten.se/statistik-och-data/om-vara-data/statistikdatabaser/folkhalsodata-hitta-och-hamta-statistik/",
-    "route": "Folkhälsodata API; kontrollera åldersintervall och flerårsmedel",
+    "route": "Kolada API v3 (FHM), exakta matchningar av osäkerhetstal",
     "candidate": null,
-    "kpiId": null,
+    "kpiId": "U01411, U01517; U01760, U01560",
     "tableId": null,
     "years": null,
     "geography": null,
     "sex": null,
     "age": null,
     "frequency": null,
-    "verification": "Ej verifierad på indikatornivå"
+    "verification": "Audit 48279085527: metadata och värden verifierade. Rikets periodisering ej oberoende verifierad. Produktionstest återstår. BMI ≥30 i källan, rapport >30; separat BMI ≥25."
   },
   {
     "code": "ÖM.3.7",
