@@ -118,20 +118,6 @@ for k in ("N01003","N00999"):
         print("COUNTY CANDIDATE",r,k,sorted(a.items()),flush=True)
 missing=[r for r in sorted(municipalities) if (r,2024) not in counts]
 print("MISSING 2024",missing,"county",sorted(set(missing)&county),flush=True)
-# Independent direct county quarterly table; explicitly not equivalent to revised annual totals.
-url="https://statistik.tillvaxtanalys.se/PxWeb/api/v1/sv/"+urllib.parse.quote("Tillväxtanalys statistikdatabas")+"/"+urllib.parse.quote("Nystartade företag")+"/nystartade_foretag_kvartal_lan.px"
-m=request(url)
-q=[]
-for v in m["variables"]:
-    if v["code"]=="Tid": chosen=[x for x in v["values"] if re.fullmatch(r"2024Q[1-4]",x)]
-    elif v["code"]=="Län": chosen=[x for x,t in zip(v["values"],v["valueTexts"]) if t.startswith("25 ")]
-    else: raise ValueError("Unexpected county dimension")
-    if len(chosen)!=(4 if v["code"]=="Tid" else 1): raise ValueError("County selection incomplete")
-    q.append({"code":v["code"],"selection":{"filter":"item","values":chosen}})
-d=request(url,{"query":q,"response":{"format":"json"}})
-if len(d["data"])!=4: raise ValueError("Incomplete county quarters")
-print("COUNTY 2024 QUARTERS",d["data"],"sum",sum(int(x["values"][0]) for x in d["data"]),flush=True)
-
 for y in range(2010,2026):
     vals={r:counts[r,y] for r in municipalities if (r,y) in counts}
     rel={r:rates[r,y] for r in municipalities if (r,y) in rates}
@@ -147,4 +133,19 @@ for y in range(2010,2026):
         if not all(r in vals for r in group): return None
         return sum(vals[r] for r in group)
     print("YEAR AUDIT",json.dumps(dict(year=y,lulea=vals.get("2580"),county=aggregate(county),national_published=counts.get(("0000",y)),national_sum=aggregate(municipalities),rate_lulea=rel.get("2580"),rate_national=rates.get(("0000",y)),rank_count=rank(vals),rank_rate=rank(rel),rank_total_population=rank(allpop),n_count=len(vals),n_rate=len(rel),n_total_population=len(allpop),lulea_per_1000=allpop.get("2580"),lulea_age_difference=matched.get("2580"),age_controls=len(matched),age_match_rounding=sum(abs(v)<=0.051 for v in matched.values()),max_age_difference=max(map(abs,matched.values()),default=None)),ensure_ascii=False),flush=True)
+# Independent direct county quarterly table; explicitly not equivalent to revised annual totals.
+url="https://statistik.tillvaxtanalys.se/PxWeb/api/v1/sv/"+urllib.parse.quote("Tillväxtanalys statistikdatabas")+"/"+urllib.parse.quote("Nystartade företag")+"/nystartade_foretag_kvartal_lan.px"
+m=request(url)
+q=[]
+for v in m["variables"]:
+    if v["code"]=="Tid": chosen=[x for x in v["values"] if re.fullmatch(r"2024Q[1-4]",x)]
+    elif v["code"]=="Län": chosen=[x for x,t in zip(v["values"],v["valueTexts"]) if t.startswith("25 ")]
+    elif v["code"]=="variabel": chosen=[x for x,t in zip(v["values"],v["valueTexts"]) if x=="0" and t.strip()=="Antal nystartade företag"]
+    else: raise ValueError("Unexpected county dimension "+repr(v))
+    if len(chosen)!=(4 if v["code"]=="Tid" else 1): raise ValueError("County selection incomplete "+v["code"])
+    q.append({"code":v["code"],"selection":{"filter":"item","values":chosen}})
+d=request(url,{"query":q,"response":{"format":"json"}})
+if len(d["data"])!=4: raise ValueError("Incomplete county quarters")
+print("COUNTY 2024 QUARTERS",d["data"],"sum",sum(int(x["values"][0]) for x in d["data"]),flush=True)
+
 print("Audit only; no production changes.",flush=True)
