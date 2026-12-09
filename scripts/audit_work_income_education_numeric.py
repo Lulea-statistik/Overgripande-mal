@@ -20,8 +20,17 @@ def fetch(tid, selections, years, regions=None):
     for k,v in sel.items():
         if not set(v)<=meta[k].keys(): raise ValueError(f"{tid}: invalid {k}")
     emit("SELECTION",table=tid,dimensions={k:{x:meta[k][x] for x in v} for k,v in sel.items() if k!="Region"})
-    query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in sel.items()]
-    rows=retry_json(tid,lambda:data_v2(tid,query))["data"]
+    # Bound URL length and response size; preserve original region order.
+    rows=[]
+    for start in range(0,len(regions),50):
+        batch={**sel,"Region":regions[start:start+50]}
+        query=[{"code":k,"selection":{"filter":"item","values":v}} for k,v in batch.items()]
+        emit("BATCH",table=tid,start=start,regions=len(batch["Region"]))
+        rows.extend(retry_json(tid,lambda:data_v2(tid,query))["data"])
+    expected=1
+    for k,v in sel.items():
+        if k!="ContentsCode": expected*=len(v)
+    if len(rows)!=expected: raise ValueError(f"{tid}: expected {expected} cells, got {len(rows)}")
     keys=[k for k in sel if k!="ContentsCode"]
     result={}
     for row in rows:
