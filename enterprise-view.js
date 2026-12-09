@@ -35,14 +35,13 @@ window.renderEnterprises=function(data){
      for(const cat of cats){
        const rr=quarters.map(q=>lookup.get([region,q,measure,cat].join('|')));
        rr.forEach(x=>{if(x)table.push({x,label:title+' · '+cat,index:null})});
-       traces.push({x:quarters,y:rr.map(x=>x?.value??null),type:'scatter',mode:'lines',connectgaps:false,name:names[region]+' · '+cat,visible:cats.length>8?'legendonly':true});
+       traces.push({x:quarters,y:rr.map(x=>x?.value??null),type:'scatter',mode:'lines',connectgaps:false,name:names[region]+' · '+cat,visible:cats.length>8&&cats.indexOf(cat)>2?'legendonly':true});
      }
    }
    Plotly.react(id,traces,{title,xaxis:{type:'category',nticks:12},yaxis:{title:'Antal',rangemode:'tozero'},annotations:traces.length?[]:[{text:'Välj Norrbotten eller riket',xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false}],margin:{t:65,l:75,r:30,b:65}},cfg);
  }
  details('enterprise-branch','7. Branschfördelning per kvartal – välj bransch i teckenförklaringen',[['25','lan_bransch'],['00','tot_bransch']]);
  // National legal forms are available crossed with industry; aggregate only complete quarters.
- const legal=rows.filter(r=>r.measure==='national_legal');
  details('enterprise-legal','8. Juridisk form per kvartal',[['25','lan_jurform'],['00','national_legal']]);
  $('status').textContent=state?.ok?'Senast hämtat: '+state.updated.slice(0,10):state?.retained?'Tidigare data behålls – senaste hämtning misslyckades.':'Statistik ännu inte hämtad.';
  $('note').textContent='Rapportindikator: Antal nyregistrerade företag. Källstatistik: genuint nystartade företag (Tillväxtanalys/Kolada), inte liktydigt med registrering hos Bolagsverket. Års- och kvartalsserier hålls separata. Normalisering använder föregående års folkmängd. Historiska Kolada-värden behålls trots avvikelser 2010–2021. Länets årsdata saknas 2024 (Överkalix och Pajala saknas); kvartalsserien är separat. Riket årsvis direktpublicerat; kvartalsvis summerade nationella branscher inklusive ospecificerad. Länets åldersnormalisering endast med verifierad historisk nämnare till 2024 (företagsår 2025). Ranking: delade placeringar; 280 kommuner 2024, annars 290 i granskad period. Bransch och juridisk form saknar kommunnivå.';
