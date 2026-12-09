@@ -11,7 +11,7 @@ def emit(kind, **kw):
 def fetch(tid, selections, years, regions=None):
     TABLES[tid]=tid
     meta={v["code"]:dict(zip(v["values"],v["valueTexts"])) for v in metadata_v2(tid)["variables"]}
-    municipalities=[k for k in meta["Region"] if re.fullmatch(r"\\d{4}",k) and not k.endswith("00")]
+    municipalities=[k for k in meta["Region"] if re.fullmatch(r"[0-9]{4}",k) and not k.endswith("00")]
     if len(municipalities)!=290:
         raise ValueError(f"{tid}: expected 290 municipalities, got {len(municipalities)}")
     regions=regions or municipalities+["25","00"]
