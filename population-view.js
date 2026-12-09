@@ -9,16 +9,28 @@
     $('status').textContent='Statistikfilen är ännu inte tillgänglig. Kör SCB-pilotens GitHub Action efter merge.';
     return;
   }
-  const labels={'8.3':'Antal nyregistrerade företag – källmått nystartade företag','8.2':'Företagares bedömning av service i myndighetsutövning','7.9':'Andel jordbruksmark som brukas med ekologiska metoder','7.8':'Cykelvägssträcka per invånare','7.7':'Körd sträcka med personbil per invånare','7.6':'Andel invånare med hållplats inom 500 meter','7.3':'Insamlat kommunalt avfall per justerat invånarantal','6.9':'Andel invånare med dagligvarubutik inom 2 km','6.8':'Planberedskap för nya bostäder per 1 000 invånare','6.4':'Andel vuxna som rekommenderar andra att flytta till kommunen','6.3':'Anmälda våldsbrott per 100 000 invånare','6.2':'Andel 16–84 år som ibland eller ofta avstår från att gå ut på grund av rädsla','6.1':'Trygghetsindex','5.8':'Antal laddpunkter för elbilar','5.7':'Koldioxidekvivalenter från transporter per invånare','5.6':'Installerad effekt solceller','5.5':'Andel fossiloberoende personbilar','5.3':'Total energianvändning per invånare','5.2':'Energianvändning för värme och el i bostaden per kvadratmeter','4.7':'Boendes medelavstånd till skyddad natur','4.3':'Andel av kommunens areal som är skyddad natur','2.6':'Andel kvinnor på kommunala ordförandeposter','2.1':'Valdeltagande i kommunfullmäktigeval','1.5':'Andel barn och unga 0–19 år i hushåll med låg ekonomisk standard','1.3':'Medellivslängd vid födseln','6.6':'Bostäder per 1 000 invånare','6.7':'Färdigställda lägenheter i nybyggda hus','8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'};
+  const labels={'1.1':'Självskattad hälsa','1.9':'Psykiskt välbefinnande','2.3':'Avsaknad av tillit','3.4':'Fysisk aktivitet','3.6':'Fetma','8.3':'Antal nyregistrerade företag – källmått nystartade företag','8.2':'Företagares bedömning av service i myndighetsutövning','7.9':'Andel jordbruksmark som brukas med ekologiska metoder','7.8':'Cykelvägssträcka per invånare','7.7':'Körd sträcka med personbil per invånare','7.6':'Andel invånare med hållplats inom 500 meter','7.3':'Insamlat kommunalt avfall per justerat invånarantal','6.9':'Andel invånare med dagligvarubutik inom 2 km','6.8':'Planberedskap för nya bostäder per 1 000 invånare','6.4':'Andel vuxna som rekommenderar andra att flytta till kommunen','6.3':'Anmälda våldsbrott per 100 000 invånare','6.2':'Andel 16–84 år som ibland eller ofta avstår från att gå ut på grund av rädsla','6.1':'Trygghetsindex','5.8':'Antal laddpunkter för elbilar','5.7':'Koldioxidekvivalenter från transporter per invånare','5.6':'Installerad effekt solceller','5.5':'Andel fossiloberoende personbilar','5.3':'Total energianvändning per invånare','5.2':'Energianvändning för värme och el i bostaden per kvadratmeter','4.7':'Boendes medelavstånd till skyddad natur','4.3':'Andel av kommunens areal som är skyddad natur','2.6':'Andel kvinnor på kommunala ordförandeposter','2.1':'Valdeltagande i kommunfullmäktigeval','1.5':'Andel barn och unga 0–19 år i hushåll med låg ekonomisk standard','1.3':'Medellivslängd vid födseln','6.6':'Bostäder per 1 000 invånare','6.7':'Färdigställda lägenheter i nybyggda hus','8.4':'Antal invånare','8.5':'Utflyttningar','8.7':'Demografisk försörjningskvot'};
   const colors={'2580':'#005aa7','25':'#d97706','00':'#666666'};
   const fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:(c==='6.1'||c==='5.7'||c==='5.6')?2:(c==='6.9'||c==='6.8'||c==='6.4'||c==='6.2'||c==='5.5')?1:c==='5.3'?1:c==='4.7'?1:c==='4.3'?1:c==='2.6'?1:c==='2.1'?2:c==='8.7'?3:c==='6.6'||c==='1.3'||c==='1.5'?1:0});
   const fmtIndex=v=>v.toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1});
-  const preferences={'8.3':'original','8.2':'original','7.9':'original','7.8':'original','7.7':'original','7.6':'original','7.3':'original','6.9':'original','6.8':'original','6.4':'original','6.3':'original','6.2':'original','6.1':'original','5.8':'original','5.7':'original','5.6':'original','5.5':'original','5.3':'original','5.2':'original','4.7':'original','4.3':'original','2.6':'original','2.1':'original','1.5':'original','1.3':'original','6.6':'original','6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
+  const preferences={'1.1':'original','1.9':'original','2.3':'original','3.4':'original','3.6':'original','8.3':'original','8.2':'original','7.9':'original','7.8':'original','7.7':'original','7.6':'original','7.3':'original','6.9':'original','6.8':'original','6.4':'original','6.3':'original','6.2':'original','6.1':'original','5.8':'original','5.7':'original','5.6':'original','5.5':'original','5.3':'original','5.2':'original','4.7':'original','4.3':'original','2.6':'original','2.1':'original','1.5':'original','1.3':'original','6.6':'original','6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
   function render(){
     const c=$('measure').value;
     $('nki-filters').hidden=c!=='8.2';
     $('nki-charts').hidden=c!=='8.2';
     $('enterprise-charts').hidden=c!=='8.3';
+    const health=['1.1','1.9','2.3','3.4','3.6'].includes(c);
+    $('health-filters').hidden=!health;
+    $('health-charts').hidden=!health;
+    $('health-measure-label').hidden=c!=='3.6';
+    if(health){
+      for(const id of ['organic-filters','cycle-filters','transit-filters','fear-sex-label','solar-label','energy-label','distance-label','sex-label','cycle-composition-section','waste-coverage-section'])$(id).hidden=true;
+      $('ref-county').disabled=false;$('ref-country').disabled=false;$('country-label').hidden=false;
+      $('start').min=2010;
+      $('display-mode').querySelector('[value="per1000"]').hidden=true;
+      if($('display-mode').value==='per1000')$('display-mode').value='original';
+      window.renderPublicHealth(data,c);return;
+    }
     if(c==='8.3'){
       for(const id of ['organic-filters','cycle-filters','transit-filters','fear-sex-label','solar-label','energy-label','distance-label','sex-label','cycle-composition-section','waste-coverage-section'])$(id).hidden=true;
       $('ref-county').disabled=false;$('ref-country').disabled=false;$('country-label').hidden=false;
@@ -138,7 +150,7 @@
   }
   $('measure').onchange=()=>{if($('measure').value==='7.9'){$('start').value=2010;$('organic-measure').value='share';$('organic-land').value='total';$('organic-conversion').value='converted';}if($('measure').value==='6.2')$('fear-sex').value='totalt';if($('measure').value==='5.6')$('solar').value='mw';if($('measure').value==='5.3')$('energy').value='total';if($('measure').value==='4.7')$('distance').value='mean';$('display-mode').value=preferences[$('measure').value];render()};
   $('display-mode').onchange=()=>{preferences[$('measure').value]=$('display-mode').value;render()};
-  for(const id of ['ref-county','ref-country','start','sex','fear-sex','distance','energy','solar','transit-measure','transit-distance','transit-urban','transit-sex','cycle-measure','cycle-owner','organic-measure','organic-land','organic-conversion','nki-method','nki-definition','nki-area','nki-aspect','nki-underlag-measure'])$(id).onchange=render;
+  for(const id of ['ref-county','ref-country','start','sex','fear-sex','distance','energy','solar','transit-measure','transit-distance','transit-urban','transit-sex','cycle-measure','cycle-owner','organic-measure','organic-land','organic-conversion','nki-method','nki-definition','nki-area','nki-aspect','nki-underlag-measure','health-sex','health-measure'])$(id).onchange=render;
   $('focus').onclick=()=>{const chart=$('chart');if(document.fullscreenElement)document.exitFullscreen();else chart.requestFullscreen?.()};
   render();
 })();
