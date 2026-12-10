@@ -1,0 +1,31 @@
+name: Audit education integration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit_education_integration.py'
+      - '.github/workflows/audit-education-integration.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_education_integration.py'
+      - '.github/workflows/audit-education-integration.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/audit_education_integration.py
+      - run: |
+          set -o pipefail
+          python scripts/audit_education_integration.py | tee audit-education.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: education-integration-audit
+          path: audit-education.log
