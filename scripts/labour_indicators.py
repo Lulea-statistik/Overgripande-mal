@@ -78,9 +78,15 @@ def labour_indicator(code,TABLES,metadata_v2,data_v2):
     annual={}
     for y in years:
         obs={r["region"]:r["value"] for r in rows if r["year"]==int(y) and r["sex"]=="totalt" and r["measure"]=="main" and r["region"] in mun}
-        if len(obs)!=290:raise ValueError(f"{code} {y}: {len(obs)} of 290 municipalities")
+        # Knivsta became a municipality in 2003. Historical coverage must not
+        # imply observations for a municipality before its establishment.
+        expected=set(mun)-({"0330"} if int(y)<2003 else set())
+        missing=sorted(expected-set(obs))
+        unexpected=sorted(set(obs)-expected)
+        print("LABOUR COVERAGE",code,y,len(obs),"expected",len(expected),"missing",missing,"unexpected",unexpected,flush=True)
+        if missing or unexpected:raise ValueError(f"{code} {y}: missing {missing}; unexpected {unexpected}")
         v=obs["2580"]
-        annual[y]=dict(n=290,rank=1+sum(x>v for x in obs.values()),percentile=100*(sum(x<v for x in obs.values())+.5*sum(x==v for x in obs.values()))/290)
+        annual[y]=dict(n=len(obs),rank=1+sum(x>v for x in obs.values()),percentile=100*(sum(x<v for x in obs.values())+.5*sum(x==v for x in obs.values()))/len(obs))
         if not all((r,int(y),"totalt","main") in keys for r in REFS):raise ValueError("Missing reference "+y)
     print("LABOUR PRODUCTION",code,len(rows),annual,flush=True)
     return rows,dict(annual=annual,years=years)
