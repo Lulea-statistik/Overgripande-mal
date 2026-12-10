@@ -5,6 +5,7 @@ from business_service import business_service
 from enterprises import enterprises
 from public_health import public_health
 from citizen_indicators import citizen_indicators
+from labour_indicators import labour_indicator
 REGIONS={"2580":"Luleå","25":"Norrbotten","00":"Riket"}
 def request(url, body=None):
     req=urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type":"application/json","User-Agent":"Lulea-statistik/1.0"})
@@ -1592,6 +1593,14 @@ def main():
         except Exception as exc:
             previous=output["status"].get(code,{})
             output["status"][code]={**previous,"ok":False,"error":str(exc),"retained":code in output["series"]}
+            print(f"::warning::{code}: {exc}",flush=True)
+    for code in ("9.1","9.2","9.9"):
+        try:
+            rows,details=labour_indicator(code,TABLES,metadata_v2,data_v2)
+            output["series"][code]=rows
+            output["status"][code]={"ok":True,"updated":output["updated"],**details}
+        except Exception as exc:
+            output["status"][code]={**output["status"].get(code,{}),"ok":False,"error":str(exc),"retained":code in output["series"]}
             print(f"::warning::{code}: {exc}",flush=True)
     if not output["series"]: raise RuntimeError("No usable series")
     pathlib.Path("population-series.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
