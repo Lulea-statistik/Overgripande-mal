@@ -9,6 +9,8 @@ on:
       - 'scripts/enterprises.py'
       - 'scripts/public_health.py'
       - 'scripts/citizen_indicators.py'
+      - 'scripts/labour_indicators.py'
+      - 'labour-view.js'
       - 'citizen-view.js'
       - 'public-health-view.js'
       - 'enterprise-view.js'
@@ -40,8 +42,8 @@ jobs:
           python -c "import ssl, certifi; print(ssl.get_default_verify_paths()); print(certifi.where())"
           curl --head --verbose --connect-timeout 15 --max-time 25 https://pxexternal.energimyndigheten.se/pxweb/sv/
           curl --head --verbose --connect-timeout 15 --max-time 25 --cacert "$(python -m certifi)" https://pxexternal.energimyndigheten.se/pxweb/sv/
-      - run: python -m py_compile scripts/update_population.py scripts/business_service.py scripts/enterprises.py scripts/public_health.py scripts/citizen_indicators.py
-      - run: node --check enterprise-view.js && node --check public-health-view.js && node --check citizen-view.js && node --check population-view.js
+      - run: python -m py_compile scripts/update_population.py scripts/business_service.py scripts/enterprises.py scripts/public_health.py scripts/citizen_indicators.py scripts/labour_indicators.py
+      - run: node --check enterprise-view.js && node --check public-health-view.js && node --check citizen-view.js && node --check population-view.js && node --check labour-view.js
       - run: python scripts/update_population.py
       - run: |
           git config user.name "github-actions[bot]"
