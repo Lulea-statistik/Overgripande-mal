@@ -78,9 +78,9 @@ def labour_indicator(code,TABLES,metadata_v2,data_v2):
     annual={}
     for y in years:
         obs={r["region"]:r["value"] for r in rows if r["year"]==int(y) and r["sex"]=="totalt" and r["measure"]=="main" and r["region"] in mun}
-        # Knivsta became a municipality in 2003. Historical coverage must not
-        # imply observations for a municipality before its establishment.
-        expected=set(mun)-({"0330"} if int(y)<2003 else set())
+        # TAB4840 audit: Knivsta (0330) has published data from 2002,
+        # before the administrative municipality was established in 2003.
+        expected=set(mun)-({"0330"} if code=="9.2" and int(y)<2002 else set())
         missing=sorted(expected-set(obs))
         unexpected=sorted(set(obs)-expected)
         print("LABOUR COVERAGE",code,y,len(obs),"expected",len(expected),"missing",missing,"unexpected",unexpected,flush=True)
