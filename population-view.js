@@ -13,7 +13,7 @@
   const colors={'2580':'#005aa7','25':'#d97706','00':'#666666'};
   const fmt=(v,c)=>v.toLocaleString('sv-SE',{maximumFractionDigits:(c==='6.1'||c==='5.7'||c==='5.6')?2:(c==='6.9'||c==='6.8'||c==='6.4'||c==='6.2'||c==='5.5')?1:c==='5.3'?1:c==='4.7'?1:c==='4.3'?1:c==='2.6'?1:c==='2.1'?2:c==='8.7'?3:c==='6.6'||c==='1.3'||c==='1.5'?1:0});
   const fmtIndex=v=>v.toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1});
-  const preferences={'2.4':'original','2.5':'original','3.5':'original','3.8':'original','1.1':'original','1.9':'original','2.3':'original','3.4':'original','3.6':'original','8.3':'original','8.2':'original','7.9':'original','7.8':'original','7.7':'original','7.6':'original','7.3':'original','6.9':'original','6.8':'original','6.4':'original','6.3':'original','6.2':'original','6.1':'original','5.8':'original','5.7':'original','5.6':'original','5.5':'original','5.3':'original','5.2':'original','4.7':'original','4.3':'original','2.6':'original','2.1':'original','1.5':'original','1.3':'original','6.6':'original','6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
+  const preferences={'9.1':'original','9.2':'original','9.9':'original','2.4':'original','2.5':'original','3.5':'original','3.8':'original','1.1':'original','1.9':'original','2.3':'original','3.4':'original','3.6':'original','8.3':'original','8.2':'original','7.9':'original','7.8':'original','7.7':'original','7.6':'original','7.3':'original','6.9':'original','6.8':'original','6.4':'original','6.3':'original','6.2':'original','6.1':'original','5.8':'original','5.7':'original','5.6':'original','5.5':'original','5.3':'original','5.2':'original','4.7':'original','4.3':'original','2.6':'original','2.1':'original','1.5':'original','1.3':'original','6.6':'original','6.7':'original','8.4':'index','8.5':'index','8.7':'original'};
   function render(){
     const c=$('measure').value;
     $('nki-filters').hidden=c!=='8.2';
@@ -26,6 +26,16 @@
     const citizen=['2.4','2.5','3.5','3.8'].includes(c);
     $('citizen-filters').hidden=!citizen;
     $('citizen-charts').hidden=!citizen;
+    const labour=['9.1','9.2','9.9'].includes(c);
+    $('labour-charts').hidden=!labour;
+    if(labour){
+      for(const id of ['organic-filters','cycle-filters','transit-filters','fear-sex-label','solar-label','energy-label','distance-label','sex-label','cycle-composition-section','waste-coverage-section'])$(id).hidden=true;
+      $('ref-county').disabled=false;$('ref-country').disabled=false;$('country-label').hidden=false;
+      $('start').min=c==='9.1'?2004:c==='9.2'?2000:2023;
+      $('display-mode').querySelector('[value="per1000"]').hidden=true;
+      if($('display-mode').value==='per1000')$('display-mode').value='original';
+      window.renderLabour(data,c);return;
+    }
     if(citizen){
       for(const id of ['organic-filters','cycle-filters','transit-filters','fear-sex-label','solar-label','energy-label','distance-label','sex-label','cycle-composition-section','waste-coverage-section'])$(id).hidden=true;
       $('ref-county').disabled=false;$('ref-country').disabled=false;$('country-label').hidden=false;
@@ -159,7 +169,7 @@
     $('index-heading').hidden=!indexed;
     $('values').innerHTML=rows.sort((a,b)=>b.year-a.year).map(r=>'<tr><td>'+((life||fear)?r.period:r.year)+'</td><td>'+regionName(r.region)+'</td><td>'+formatValue(r.value)+'</td><td'+(indexed?'':' hidden')+'>'+(indexed&&indexOf(r)!==null?fmtIndex(indexOf(r)):'–')+'</td><td>'+((r.method==='energy_per_capita'?'MWh: '+fmt(r.energy_mwh,'8.4')+' / invånare: '+fmt(r.population,'8.4')+' · ':r.method==='housing_per_1000'?'Bostäder: '+fmt(r.housing_count,'6.7')+' / invånare: '+fmt(r.population,'8.4')+' · ':r.method==='calculated_age_groups'?'Beräknad från åldersdata · ':'')+(solar?r.source+(r.ckm?' · CKM-nämnare':''):survey?r.source+(Number.isFinite(r.uncertainty)?' · ±'+fmt(r.uncertainty,c)+' procentenheter':' · osäkerhetstal saknas'):organic?r.source+organicInfo(r):cycle?r.source+(r.ckm?' · CKM-nämnare':''):driving?r.source+(r.region==='25'?' · ovägt kommunmedel':''):transit?r.source+(r.ckm?' · CKM':' · Före CKM'):plan?r.source+planInfo(r):waste?r.source+wasteInfo(r):(grocery||c==='6.3'||safety||c==='5.5'||c==='5.7'||c==='5.8')?r.source:housingEnergy?'Luleå kommuns målwebb (manuellt källuttag)':life?'SCB femårsperiod':chairs?'Kolada N05816 (SCB)':election?(r.method==='weighted_election_turnout'?'Viktad länsandel: '+r.votes.toLocaleString('sv-SE')+' / '+r.eligible.toLocaleString('sv-SE'):'SCB valstatistik'):r.ckm===null?'SCB årsstatistik':r.ckm?'CKM':'Före CKM'))+'</td></tr>').join('');
   }
-  $('measure').onchange=()=>{if($('measure').value==='7.9'){$('start').value=2010;$('organic-measure').value='share';$('organic-land').value='total';$('organic-conversion').value='converted';}if($('measure').value==='6.2')$('fear-sex').value='totalt';if($('measure').value==='5.6')$('solar').value='mw';if($('measure').value==='5.3')$('energy').value='total';if($('measure').value==='4.7')$('distance').value='mean';$('display-mode').value=preferences[$('measure').value];render()};
+  $('measure').onchange=()=>{if(['9.1','9.2','9.9'].includes($('measure').value))$('start').value={'9.1':2004,'9.2':2000,'9.9':2023}[$('measure').value];if($('measure').value==='7.9'){$('start').value=2010;$('organic-measure').value='share';$('organic-land').value='total';$('organic-conversion').value='converted';}if($('measure').value==='6.2')$('fear-sex').value='totalt';if($('measure').value==='5.6')$('solar').value='mw';if($('measure').value==='5.3')$('energy').value='total';if($('measure').value==='4.7')$('distance').value='mean';$('display-mode').value=preferences[$('measure').value];render()};
   $('display-mode').onchange=()=>{preferences[$('measure').value]=$('display-mode').value;render()};
   for(const id of ['ref-county','ref-country','start','sex','fear-sex','distance','energy','solar','transit-measure','transit-distance','transit-urban','transit-sex','cycle-measure','cycle-owner','organic-measure','organic-land','organic-conversion','nki-method','nki-definition','nki-area','nki-aspect','nki-underlag-measure','health-sex','health-measure','citizen-sex','citizen-from','citizen-to'])$(id).onchange=render;
   $('focus').onclick=()=>{const chart=$('chart');if(document.fullscreenElement)document.exitFullscreen();else chart.requestFullscreen?.()};

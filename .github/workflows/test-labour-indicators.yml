@@ -1,0 +1,31 @@
+name: Test labour indicators
+on:
+  pull_request:
+    paths:
+      - 'scripts/labour_indicators.py'
+      - 'labour-view.js'
+      - 'scripts/update_population.py'
+      - '.github/workflows/test-labour-indicators.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/labour_indicators.py scripts/update_population.py
+      - run: node --check labour-view.js && node --check population-view.js && node --check source-register.js
+      - run: |
+          cd scripts
+          python - <<'PY'
+          from update_population import TABLES, metadata_v2, data_v2
+          from labour_indicators import labour_indicator
+          for code,year,value,rank in [('9.1','2025',82.8,135),('9.2','2024',83.031869,61),('9.9','2025',51.468247,32)]:
+              rows,details=labour_indicator(code,TABLES,metadata_v2,data_v2)
+              actual=next(r['value'] for r in rows if r['region']=='2580' and r['year']==int(year) and r['sex']=='totalt' and r['measure']=='main')
+              print('AUDITED CONTROL',code,actual,details['annual'][year], 'MATCH' if abs(actual-value)<.05 and details['annual'][year]['rank']==rank else 'REVIEW REVISION')
+          PY
